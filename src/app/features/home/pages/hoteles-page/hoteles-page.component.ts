@@ -95,6 +95,11 @@ export class HotelesPageComponent implements OnInit {
     this.busqueda.set('');
   }
 
+  precioDesde(hotel: HotelResponse): number | null {
+    const precios = (hotel.habitaciones ?? []).map((h) => h.precio).filter((p) => p > 0);
+    return precios.length ? Math.min(...precios) : null;
+  }
+
   // Imagen por defecto para hoteles sin imagen
   getImagenHotel(hotel: HotelResponse): string {
     if (hotel.imagenUrl) {

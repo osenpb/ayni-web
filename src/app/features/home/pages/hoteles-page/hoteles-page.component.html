@@ -1,8 +1,14 @@
 <div class="min-h-screen bg-neutral-50">
 
   <!-- Header -->
-  <section class="bg-neutral-900 px-4 py-12">
+  <section class="bg-neutral-900 px-4 pb-12 pt-8">
     <div class="max-w-6xl mx-auto">
+
+      <nav class="mb-8 flex items-center gap-2 text-xs text-neutral-400" aria-label="Ruta de navegación">
+        <a routerLink="/home/departamentos" class="transition hover:text-white">Destinos</a>
+        <span class="text-neutral-600">/</span>
+        <span class="text-neutral-200">@if (departamento()) { {{ departamento()?.nombre }} } @else { Todos los hoteles }</span>
+      </nav>
 
       <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
         <div>
@@ -34,7 +40,7 @@
             />
           </div>
           <span class="shrink-0 px-3 py-3 bg-neutral-800 border border-neutral-700 rounded-xl text-xs font-medium text-neutral-400 whitespace-nowrap">
-            {{ hotelesFiltrados().length }} hoteles
+            {{ hotelesFiltrados().length }} {{ hotelesFiltrados().length === 1 ? 'hotel' : 'hoteles' }}
           </span>
         </div>
       </div>
@@ -64,38 +70,55 @@
       @if (!loading() && hotelesFiltrados().length > 0) {
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           @for (hotel of hotelesFiltrados(); track hotel.id) {
-            <div class="group bg-white rounded-xl border border-neutral-200 overflow-hidden hover:shadow-lg hover:shadow-neutral-200/60 transition-all duration-300">
+            <article class="group flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-neutral-300 hover:shadow-xl hover:shadow-neutral-300/40">
 
-              <div class="relative h-48 overflow-hidden">
+              <a [routerLink]="['/home/hotel', hotel.id, 'reservar']" class="relative block aspect-[4/3] overflow-hidden" [attr.aria-label]="'Reservar en ' + hotel.nombre">
                 <img
                   [src]="getImagenHotel(hotel)"
                   [alt]="hotel.nombre"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   (error)="$any($event.target).src = 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=500'"
                 />
-                <div class="absolute inset-0 bg-gradient-to-t from-neutral-950/30 to-transparent"></div>
-              </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-neutral-950/45 via-transparent to-transparent"></div>
+                <span class="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-neutral-700 backdrop-blur">
+                  {{ hotel.departamento.nombre }}
+                </span>
+              </a>
 
-              <div class="p-5">
-                <h3 class="text-base font-semibold text-neutral-800 mb-1.5 leading-snug tracking-tight">
+              <div class="flex flex-1 flex-col p-5">
+                <h3 class="text-lg font-semibold leading-snug tracking-tight text-neutral-900">
                   {{ hotel.nombre }}
                 </h3>
 
-                <p class="flex items-center gap-1.5 text-neutral-400 text-xs mb-5">
-                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <p class="mb-5 mt-1.5 flex items-start gap-1.5 text-xs leading-relaxed text-neutral-500">
+                  <svg class="mt-0.5 h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
                   </svg>
                   {{ hotel.direccion || 'Dirección no disponible' }}
                 </p>
 
-                <a
-                  [routerLink]="['/home/hotel', hotel.id, 'reservar']"
-                  class="flex items-center justify-center w-full py-2.5 bg-bosque-900 hover:bg-bosque-800 text-white text-sm font-medium rounded-lg transition-all active:scale-[0.98]">
-                  Reservar
-                </a>
+                <div class="mt-auto flex items-end justify-between gap-3 border-t border-neutral-100 pt-4">
+                  <div>
+                    @if (precioDesde(hotel); as precio) {
+                      <p class="text-[10px] font-medium uppercase tracking-[0.14em] text-neutral-400">Desde</p>
+                      <p class="text-lg font-semibold leading-tight text-neutral-900">S/ {{ precio | number: '1.0-0' }}<span class="text-xs font-normal text-neutral-400"> / noche</span></p>
+                    } @else {
+                      <p class="text-xs text-neutral-400">Consulta tarifas</p>
+                    }
+                  </div>
+                  <a
+                    [routerLink]="['/home/hotel', hotel.id, 'reservar']"
+                    class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-bosque-900 px-5 py-2.5 text-sm font-medium text-white transition-all hover:bg-bosque-800 active:scale-[0.97]">
+                    Reservar
+                    <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                  </a>
+                </div>
               </div>
 
-            </div>
+            </article>
           }
         </div>
       }

@@ -16,11 +16,12 @@ import { HttpClient } from '@angular/common/http';
 import { RouterLink } from '@angular/router';
 
 import { HotelResponse } from '../../../../interfaces';
-import { ROTULOS, VECINOS, areaYCentroide, nombreEnMapa, nombreLegible, normalizarNombre } from '../../../../shared/utils/map-geo';
-import { HotelMapModalComponent } from '../hotel-map-modal/hotel-map-modal.component';
+import { ROTULOS, areaYCentroide, nombreEnMapa, nombreLegible, normalizarNombre } from '../../../../shared/utils/map-geo';
 
 interface Pin {
-  hotel: HotelResponse;
+  id: number;
+  nombre: string;
+  cantidad: number;
   x: number;
   y: number;
   delay: number;
@@ -34,7 +35,6 @@ interface Departamento {
   grande: boolean;
   hoteles: number;
   d: string;
-  tono: number;
   conHoteles: boolean;
 }
 
@@ -52,7 +52,7 @@ const COS_LAT = Math.cos((-9.5 * Math.PI) / 180);
 @Component({
   standalone: true,
   selector: 'app-hotel-map-hero',
-  imports: [RouterLink, HotelMapModalComponent],
+  imports: [RouterLink],
   templateUrl: './hotel-map-hero.component.html',
   styleUrl: './hotel-map-hero.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -74,9 +74,7 @@ export class HotelMapHeroComponent implements AfterViewInit, OnDestroy {
   viewBox = signal('0 0 100 140');
   aspecto = signal(0.72);
   pins = signal<Pin[]>([]);
-  modalAbierto = signal(false);
   hover = signal<string | null>(null);
-  vecinos = signal('');
   rotulos = signal<{ texto: string; x: number; y: number; agua: boolean }[]>([]);
 
   conUbicacion = computed(() =>
@@ -150,10 +148,6 @@ export class HotelMapHeroComponent implements AfterViewInit, OnDestroy {
       porDep.set(n, (porDep.get(n) ?? 0) + 1);
     }
 
-    this.vecinos.set(VECINOS.map(([lng, lat], k) => {
-      const [x, y] = this.proyectar(lng, lat);
-      return `${k === 0 ? 'M' : 'L'}${x.toFixed(2)},${y.toFixed(2)}`;
-    }).join('') + 'Z');
     this.rotulos.set(ROTULOS.map((r) => {
       const [x, y] = this.proyectar(r.lng, r.lat);
       return { texto: r.texto, x, y, agua: !!r.agua };
@@ -169,7 +163,6 @@ export class HotelMapHeroComponent implements AfterViewInit, OnDestroy {
         cy: medidas[i].cy,
         grande: medidas[i].area >= areaMax * 0.1,
         hoteles: porDep.get(c.nombre) ?? 0,
-        tono: i % 4,
         conHoteles: conHoteles.has(c.nombre),
         d: c.rings
           .map((ring) =>
@@ -199,25 +192,27 @@ export class HotelMapHeroComponent implements AfterViewInit, OnDestroy {
       this.pins.set([]);
       return;
     }
-    const grupos: { x: number; y: number; hoteles: HotelResponse[] }[] = [];
+    const porDestino = new Map<number, { nombre: string; sx: number; sy: number; cantidad: number }>();
     for (const hotel of this.conUbicacion()) {
+      const id = hotel.departamento?.id;
+      if (id == null) continue;
       const [px, py] = this.proyectar(hotel.longitud!, hotel.latitud!);
-      const x = (px / ancho) * w;
-      const y = (py / alto) * h;
-      const grupo = grupos.find((g) => Math.hypot(g.x - x, g.y - y) < 14);
-      if (grupo) grupo.hoteles.push(hotel);
-      else grupos.push({ x, y, hoteles: [hotel] });
+      const acumulado = porDestino.get(id) ?? { nombre: hotel.departamento.nombre, sx: 0, sy: 0, cantidad: 0 };
+      acumulado.sx += (px / ancho) * w;
+      acumulado.sy += (py / alto) * h;
+      acumulado.cantidad += 1;
+      porDestino.set(id, acumulado);
     }
 
-    const pins: Pin[] = [];
-    for (const g of grupos) {
-      g.hoteles.forEach((hotel, i) => {
-        const angulo = i * 2.399963; // ángulo áureo: reparte en espiral sin solaparse
-        const radio = g.hoteles.length === 1 ? 0 : 7 * Math.sqrt(i + 0.6);
-        pins.push({ hotel, x: g.x + Math.cos(angulo) * radio, y: g.y + Math.sin(angulo) * radio, delay: 0 });
-      });
-    }
-    pins.sort((a, b) => a.y - b.y).forEach((p, i) => (p.delay = 350 + i * 35));
+    const pins: Pin[] = [...porDestino].map(([id, g]) => ({
+      id,
+      nombre: g.nombre,
+      cantidad: g.cantidad,
+      x: g.sx / g.cantidad,
+      y: g.sy / g.cantidad,
+      delay: 0,
+    }));
+    pins.sort((a, b) => a.y - b.y).forEach((p, i) => (p.delay = 350 + i * 70));
     this.pins.set(pins);
   }
 

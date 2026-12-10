@@ -2,19 +2,14 @@
 
   <!-- Escenario del mapa: ocupa toda la sección en escritorio y va debajo del texto en móvil -->
   <div class="relative h-[540px] lg:absolute lg:inset-0 lg:h-auto">
-    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_62%_50%,rgba(70,112,130,0.28),transparent_62%)]"></div>
-
     <div class="absolute inset-0 flex items-center justify-center lg:-mt-6 lg:pl-[8%]">
       <div #wrapEl class="relative h-[82%] max-w-full" [style.aspect-ratio]="aspecto()">
         <svg [attr.viewBox]="viewBox()" class="mapa absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
-          <path [attr.d]="vecinos()" class="vecinos" />
           @for (r of rotulos(); track r.texto) {
             <text [attr.x]="r.x" [attr.y]="r.y" text-anchor="middle" class="rotulo" [class.rotulo-agua]="r.agua">{{ r.texto }}</text>
           }
           @for (dep of departamentos(); track dep.nombre) {
             <path [attr.d]="dep.d" class="dep" [class.dep-on]="dep.conHoteles"
-              [class.tono-0]="dep.tono === 0" [class.tono-1]="dep.tono === 1"
-              [class.tono-2]="dep.tono === 2" [class.tono-3]="dep.tono === 3"
               [class.dep-hover]="hover() === dep.nombre"
               (mouseenter)="hover.set(dep.nombre)" (mouseleave)="hover.set(null)" />
           }
@@ -25,21 +20,21 @@
           }
         </svg>
 
-        <!-- Puntos de los hoteles -->
-        @for (pin of pins(); track pin.hotel.id) {
+        <!-- Un marcador por destino, con la cantidad de hoteles -->
+        @for (pin of pins(); track pin.id) {
           <a
-            [routerLink]="['/home/hoteles', pin.hotel.departamento.id]"
+            [routerLink]="['/home/hoteles', pin.id]"
             class="pin group absolute z-10 -translate-x-1/2 -translate-y-1/2 hover:z-30 focus-visible:z-30"
             [style.left.px]="pin.x"
             [style.top.px]="pin.y"
             [style.animation-delay.ms]="pin.delay"
-            [attr.aria-label]="pin.hotel.nombre + ', ' + pin.hotel.departamento.nombre"
+            [attr.aria-label]="pin.nombre + ', ' + pin.cantidad + (pin.cantidad === 1 ? ' hotel' : ' hoteles')"
           >
-            <span class="pin-dot"></span>
+            <span class="pin-dot">{{ pin.cantidad }}</span>
             <span class="pin-tooltip">
-              <strong class="block font-display text-[15px] leading-tight">{{ pin.hotel.nombre }}</strong>
+              <strong class="block font-display text-[15px] leading-tight">{{ pin.nombre }}</strong>
               <span class="mt-0.5 block text-[10px] uppercase tracking-[0.18em] text-white/60">
-                {{ pin.hotel.departamento.nombre }}
+                {{ pin.cantidad }} {{ pin.cantidad === 1 ? 'hotel' : 'hoteles' }}
               </span>
             </span>
           </a>
@@ -47,8 +42,6 @@
       </div>
     </div>
 
-    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0b1419] to-transparent lg:h-32 lg:from-neutral-50"></div>
-    <div class="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-[#0b1419] to-transparent"></div>
   </div>
 
   <!-- Contenido -->
@@ -76,13 +69,6 @@
         <a routerLink="/home/hoteles" class="text-sm font-medium text-white/80 underline-offset-4 transition hover:text-white hover:underline">
           Ver todos los hoteles
         </a>
-        <button type="button" (click)="modalAbierto.set(true)"
-          class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-5 py-3 text-sm font-medium text-white backdrop-blur transition hover:border-white/50 hover:bg-white/10">
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 20l-5.45-2.73A1 1 0 013 16.38V5.62a1 1 0 011.45-.9L9 7m0 13l6-3m-6 3V7m6 10l5.55 2.28A1 1 0 0021 18.38V7.62a1 1 0 00-.55-.89L15 4m0 13V4m0 0L9 7"/>
-          </svg>
-          Ver mapa de hoteles
-        </button>
       </div>
     </div>
 
@@ -101,6 +87,3 @@
   </div>
 </section>
 
-@if (modalAbierto()) {
-  <app-hotel-map-modal [hoteles]="conUbicacion()" (cerrar)="modalAbierto.set(false)" />
-}
