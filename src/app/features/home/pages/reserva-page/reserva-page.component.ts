@@ -1,36 +1,31 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  inject,
-  OnInit,
-  signal,
-  computed,
-  effect,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, ReactiveFormsModule, Validators, FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { HotelDetalleResponse, HabitacionResponse, ReservaRequest } from '../../../../interfaces';
+import { forkJoin } from 'rxjs';
+import {
+  HabitacionOcupacion,
+  HabitacionResponse,
+  HotelDetalleResponse,
+  ReservaRequest,
+} from '../../../../interfaces';
 import { ReservaPublicService } from '../../../../services/reserva-public.service';
 import { AuthService } from '../../../../core/services/auth.service';
 import { LoggerService } from '../../../../core/services/logger.service';
 import { CurrencySolPipe } from '../../../../shared/pipes/currency-sol.pipe';
-import { isoDateFromToday } from '../../../../shared/utils/local-date';
+import { DateRangePickerComponent } from '../../../../shared/components/date-range-picker/date-range-picker.component';
+import { addDaysIso, isoDateFromToday, nightsBetween, parseIsoDate } from '../../../../shared/utils/local-date';
 
-interface HabitacionSeleccionada {
-  index: number;
-  habitacionId: number | null;
-}
+/** Días hacia adelante que se pueden reservar (y que consulta el calendario). */
+const VENTANA_DIAS = 365;
 
 @Component({
   standalone: true,
   selector: 'app-reserva-page',
-  imports: [CommonModule, ReactiveFormsModule, FormsModule, RouterLink, CurrencySolPipe],
+  imports: [CommonModule, RouterLink, CurrencySolPipe, DateRangePickerComponent],
   templateUrl: './reserva-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ReservaPageComponent implements OnInit {
-  private fb = inject(FormBuilder);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private reservaService = inject(ReservaPublicService);
@@ -39,132 +34,89 @@ export class ReservaPageComponent implements OnInit {
 
   hotelId = signal<number | null>(null);
   hotelData = signal<HotelDetalleResponse | null>(null);
-  habitacionesDisponibles = signal<HabitacionResponse[]>([]);
+  ocupacion = signal<HabitacionOcupacion[]>([]);
   loading = signal<boolean>(true);
-  loadingHabitaciones = signal<boolean>(false);
   submitting = signal<boolean>(false);
   errorMessage = signal<string | null>(null);
 
-  // Signals para las fechas (para que computed funcione correctamente)
-  fechaInicioSignal = signal<string>('');
-  fechaFinSignal = signal<string>('');
+  // Fechas elegidas en el calendario (ISO yyyy-MM-dd). La salida es el día de check-out.
+  fechaInicioSignal = signal<string | null>(null);
+  fechaFinSignal = signal<string | null>(null);
 
-  // Lista de habitaciones seleccionadas (dinámicas)
-  habitacionesSeleccionadas = signal<HabitacionSeleccionada[]>([{ index: 1, habitacionId: null }]);
+  /** Ids de las habitaciones que el cliente fue marcando. */
+  habitacionesSeleccionadas = signal<number[]>([]);
 
-  private nextIndex = 2;
+  usuario = this.authService.user;
 
-  // Formulario del cliente
-  clienteForm = this.fb.group({
-    nombreCompleto: ['', [Validators.required, Validators.minLength(2)]],
-    dni: ['', [Validators.required, Validators.pattern(/^\d{8}$/)]],
-    correo: ['', [Validators.required, Validators.email]],
-    telefono: ['', [Validators.pattern(/^9\d{8}$/)]],
-  });
-
-  // Formulario de fechas
-  fechasForm = this.fb.group({
-    fechaInicio: ['', Validators.required],
-    fechaFin: ['', Validators.required],
-  });
-
-  // Fecha mínima (mañana - 24 horas de anticipación)
+  // 24 horas de anticipación: la primera llegada posible es mañana.
   minDate = isoDateFromToday(1);
+  maxDate = isoDateFromToday(VENTANA_DIAS);
 
-  // Computed para calcular las noches (ahora usa signals)
   noches = computed(() => {
-    const fechaInicio = this.fechaInicioSignal();
-    const fechaFin = this.fechaFinSignal();
-
-    if (!fechaInicio || !fechaFin) return 0;
-
-    const inicio = new Date(fechaInicio);
-    const fin = new Date(fechaFin);
-    const diff = fin.getTime() - inicio.getTime();
-    return Math.max(0, Math.ceil(diff / (1000 * 60 * 60 * 24)));
+    const i = this.fechaInicioSignal();
+    const f = this.fechaFinSignal();
+    return i && f ? Math.max(0, nightsBetween(i, f)) : 0;
   });
 
-  // Computed para calcular el total (precio por noche * noches)
-  total = computed(() => {
-    const habitaciones = this.habitacionesDisponibles();
-    const seleccionadas = this.habitacionesSeleccionadas();
-    const numNoches = this.noches();
+  /** Habitaciones reservables del hotel (las que están en mantenimiento u ocupadas por el hotel no cuentan). */
+  private reservables = computed(() =>
+    (this.hotelData()?.habitaciones ?? []).filter((h) => h.estado === 'DISPONIBLE'),
+  );
 
-    let sumaPorNoche = 0;
-    for (const sel of seleccionadas) {
-      if (sel.habitacionId) {
-        const hab = habitaciones.find((h) => h.id === sel.habitacionId);
-        if (hab) {
-          sumaPorNoche += hab.precio;
-        }
-      }
-    }
-    return sumaPorNoche * (numNoches > 0 ? numNoches : 1);
+  /** Callback para el calendario: la noche que empieza en `iso` no tiene ninguna habitación libre. */
+  nocheBloqueada = (iso: string): boolean => {
+    const fin = addDaysIso(iso, 1);
+    return !this.reservables().some((h) => this.estaLibre(h.id, iso, fin));
+  };
+
+  /** Callback para el calendario: hay al menos una habitación libre durante todo el rango. */
+  rangoValido = (inicio: string, fin: string): boolean =>
+    this.reservables().some((h) => this.estaLibre(h.id, inicio, fin));
+
+  /** Habitaciones libres para las fechas elegidas, de la más barata a la más cara. */
+  habitacionesDisponibles = computed<HabitacionResponse[]>(() => {
+    const i = this.fechaInicioSignal();
+    const f = this.fechaFinSignal();
+    if (!i || !f) return [];
+    return this.reservables()
+      .filter((h) => this.estaLibre(h.id, i, f))
+      .sort((a, b) => a.precio - b.precio);
   });
 
-  // Computed para el subtotal (precio por noche sin multiplicar)
-  subtotalPorNoche = computed(() => {
-    const habitaciones = this.habitacionesDisponibles();
-    const seleccionadas = this.habitacionesSeleccionadas();
-
-    let suma = 0;
-    for (const sel of seleccionadas) {
-      if (sel.habitacionId) {
-        const hab = habitaciones.find((h) => h.id === sel.habitacionId);
-        if (hab) {
-          suma += hab.precio;
-        }
-      }
-    }
-    return suma;
+  seleccionadas = computed(() => {
+    const ids = new Set(this.habitacionesSeleccionadas());
+    return this.habitacionesDisponibles().filter((h) => ids.has(h.id));
   });
 
-  // Computed para obtener habitaciones disponibles para seleccionar (excluyendo ya seleccionadas)
-  getHabitacionesParaSelect(currentIndex: number) {
-    const habitaciones = this.habitacionesDisponibles();
-    const seleccionadas = this.habitacionesSeleccionadas();
-    const seleccionadasIds = seleccionadas
-      .filter((s) => s.index !== currentIndex && s.habitacionId !== null)
-      .map((s) => s.habitacionId);
+  subtotalPorNoche = computed(() => this.seleccionadas().reduce((suma, h) => suma + h.precio, 0));
+  total = computed(() => this.subtotalPorNoche() * this.noches());
+  puedeReservar = computed(() => this.seleccionadas().length > 0 && this.noches() > 0 && !this.submitting());
 
-    return habitaciones.filter((h) => !seleccionadasIds.includes(h.id));
-  }
+  desdePrecio = computed(() => {
+    const precios = this.reservables().map((h) => h.precio);
+    return precios.length ? Math.min(...precios) : null;
+  });
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('hotelId');
-
     if (id) {
       this.hotelId.set(Number(id));
-      this.loadHotelData(Number(id));
-      this.cargarDatosUsuario();
+      this.cargar(Number(id));
     } else {
       this.router.navigate(['/home/departamentos']);
     }
   }
 
-  cargarDatosUsuario(): void {
-    const user = this.authService.getCurrentUser();
-    if (user) {
-      this.clienteForm.patchValue({
-        nombreCompleto: `${user.nombre ?? ''} ${user.apellido ?? ''}`.trim(),
-        dni: user.dni || '',
-        correo: user.email || '',
-        telefono: user.telefono || '',
-      });
-      // La reserva se registra a nombre de la cuenta: estos datos son de solo lectura.
-      this.clienteForm.disable();
-    }
-  }
-
-  loadHotelData(hotelId: number): void {
+  private cargar(hotelId: number): void {
     this.loading.set(true);
-
-    this.reservaService.getHotelDetalle(hotelId).subscribe({
-      next: (data) => {
-        this.hotelData.set(data);
+    forkJoin({
+      hotel: this.reservaService.getHotelDetalle(hotelId),
+      ocupacion: this.reservaService.getOcupacion(hotelId, isoDateFromToday(0), isoDateFromToday(VENTANA_DIAS + 1)),
+    }).subscribe({
+      next: ({ hotel, ocupacion }) => {
+        this.hotelData.set(hotel);
+        this.ocupacion.set(ocupacion.habitaciones);
         this.loading.set(false);
-        // Cargar habitaciones disponibles automáticamente
-        this.cargarHabitacionesIniciales(hotelId);
       },
       error: (err) => {
         this.logger.error('Error cargando hotel:', err);
@@ -174,189 +126,77 @@ export class ReservaPageComponent implements OnInit {
     });
   }
 
-  cargarHabitacionesIniciales(hotelId: number): void {
-    // Fechas por defecto: una noche a partir de mañana (24 horas de anticipación)
-    const fechaInicio = isoDateFromToday(1);
-    const fechaFin = isoDateFromToday(2);
-
-    this.fechasForm.patchValue({
-      fechaInicio: fechaInicio,
-      fechaFin: fechaFin,
-    });
-
-    // Actualizar signals de fechas
-    this.fechaInicioSignal.set(fechaInicio);
-    this.fechaFinSignal.set(fechaFin);
-
-    this.buscarHabitaciones();
+  private estaLibre(habitacionId: number, inicio: string, fin: string): boolean {
+    const rangos = this.ocupacion().find((o) => o.habitacionId === habitacionId)?.ocupado ?? [];
+    return !rangos.some((r) => r.inicio < fin && r.fin > inicio);
   }
 
-  buscarHabitaciones(): void {
-    const fechas = this.fechasForm.getRawValue();
-    const hotelId = this.hotelId();
-
-    if (!fechas.fechaInicio || !fechas.fechaFin || !hotelId) {
-      return;
-    }
-
-    // Validar fechas
-    const inicio = new Date(fechas.fechaInicio);
-    const fin = new Date(fechas.fechaFin);
-
-    if (fin <= inicio) {
-      this.errorMessage.set('La fecha de salida debe ser posterior a la fecha de entrada');
-      return;
-    }
-
+  onInicio(valor: string | null): void {
+    this.fechaInicioSignal.set(valor);
+    this.fechaFinSignal.set(null);
+    this.habitacionesSeleccionadas.set([]);
     this.errorMessage.set(null);
-    this.loadingHabitaciones.set(true);
-
-    this.reservaService
-      .getHabitacionesDisponibles(hotelId, fechas.fechaInicio, fechas.fechaFin)
-      .subscribe({
-        next: (response) => {
-          this.habitacionesDisponibles.set(response.habitacionesDisponibles || []);
-          this.loadingHabitaciones.set(false);
-          // Reset selecciones al cambiar fechas
-          this.habitacionesSeleccionadas.set([{ index: 1, habitacionId: null }]);
-          this.nextIndex = 2;
-        },
-        error: (err) => {
-          this.logger.error('Error buscando habitaciones:', err);
-          this.habitacionesDisponibles.set([]);
-          this.loadingHabitaciones.set(false);
-          this.errorMessage.set('Error al buscar habitaciones disponibles');
-        },
-      });
   }
 
-  onFechaChange(): void {
-    const fechas = this.fechasForm.getRawValue();
-
-    // Actualizar signals de fechas para que computed se recalcule
-    this.fechaInicioSignal.set(fechas.fechaInicio || '');
-    this.fechaFinSignal.set(fechas.fechaFin || '');
-
-    if (fechas.fechaInicio && fechas.fechaFin) {
-      this.buscarHabitaciones();
-    }
+  onFin(valor: string | null): void {
+    this.fechaFinSignal.set(valor);
+    // Al cambiar el rango se conservan solo las habitaciones que siguen libres.
+    const libres = new Set(this.habitacionesDisponibles().map((h) => h.id));
+    this.habitacionesSeleccionadas.update((ids) => ids.filter((id) => libres.has(id)));
+    this.errorMessage.set(null);
   }
 
-  agregarHabitacion(): void {
-    const seleccionadas = this.habitacionesSeleccionadas();
-    const disponibles = this.habitacionesDisponibles();
-
-    // Verificar si hay más habitaciones disponibles
-    const idsSeleccionados = seleccionadas
-      .filter((s) => s.habitacionId !== null)
-      .map((s) => s.habitacionId);
-
-    const habsRestantes = disponibles.filter((h) => !idsSeleccionados.includes(h.id));
-
-    if (habsRestantes.length > 0) {
-      this.habitacionesSeleccionadas.set([
-        ...seleccionadas,
-        { index: this.nextIndex++, habitacionId: null },
-      ]);
-    }
+  estaSeleccionada(id: number): boolean {
+    return this.habitacionesSeleccionadas().includes(id);
   }
 
-  quitarHabitacion(index: number): void {
-    const seleccionadas = this.habitacionesSeleccionadas();
-    if (seleccionadas.length > 1) {
-      this.habitacionesSeleccionadas.set(seleccionadas.filter((s) => s.index !== index));
-    }
-  }
-
-  onHabitacionChange(index: number, event: Event): void {
-    const select = event.target as HTMLSelectElement;
-    const habitacionId = select.value ? Number(select.value) : null;
-
-    const seleccionadas = this.habitacionesSeleccionadas();
-    this.habitacionesSeleccionadas.set(
-      seleccionadas.map((s) => (s.index === index ? { ...s, habitacionId } : s)),
+  alternarHabitacion(id: number): void {
+    this.habitacionesSeleccionadas.update((ids) =>
+      ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id],
     );
   }
 
-  getHabitacionInfo(habitacionId: number): HabitacionResponse | undefined {
-    return this.habitacionesDisponibles().find((h) => h.id === habitacionId);
+  fechaLarga(iso: string | null): string {
+    return iso
+      ? parseIsoDate(iso).toLocaleDateString('es-PE', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })
+      : '—';
   }
 
   onSubmit(): void {
-    // Validar formulario de cliente
-    if (this.clienteForm.invalid) {
-      this.clienteForm.markAllAsTouched();
-      this.errorMessage.set('Complete todos los datos del cliente correctamente');
-      return;
-    }
-
-    // Validar fechas
-    if (this.fechasForm.invalid) {
-      this.errorMessage.set('Seleccione las fechas de entrada y salida');
-      return;
-    }
-
-    // Obtener IDs de habitaciones seleccionadas
-    const habitacionesIds = this.habitacionesSeleccionadas()
-      .filter((s) => s.habitacionId !== null)
-      .map((s) => s.habitacionId as number);
-
-    if (habitacionesIds.length === 0) {
-      this.errorMessage.set('Seleccione al menos una habitación');
-      return;
-    }
-
+    const inicio = this.fechaInicioSignal();
+    const fin = this.fechaFinSignal();
     const hotelId = this.hotelId();
+    const ids = this.seleccionadas().map((h) => h.id);
+
+    if (!inicio || !fin) {
+      this.errorMessage.set('Elige tus fechas de llegada y salida');
+      return;
+    }
+    if (ids.length === 0) {
+      this.errorMessage.set('Selecciona al menos una habitación');
+      return;
+    }
     if (!hotelId) return;
 
-    const clienteData = this.clienteForm.getRawValue();
-    const fechasData = this.fechasForm.getRawValue();
-
-    // Separar nombre completo en nombre y apellido
-    const nombreParts = (clienteData.nombreCompleto || '').trim().split(' ');
-    const nombre = nombreParts[0] || '';
-    const apellido = nombreParts.slice(1).join(' ') || '';
-
-    const reservaRequest: ReservaRequest = {
-      fechaInicio: fechasData.fechaInicio!,
-      fechaFin: fechasData.fechaFin!,
-      habitacionesIds: habitacionesIds,
-    };
+    const reservaRequest: ReservaRequest = { fechaInicio: inicio, fechaFin: fin, habitacionesIds: ids };
 
     this.submitting.set(true);
     this.errorMessage.set(null);
 
     this.reservaService.crearReserva(hotelId, reservaRequest).subscribe({
-      next: (response) => {
-        // Redirigir a página de pago
-        this.router.navigate(['/home/reserva', response.id, 'pago']);
-      },
+      next: (response) => this.router.navigate(['/home/reserva', response.id, 'pago']),
       error: (err) => {
         this.logger.error('Error creando reserva:', err);
         this.submitting.set(false);
-        this.errorMessage.set(err.error?.error || 'Error al crear la reserva. Intente nuevamente.');
+        this.errorMessage.set(err.error?.message || err.error?.error || 'Error al crear la reserva. Intente nuevamente.');
+        if (err.status === 409 || err.status === 400) {
+          // Alguien pudo reservar mientras elegías: se refresca el calendario y se limpia la selección.
+          this.habitacionesSeleccionadas.set([]);
+          this.reservaService
+            .getOcupacion(hotelId, isoDateFromToday(0), isoDateFromToday(VENTANA_DIAS + 1))
+            .subscribe({ next: (o) => this.ocupacion.set(o.habitaciones) });
+        }
       },
     });
-  }
-
-  // Getters para validaciones
-  get nombreCompletoInvalid(): boolean {
-    const control = this.clienteForm.get('nombreCompleto');
-    return !!(control?.invalid && control?.touched);
-  }
-
-  get dniInvalid(): boolean {
-    const control = this.clienteForm.get('dni');
-    return !!(control?.invalid && control?.touched);
-  }
-
-  get correoInvalid(): boolean {
-    const control = this.clienteForm.get('correo');
-    return !!(control?.invalid && control?.touched);
-  }
-
-  get telefonoInvalid(): boolean {
-    const control = this.clienteForm.get('telefono');
-    return !!(control?.invalid && control?.touched);
   }
 }

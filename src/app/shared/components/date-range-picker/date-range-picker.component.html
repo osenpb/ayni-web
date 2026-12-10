@@ -1,0 +1,81 @@
+<div class="rounded-2xl border border-neutral-200 bg-white p-4 sm:p-6">
+
+  <!-- Resumen: llegada / salida / noches -->
+  <div class="mb-5 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-neutral-200 bg-neutral-200">
+    <div class="bg-white px-4 py-3">
+      <p class="text-[10px] font-semibold uppercase tracking-[0.12em] text-neutral-400">Llegada</p>
+      <p class="mt-0.5 text-sm font-medium capitalize" [class]="inicio() ? 'text-neutral-900' : 'text-neutral-400'">{{ etiqueta(inicio()) }}</p>
+    </div>
+    <div class="bg-white px-4 py-3">
+      <p class="text-[10px] font-semibold uppercase tracking-[0.12em] text-neutral-400">Salida</p>
+      <p class="mt-0.5 text-sm font-medium capitalize" [class]="fin() ? 'text-neutral-900' : 'text-neutral-400'">{{ etiqueta(fin()) }}</p>
+    </div>
+  </div>
+
+  <div class="relative">
+    <button type="button" (click)="anterior()" [disabled]="!puedeRetroceder()" aria-label="Mes anterior"
+      class="absolute left-0 top-0 z-10 flex h-9 w-9 items-center justify-center rounded-full text-neutral-600 transition hover:bg-neutral-100 disabled:opacity-25 disabled:hover:bg-transparent">
+      <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+    </button>
+    <button type="button" (click)="siguiente()" [disabled]="!puedeAvanzar()" aria-label="Mes siguiente"
+      class="absolute right-0 top-0 z-10 flex h-9 w-9 items-center justify-center rounded-full text-neutral-600 transition hover:bg-neutral-100 disabled:opacity-25 disabled:hover:bg-transparent">
+      <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+    </button>
+
+    <div class="grid gap-8 md:grid-cols-2" (mouseleave)="salir()">
+      @for (mes of meses(); track mes.titulo; let n = $index) {
+        <div [class]="n === 1 ? 'hidden md:block' : ''">
+          <p class="mb-3 text-center text-sm font-semibold capitalize text-neutral-900">{{ mes.titulo }}</p>
+          <div class="grid grid-cols-7 text-center text-[11px] font-medium text-neutral-400">
+            @for (d of dias; track d) { <span class="pb-2">{{ d }}</span> }
+          </div>
+          <div class="grid grid-cols-7">
+            @for (c of mes.celdas; track $index) {
+              @if (c) {
+                <div class="relative flex h-11 items-center justify-center" [class.bg-bosque-50]="c.enRango">
+                  @if (c.mediaDer) { <span class="absolute inset-y-0 right-0 w-1/2 bg-bosque-50"></span> }
+                  @if (c.mediaIzq) { <span class="absolute inset-y-0 left-0 w-1/2 bg-bosque-50"></span> }
+                  <button type="button" (click)="elegir(c)" (mouseenter)="entrar(c)" [disabled]="!c.seleccionable"
+                    [attr.aria-label]="ariaDia(c)" [attr.aria-pressed]="c.esInicio || c.esFin"
+                    class="relative z-[1] flex h-10 w-10 items-center justify-center rounded-full text-sm transition-colors"
+                    [class.bg-bosque-900]="c.esInicio || c.esFin"
+                    [class.text-white]="c.esInicio || c.esFin"
+                    [class.font-semibold]="c.esInicio || c.esFin || c.esHoy"
+                    [class.hover:bg-neutral-100]="c.seleccionable && !c.esInicio && !c.esFin"
+                    [class.text-neutral-900]="c.seleccionable && !c.esInicio && !c.esFin"
+                    [class.text-neutral-300]="!c.seleccionable && !c.esInicio && !c.esFin"
+                    [class.line-through]="c.bloqueado"
+                    [class.cursor-not-allowed]="!c.seleccionable">
+                    {{ c.dia }}
+                  </button>
+                </div>
+              } @else {
+                <span></span>
+              }
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-neutral-100 pt-4 text-sm">
+    <p class="text-neutral-500">
+      @if (noches() > 0) {
+        <strong class="font-semibold text-neutral-900">{{ noches() }} {{ noches() === 1 ? 'noche' : 'noches' }}</strong>
+      } @else if (inicio()) {
+        Ahora elige tu día de salida
+      } @else {
+        Elige tu día de llegada
+      }
+      <span class="ml-3 inline-flex items-center gap-1.5 text-xs text-neutral-400">
+        <span class="text-neutral-300 line-through">12</span> sin disponibilidad
+      </span>
+    </p>
+    @if (inicio()) {
+      <button type="button" (click)="limpiar()" class="text-sm font-medium text-neutral-600 underline-offset-4 hover:text-neutral-900 hover:underline">
+        Borrar fechas
+      </button>
+    }
+  </div>
+</div>

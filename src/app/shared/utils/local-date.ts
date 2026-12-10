@@ -10,3 +10,22 @@ export function isoDateFromToday(days: number): string {
   date.setDate(date.getDate() + days);
   return toLocalIsoDate(date);
 }
+
+/** Convierte 'YYYY-MM-DD' en una fecha local (a mediodía no hace falta: se evita pasar por UTC). */
+export function parseIsoDate(iso: string): Date {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+
+export function addDaysIso(iso: string, days: number): string {
+  const date = parseIsoDate(iso);
+  date.setDate(date.getDate() + days);
+  return toLocalIsoDate(date);
+}
+
+/** Noches entre dos fechas ISO (fin - inicio). */
+export function nightsBetween(inicio: string, fin: string): number {
+  const a = parseIsoDate(inicio);
+  const b = parseIsoDate(fin);
+  return Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 86_400_000);
+}

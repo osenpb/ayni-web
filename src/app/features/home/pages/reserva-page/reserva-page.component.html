@@ -1,333 +1,169 @@
-<div class="min-h-screen bg-gray-100 py-8">
-  <div class="max-w-3xl mx-auto px-4">
-    <!-- Loading -->
+<div class="min-h-screen bg-neutral-50 pb-20 pt-24">
+  <div class="mx-auto max-w-6xl px-4">
+
     @if (loading()) {
-      <div class="flex justify-center items-center py-20">
-        <div class="flex items-center gap-3 text-gray-500">
-          <svg
-            class="animate-spin h-8 w-8 text-indigo-600"
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-          >
-            <circle
-              class="opacity-25"
-              cx="12"
-              cy="12"
-              r="10"
-              stroke="currentColor"
-              stroke-width="4"
-            ></circle>
-            <path
-              class="opacity-75"
-              fill="currentColor"
-              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-            ></path>
-          </svg>
-          <span class="text-xl">Cargando información del hotel...</span>
-        </div>
+      <div class="flex items-center justify-center gap-3 py-24 text-neutral-500">
+        <svg class="h-6 w-6 animate-spin text-bosque-900" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+        </svg>
+        Cargando información del hotel…
+      </div>
+    }
+
+    @if (!loading() && !hotelData()) {
+      <div class="mx-auto max-w-md py-24 text-center">
+        <p class="text-neutral-700">{{ errorMessage() || 'No encontramos este hotel.' }}</p>
+        <a routerLink="/home/hoteles" class="mt-6 inline-block text-sm font-medium text-bosque-900 hover:underline">← Volver a hoteles</a>
       </div>
     }
 
     @if (!loading() && hotelData()) {
-      <!-- Título -->
-      <div class="text-center mb-8">
-        <h1 class="text-3xl font-serif text-slate-800">
-          Reservar en {{ hotelData()?.hotel?.nombre }}
-        </h1>
-      </div>
+      <a routerLink="/home/hoteles" class="text-sm text-neutral-500 transition-colors hover:text-neutral-900">← Volver a hoteles</a>
 
-      <!-- Dirección -->
-      <div class="mb-6">
-        <p class="text-gray-600 font-medium">Dirección:</p>
-        <p class="text-gray-800">{{ hotelData()?.hotel?.direccion }}</p>
-      </div>
+      <header class="mb-8 mt-3">
+        <h1 class="text-3xl font-semibold tracking-tight text-neutral-900">{{ hotelData()?.hotel?.nombre }}</h1>
+        <p class="mt-1 flex items-center gap-1.5 text-sm text-neutral-500">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          {{ hotelData()?.hotel?.direccion }} · {{ hotelData()?.departamento?.nombre }}
+        </p>
+      </header>
 
-      <!-- Mensaje de error -->
-      @if (errorMessage()) {
-        <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-6 flex items-center gap-3">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="h-5 w-5 text-red-500 flex-shrink-0"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-            />
-          </svg>
-          <p class="text-red-700">{{ errorMessage() }}</p>
-        </div>
-      }
+      <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
 
-      <!-- Sección: Datos del Cliente -->
-      <div class="bg-white border border-gray-200 rounded-lg mb-6">
-        <div class="px-4 py-3 border-b border-gray-200">
-          <h2 class="text-lg font-medium text-gray-800">Datos de tu cuenta</h2>
-          <p class="text-xs text-gray-500 mt-1">La reserva se registra a nombre de tu cuenta.</p>
-        </div>
-        <div class="p-4">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- Nombre completo -->
-            <div>
-              <label class="block text-sm text-gray-600 mb-1">Nombre completo</label>
-              <input
-                type="text"
-                [formControl]="clienteForm.controls.nombreCompleto"
-                class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-amber-50"
-                [class.border-red-500]="nombreCompletoInvalid"
-                [class.border-gray-300]="!nombreCompletoInvalid"
-                placeholder="Juan Pérez"
-              />
-              @if (nombreCompletoInvalid) {
-                <p class="mt-1 text-sm text-red-500">Nombre requerido</p>
-              }
-            </div>
+        <!-- Columna principal -->
+        <div class="space-y-8">
 
-            <!-- DNI -->
-            <div>
-              <label class="block text-sm text-gray-600 mb-1">DNI</label>
-              <input
-                type="text"
-                [formControl]="clienteForm.controls.dni"
-                maxlength="8"
-                class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                [class.border-red-500]="dniInvalid"
-                [class.border-gray-300]="!dniInvalid"
-                placeholder="Ej. 12345678"
-              />
-              @if (dniInvalid) {
-                <p class="mt-1 text-sm text-red-500">DNI inválido (8 dígitos)</p>
-              }
-            </div>
+          <!-- 1. Fechas -->
+          <section>
+            <h2 class="mb-3 flex items-center gap-3 text-base font-semibold text-neutral-900">
+              <span class="flex h-6 w-6 items-center justify-center rounded-full bg-bosque-900 text-xs text-white">1</span>
+              ¿Cuándo te quedas?
+            </h2>
+            <app-date-range-picker
+              [minDate]="minDate" [maxDate]="maxDate"
+              [inicio]="fechaInicioSignal()" (inicioChange)="onInicio($event)"
+              [fin]="fechaFinSignal()" (finChange)="onFin($event)"
+              [nocheBloqueada]="nocheBloqueada" [rangoValido]="rangoValido" />
+          </section>
 
-            <!-- Correo electrónico -->
-            <div>
-              <label class="block text-sm text-gray-600 mb-1">Correo electrónico</label>
-              <input
-                type="email"
-                [formControl]="clienteForm.controls.correo"
-                class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-amber-50"
-                [class.border-red-500]="correoInvalid"
-                [class.border-gray-300]="!correoInvalid"
-                placeholder="correo@ejemplo.com"
-              />
-              @if (correoInvalid) {
-                <p class="mt-1 text-sm text-red-500">Correo inválido</p>
-              }
-            </div>
+          <!-- 2. Habitaciones -->
+          <section>
+            <h2 class="mb-3 flex items-center gap-3 text-base font-semibold text-neutral-900">
+              <span class="flex h-6 w-6 items-center justify-center rounded-full bg-bosque-900 text-xs text-white">2</span>
+              Elige tu habitación
+            </h2>
 
-            <!-- Teléfono -->
-            <div>
-              <label class="block text-sm text-gray-600 mb-1">Teléfono</label>
-              <input
-                type="text"
-                [formControl]="clienteForm.controls.telefono"
-                maxlength="9"
-                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                [class.border-red-500]="telefonoInvalid"
-                placeholder="Ej. 987654321"
-              />
-              @if (telefonoInvalid) {
-                <p class="mt-1 text-sm text-red-500">Teléfono inválido</p>
-              }
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Sección: Fechas de la Reserva -->
-      <div class="bg-white border border-gray-200 rounded-lg mb-6">
-        <div class="px-4 py-3 border-b border-gray-200">
-          <h2 class="text-lg font-medium text-gray-800">Fechas de la Reserva</h2>
-        </div>
-        <div class="p-4">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- Fecha de Entrada -->
-            <div>
-              <label class="block text-sm text-gray-600 mb-1">Fecha de Entrada</label>
-              <input
-                type="date"
-                [formControl]="fechasForm.controls.fechaInicio"
-                [min]="minDate"
-                (change)="onFechaChange()"
-                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              />
-            </div>
-
-            <!-- Fecha de Salida -->
-            <div>
-              <label class="block text-sm text-gray-600 mb-1">Fecha de Salida</label>
-              <input
-                type="date"
-                [formControl]="fechasForm.controls.fechaFin"
-                [min]="minDate"
-                (change)="onFechaChange()"
-                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Sección: Seleccionar habitaciones -->
-      <div class="bg-white border border-gray-200 rounded-lg mb-6">
-        <div class="px-4 py-3 border-b border-gray-200">
-          <h2 class="text-lg font-medium text-gray-800">Seleccionar habitaciones</h2>
-        </div>
-        <div class="p-4">
-          @if (loadingHabitaciones()) {
-            <div class="flex items-center gap-2 text-gray-500 py-4">
-              <svg
-                class="animate-spin h-5 w-5"
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-              >
-                <circle
-                  class="opacity-25"
-                  cx="12"
-                  cy="12"
-                  r="10"
-                  stroke="currentColor"
-                  stroke-width="4"
-                ></circle>
-                <path
-                  class="opacity-75"
-                  fill="currentColor"
-                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                ></path>
-              </svg>
-              <span>Buscando habitaciones disponibles...</span>
-            </div>
-          }
-
-          @if (!loadingHabitaciones() && habitacionesDisponibles().length === 0) {
-            <p class="text-gray-500 py-4">
-              No hay habitaciones disponibles para las fechas seleccionadas.
-            </p>
-          }
-
-          @if (!loadingHabitaciones() && habitacionesDisponibles().length > 0) {
-            <!-- Lista de habitaciones seleccionadas -->
-            @for (sel of habitacionesSeleccionadas(); track sel.index) {
-              <div class="mb-4">
-                <label class="block text-sm font-medium text-gray-700 mb-2">
-                  Habitación {{ $index + 1 }}
-                </label>
-
-                <select
-                  class="w-full md:w-auto px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-2"
-                  [value]="sel.habitacionId || ''"
-                  (change)="onHabitacionChange(sel.index, $event)"
-                >
-                  <option value="">-- Seleccionar --</option>
-                  @for (hab of getHabitacionesParaSelect(sel.index); track hab.id) {
-                    <option [value]="hab.id" [selected]="hab.id === sel.habitacionId">
-                      {{ hab.tipoHabitacion.nombre || 'Habitación' }} - S/
-                      {{ hab.precio.toFixed(1) }}
-                    </option>
-                  }
-                </select>
-
-                @if (habitacionesSeleccionadas().length > 1) {
-                  <button
-                    type="button"
-                    (click)="quitarHabitacion(sel.index)"
-                    class="ml-2 px-3 py-1 bg-red-500 text-white text-sm rounded hover:bg-red-600 transition"
-                  >
-                    Quitar
-                  </button>
-                }
+            @if (noches() === 0) {
+              <div class="rounded-2xl border border-dashed border-neutral-300 bg-white px-6 py-10 text-center text-sm text-neutral-500">
+                Elige tus fechas para ver las habitaciones libres
+                @if (desdePrecio(); as desde) { <span>· desde <strong class="text-neutral-800">{{ desde | currencySol }}</strong> por noche</span> }
               </div>
+            } @else {
+              <p class="mb-3 text-sm text-neutral-500">
+                {{ habitacionesDisponibles().length }}
+                {{ habitacionesDisponibles().length === 1 ? 'habitación libre' : 'habitaciones libres' }}
+                del {{ fechaLarga(fechaInicioSignal()) }} al {{ fechaLarga(fechaFinSignal()) }}. Puedes elegir más de una.
+              </p>
+              <ul class="space-y-3">
+                @for (hab of habitacionesDisponibles(); track hab.id) {
+                  <li>
+                    <button type="button" (click)="alternarHabitacion(hab.id)" [attr.aria-pressed]="estaSeleccionada(hab.id)"
+                      class="flex w-full items-center gap-4 rounded-2xl border bg-white p-4 text-left transition"
+                      [class]="estaSeleccionada(hab.id) ? 'border-bosque-900 ring-2 ring-bosque-900/15' : 'border-neutral-200 hover:border-neutral-400'">
+                      <div class="min-w-0 flex-1">
+                        <p class="text-sm font-semibold text-neutral-900">{{ hab.tipoHabitacion.nombre }}
+                          <span class="font-normal text-neutral-400">· Hab. {{ hab.numero }}</span>
+                        </p>
+                        <p class="mt-0.5 line-clamp-2 text-sm text-neutral-500">{{ hab.tipoHabitacion.descripcion }}</p>
+                        <p class="mt-2 inline-flex items-center gap-1.5 text-xs text-neutral-500">
+                          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m10-6.13a3 3 0 11-6 0 3 3 0 016 0zM7 10a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                          Hasta {{ hab.tipoHabitacion.capacidad }} {{ hab.tipoHabitacion.capacidad === 1 ? 'huésped' : 'huéspedes' }}
+                        </p>
+                      </div>
+                      <div class="shrink-0 text-right">
+                        <p class="text-lg font-semibold text-neutral-900">{{ hab.precio * noches() | currencySol }}</p>
+                        <p class="text-xs text-neutral-400">{{ hab.precio | currencySol }} × {{ noches() }} {{ noches() === 1 ? 'noche' : 'noches' }}</p>
+                        <span class="mt-2 inline-block rounded-full px-3 py-1 text-xs font-semibold"
+                          [class]="estaSeleccionada(hab.id) ? 'bg-bosque-900 text-white' : 'border border-neutral-300 text-neutral-700'">
+                          {{ estaSeleccionada(hab.id) ? 'Seleccionada ✓' : 'Seleccionar' }}
+                        </span>
+                      </div>
+                    </button>
+                  </li>
+                }
+              </ul>
             }
+          </section>
 
-            <!-- Botón Añadir habitación -->
-            @if (habitacionesDisponibles().length > habitacionesSeleccionadas().length) {
-              <button
-                type="button"
-                (click)="agregarHabitacion()"
-                class="px-4 py-2 border border-indigo-500 text-indigo-600 rounded-md hover:bg-indigo-50 transition"
-              >
-                Añadir habitación
-              </button>
-            }
+          <!-- 3. Huésped -->
+          <section>
+            <h2 class="mb-3 flex items-center gap-3 text-base font-semibold text-neutral-900">
+              <span class="flex h-6 w-6 items-center justify-center rounded-full bg-bosque-900 text-xs text-white">3</span>
+              Datos del huésped
+            </h2>
+            <div class="rounded-2xl border border-neutral-200 bg-white p-5">
+              <dl class="grid grid-cols-1 gap-x-8 gap-y-4 text-sm sm:grid-cols-2">
+                <div><dt class="text-[10px] font-semibold uppercase tracking-[0.12em] text-neutral-400">Nombre</dt>
+                  <dd class="mt-0.5 text-neutral-900">{{ usuario()?.nombre }} {{ usuario()?.apellido }}</dd></div>
+                <div><dt class="text-[10px] font-semibold uppercase tracking-[0.12em] text-neutral-400">DNI</dt>
+                  <dd class="mt-0.5 text-neutral-900">{{ usuario()?.dni }}</dd></div>
+                <div><dt class="text-[10px] font-semibold uppercase tracking-[0.12em] text-neutral-400">Correo</dt>
+                  <dd class="mt-0.5 text-neutral-900">{{ usuario()?.email }}</dd></div>
+                <div><dt class="text-[10px] font-semibold uppercase tracking-[0.12em] text-neutral-400">Teléfono</dt>
+                  <dd class="mt-0.5 text-neutral-900">{{ usuario()?.telefono || 'No registrado' }}</dd></div>
+              </dl>
+              <p class="mt-4 border-t border-neutral-100 pt-4 text-xs text-neutral-500">
+                La reserva se registra a nombre de tu cuenta.
+                <a routerLink="/home/cuenta" class="font-medium text-bosque-900 hover:underline">Editar mis datos</a>
+              </p>
+            </div>
+          </section>
+        </div>
 
-            <!-- Desglose de precios -->
-            <div class="mt-6 pt-4 border-t border-gray-200 space-y-2">
-              @if (subtotalPorNoche() > 0) {
-                <div class="flex justify-between text-gray-600">
-                  <span>Precio por noche:</span>
-                  <span>{{ subtotalPorNoche() | currencySol }}</span>
-                </div>
-                <div class="flex justify-between text-gray-600">
-                  <span>Noches:</span>
-                  <span>{{ noches() }}</span>
-                </div>
-                <div
-                  class="flex justify-between text-lg font-semibold text-gray-800 pt-2 border-t border-gray-100"
-                >
-                  <span>Total:</span>
-                  <span class="text-indigo-600">{{ total() | currencySol }}</span>
-                </div>
+        <!-- Resumen -->
+        <aside class="lg:sticky lg:top-24">
+          <div class="rounded-2xl border border-neutral-200 bg-white p-6">
+            <h2 class="text-base font-semibold text-neutral-900">Tu reserva</h2>
+            <p class="mt-1 text-sm text-neutral-500">{{ hotelData()?.hotel?.nombre }}</p>
+
+            <dl class="mt-5 space-y-3 border-t border-neutral-100 pt-5 text-sm">
+              <div class="flex justify-between gap-4"><dt class="text-neutral-500">Llegada</dt><dd class="text-right font-medium capitalize text-neutral-900">{{ fechaLarga(fechaInicioSignal()) }}</dd></div>
+              <div class="flex justify-between gap-4"><dt class="text-neutral-500">Salida</dt><dd class="text-right font-medium capitalize text-neutral-900">{{ fechaLarga(fechaFinSignal()) }}</dd></div>
+              <div class="flex justify-between gap-4"><dt class="text-neutral-500">Noches</dt><dd class="font-medium text-neutral-900">{{ noches() || '—' }}</dd></div>
+            </dl>
+
+            <div class="mt-5 border-t border-neutral-100 pt-5 text-sm">
+              @if (seleccionadas().length === 0) {
+                <p class="text-neutral-400">Aún no has elegido habitaciones.</p>
               } @else {
-                <p class="text-gray-500 text-sm">Seleccione una habitación para ver el precio</p>
+                <ul class="space-y-2">
+                  @for (hab of seleccionadas(); track hab.id) {
+                    <li class="flex items-start justify-between gap-3">
+                      <span class="text-neutral-700">{{ hab.tipoHabitacion.nombre }} <span class="text-neutral-400">· {{ hab.numero }}</span></span>
+                      <span class="shrink-0 font-medium text-neutral-900">{{ hab.precio * noches() | currencySol }}</span>
+                    </li>
+                  }
+                </ul>
               }
             </div>
-          }
-        </div>
-      </div>
 
-      <!-- Botón Reservar -->
-      <div class="text-center">
-        <button
-          type="button"
-          (click)="onSubmit()"
-          [disabled]="submitting() || total() === 0"
-          class="px-8 py-3 bg-green-600 text-white font-semibold rounded-md hover:bg-green-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          @if (submitting()) {
-            <span class="flex items-center justify-center gap-2">
-              <svg
-                class="animate-spin h-5 w-5"
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-              >
-                <circle
-                  class="opacity-25"
-                  cx="12"
-                  cy="12"
-                  r="10"
-                  stroke="currentColor"
-                  stroke-width="4"
-                ></circle>
-                <path
-                  class="opacity-75"
-                  fill="currentColor"
-                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                ></path>
-              </svg>
-              Procesando...
-            </span>
-          } @else {
-            Reservar
-          }
-        </button>
-      </div>
+            <div class="mt-5 flex items-baseline justify-between border-t border-neutral-100 pt-5">
+              <span class="text-sm font-medium text-neutral-500">Total</span>
+              <span class="text-2xl font-semibold text-neutral-900">{{ total() | currencySol }}</span>
+            </div>
 
-      <!-- Link volver -->
-      <div class="mt-8 text-center">
-        <a
-          [routerLink]="['/home/hoteles', hotelData()?.departamento?.id]"
-          class="text-indigo-600 hover:text-indigo-800 transition"
-        >
-          ← Volver a hoteles
-        </a>
+            @if (errorMessage()) {
+              <div class="mt-5 rounded-lg border border-red-100 bg-red-50 px-4 py-3"><p class="text-xs text-red-600">{{ errorMessage() }}</p></div>
+            }
+
+            <button type="button" (click)="onSubmit()" [disabled]="!puedeReservar()"
+              class="mt-5 w-full rounded-xl bg-bosque-900 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-bosque-800 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40">
+              {{ submitting() ? 'Reservando…' : 'Continuar al pago' }}
+            </button>
+            <p class="mt-3 text-center text-xs text-neutral-400">Aún no se te cobra. Pagas en el siguiente paso.</p>
+          </div>
+        </aside>
       </div>
     }
   </div>

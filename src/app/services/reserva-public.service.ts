@@ -7,6 +7,7 @@ import {
   HotelDetalleResponse,
   HotelResponse,
   HabitacionesDisponiblesResponse,
+  OcupacionHotelResponse,
   ReservaRequest,
   ReservaCreatedResponse,
   ReservaResponse,
@@ -115,6 +116,18 @@ export class ReservaPublicService {
       .pipe(
         catchError((error: any) => {
           this.logger.error('Error al obtener habitaciones disponibles:', error);
+          return throwError(() => error);
+        })
+      );
+  }
+
+  /** Rangos ocupados de cada habitación del hotel, para pintar el calendario. */
+  getOcupacion(hotelId: number, desde: string, hasta: string): Observable<OcupacionHotelResponse> {
+    return this.http
+      .get<OcupacionHotelResponse>(`${baseUrl}/hoteles/${hotelId}/ocupacion?desde=${desde}&hasta=${hasta}`)
+      .pipe(
+        catchError((error: any) => {
+          this.logger.error('Error al obtener la ocupación del hotel:', error);
           return throwError(() => error);
         })
       );

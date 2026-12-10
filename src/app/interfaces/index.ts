@@ -12,6 +12,7 @@ export * from './tipo-habitacion/tipo-habitacion-response.interface';
 // Habitación
 export * from './habitacion/habitacion-response.interface';
 export * from './habitacion/habitacion-request.interface';
+export * from './habitacion/ocupacion.interface';
 
 // Hotel
 export * from './hotel/hotel-response.interface';

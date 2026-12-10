@@ -48,16 +48,28 @@ const room = (id: number) => ({
   hotelId: 1,
 });
 
+/** Rangos ocupados de las tres habitaciones del mock; las pruebas los cambian cuando lo necesitan. */
+let occupied: { inicio: string; fin: string }[] = [];
+
 function bookingService() {
   return {
     getHotelDetalle: () =>
       of({
         hotel: { id: 1, nombre: 'H', direccion: 'D' },
         departamento: { id: 1, nombre: 'Lima' },
-        habitaciones: [],
+        habitaciones: [room(1), room(2), room(3)],
       }),
-    getHabitacionesDisponibles: () =>
-      of({ habitacionesDisponibles: [room(1), room(2), room(3)] }),
+    getOcupacion: () =>
+      of({
+        hotelId: 1,
+        desde: '2030-01-01',
+        hasta: '2031-01-01',
+        habitaciones: [
+          { habitacionId: 1, ocupado: occupied },
+          { habitacionId: 2, ocupado: occupied },
+          { habitacionId: 3, ocupado: occupied },
+        ],
+      }),
   };
 }
 
@@ -87,9 +99,9 @@ describe('Bugs conocidos', () => {
       return fixture.componentInstance;
     }
 
-    it('F01: la entrada por defecto respeta las 24 horas de anticipación', () => {
+    it('F01: la primera llegada posible respeta las 24 horas de anticipación', () => {
       const page = bookingPage(new Date(2030, 0, 10, 10, 0));
-      expect(page.fechaInicioSignal() >= '2030-01-11').toBeTrue();
+      expect(page.minDate >= '2030-01-11').toBeTrue();
     });
 
     // Solo detecta el fallo en zonas horarias detrás de UTC, como la de Perú.
@@ -103,17 +115,54 @@ describe('Bugs conocidos', () => {
     });
   });
 
-  it('F04: con 3 habitaciones libres y 2 filas, se puede añadir la tercera', () => {
-    setup([{ provide: ReservaPublicService, useValue: bookingService() }], { hotelId: '1' });
-    const fixture = TestBed.createComponent(ReservaPageComponent);
-    fixture.detectChanges();
-    const page = fixture.componentInstance;
-    page.habitacionesSeleccionadas.set([
-      { index: 1, habitacionId: 1 },
-      { index: 2, habitacionId: 2 },
-    ]);
-    fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).toContain('Añadir habitación');
+  describe('reserva con calendario', () => {
+    beforeEach(() => (occupied = []));
+
+    function page() {
+      setup([{ provide: ReservaPublicService, useValue: bookingService() }], { hotelId: '1' });
+      const fixture = TestBed.createComponent(ReservaPageComponent);
+      fixture.detectChanges();
+      return fixture.componentInstance;
+    }
+
+    it('F04: con 3 habitaciones libres se pueden seleccionar las tres', () => {
+      const p = page();
+      p.onInicio('2030-02-10');
+      p.onFin('2030-02-12');
+      [1, 2, 3].forEach((id) => p.alternarHabitacion(id));
+      expect(p.seleccionadas().length).toBe(3);
+      expect(p.total()).toBe(3 * 100 * 2);
+    });
+
+    it('F10: una noche con todas las habitaciones ocupadas se marca como bloqueada', () => {
+      occupied = [{ inicio: '2030-02-10', fin: '2030-02-12' }];
+      const p = page();
+      expect(p.nocheBloqueada('2030-02-10')).toBeTrue();
+      expect(p.nocheBloqueada('2030-02-11')).toBeTrue();
+      expect(p.nocheBloqueada('2030-02-12')).toBeFalse();
+      expect(p.nocheBloqueada('2030-02-09')).toBeFalse();
+    });
+
+    it('F11: se puede salir el día en que otra reserva entra, pero no cruzar días ocupados', () => {
+      occupied = [{ inicio: '2030-02-10', fin: '2030-02-12' }];
+      const p = page();
+      expect(p.rangoValido('2030-02-08', '2030-02-10')).toBeTrue();
+      expect(p.rangoValido('2030-02-09', '2030-02-11')).toBeFalse();
+      expect(p.rangoValido('2030-02-12', '2030-02-14')).toBeTrue();
+    });
+
+    it('F12: si solo una habitación está ocupada, las otras siguen disponibles', () => {
+      const p = page();
+      (p as unknown as { ocupacion: { set(v: unknown): void } }).ocupacion.set([
+        { habitacionId: 1, ocupado: [{ inicio: '2030-02-10', fin: '2030-02-12' }] },
+        { habitacionId: 2, ocupado: [] },
+        { habitacionId: 3, ocupado: [] },
+      ]);
+      p.onInicio('2030-02-10');
+      p.onFin('2030-02-12');
+      expect(p.habitacionesDisponibles().map((h) => h.id)).toEqual([2, 3]);
+      expect(p.nocheBloqueada('2030-02-10')).toBeFalse();
+    });
   });
 
   describe('Mis Reservas', () => {
