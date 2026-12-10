@@ -15,9 +15,7 @@
 
       @if (reserva()!.estado === 'CONFIRMADA') {
         <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-bosque-900/30 border border-bosque-900/50 mb-5">
-          <svg class="w-8 h-8 text-bosque-100" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-          </svg>
+          <lucide-icon name="check" class="w-8 h-8 text-bosque-100" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
         </div>
         <h1 class="text-3xl md:text-4xl font-semibold text-white tracking-tight mb-2">¡Reserva Confirmada!</h1>
         <p class="text-neutral-400 text-sm">Tu pago ha sido procesado exitosamente.</p>
@@ -25,9 +23,7 @@
 
       @if (reserva()!.estado === 'PENDIENTE') {
         <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-amber-500/20 border border-amber-500/40 mb-5">
-          <svg class="w-8 h-8 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-          </svg>
+          <lucide-icon name="clock" class="w-8 h-8 text-amber-400" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
         </div>
         <h1 class="text-3xl md:text-4xl font-semibold text-white tracking-tight mb-2">Reserva Pendiente</h1>
         <p class="text-neutral-400 text-sm">Completa el pago para confirmar tu reserva.</p>
@@ -35,9 +31,7 @@
 
       @if (reserva()!.estado === 'CANCELADA') {
         <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-neutral-700/50 border border-neutral-600 mb-5">
-          <svg class="w-8 h-8 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
+          <lucide-icon name="x" class="w-8 h-8 text-neutral-400" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
         </div>
         <h1 class="text-3xl md:text-4xl font-semibold text-white tracking-tight mb-2">Reserva Cancelada</h1>
         <p class="text-neutral-400 text-sm">Esta reserva ha sido cancelada.</p>

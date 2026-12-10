@@ -1,3 +1,4 @@
+import { LucideAngularModule } from 'lucide-angular';
 import { ChangeDetectionStrategy, Component, inject, OnInit, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -10,7 +11,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
 @Component({
   standalone: true,
   selector: 'app-hoteles-page',
-  imports: [CommonModule, RouterLink, FormsModule],
+  imports: [LucideAngularModule, CommonModule, RouterLink, FormsModule],
   templateUrl: './hoteles-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

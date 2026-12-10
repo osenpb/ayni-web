@@ -27,10 +27,7 @@
       <!-- Error -->
       @if (errorMessage()) {
         <div class="bg-red-50 border border-red-100 rounded-xl px-4 py-3.5 mb-6 flex items-center gap-3">
-          <svg class="h-5 w-5 text-red-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-          </svg>
+          <lucide-icon name="circle-alert" class="h-5 w-5 text-red-400 shrink-0" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
           <p class="text-red-700 text-sm">{{ errorMessage() }}</p>
         </div>
       }
@@ -38,10 +35,7 @@
       <!-- Status info -->
       @if (statusMessage()) {
         <div class="bg-neutral-100 border border-neutral-200 rounded-xl px-4 py-3.5 mb-6 flex items-center gap-3">
-          <svg class="h-5 w-5 text-neutral-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-          </svg>
+          <lucide-icon name="info" class="h-5 w-5 text-neutral-500 shrink-0" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
           <p class="text-neutral-700 text-sm">{{ statusMessage() }}</p>
         </div>
       }
@@ -50,10 +44,7 @@
       @if (!sdkReady()) {
         <div class="bg-amber-50 border border-amber-100 rounded-xl px-4 py-3.5 mb-6 flex items-center justify-between gap-4">
           <div class="flex items-center gap-3">
-            <svg class="h-5 w-5 text-amber-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-            </svg>
+            <lucide-icon name="circle-alert" class="h-5 w-5 text-amber-500 shrink-0" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
             <p class="text-amber-800 text-sm">Cargando Mercado Pago…</p>
           </div>
           <button type="button" (click)="reintentarCargaSdk()"
@@ -72,10 +63,7 @@
             <!-- Cabecera del form -->
             <div class="px-6 py-4 border-b border-neutral-100 flex items-center gap-3">
               <div class="w-9 h-9 bg-bosque-50 rounded-lg flex items-center justify-center">
-                <svg class="w-5 h-5 text-bosque-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                    d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
-                </svg>
+                <lucide-icon name="credit-card" class="w-5 h-5 text-bosque-900" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
               </div>
               <div>
                 <h2 class="text-sm font-semibold text-neutral-800 tracking-tight">Datos de la Tarjeta</h2>
@@ -169,10 +157,7 @@
                   </svg>
                   Procesando pago…
                 } @else {
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-                  </svg>
+                  <lucide-icon name="lock" class="w-4 h-4" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
                   Pagar {{ total() | currencySol }}
                 }
               </button>
@@ -182,10 +167,7 @@
 
           <!-- Pago seguro -->
           <div class="mt-4 flex items-center gap-2 text-xs text-neutral-400">
-            <svg class="w-4 h-4 text-bosque-900 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-            </svg>
+            <lucide-icon name="shield-check" class="w-4 h-4 text-bosque-900 shrink-0" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
             <span>Pago seguro procesado por Mercado Pago</span>
           </div>
         </div>
@@ -201,9 +183,7 @@
       <div class="mt-10 text-center">
         <a routerLink="/home"
           class="inline-flex items-center gap-1.5 text-sm text-neutral-400 hover:text-bosque-900 transition-colors">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-          </svg>
+          <lucide-icon name="chevron-left" class="w-4 h-4" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
           Cancelar y volver al inicio
         </a>
       </div>

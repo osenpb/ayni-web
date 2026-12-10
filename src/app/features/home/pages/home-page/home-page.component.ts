@@ -1,3 +1,4 @@
+import { LucideAngularModule } from 'lucide-angular';
 import { ChangeDetectionStrategy, Component, computed, inject, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
@@ -12,7 +13,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
 @Component({
   standalone: true,
   selector: 'app-home-page',
-  imports: [CommonModule, RouterLink, ExperiencesGalleryComponent, HotelMapHeroComponent],
+  imports: [LucideAngularModule, CommonModule, RouterLink, ExperiencesGalleryComponent, HotelMapHeroComponent],
   templateUrl: './home-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

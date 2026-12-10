@@ -1,3 +1,4 @@
+import { LucideAngularModule } from 'lucide-angular';
 import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -11,7 +12,7 @@ import { NotificationService } from '../../../../../core/services/notification.s
 @Component({
   standalone: true,
   selector: 'app-list-hotel',
-  imports: [CommonModule, RouterLink, FormsModule],
+  imports: [LucideAngularModule, CommonModule, RouterLink, FormsModule],
   templateUrl: './list-hotel.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

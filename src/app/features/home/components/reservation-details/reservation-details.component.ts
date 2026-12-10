@@ -1,3 +1,4 @@
+import { LucideAngularModule } from 'lucide-angular';
 import { Component, computed, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -8,7 +9,7 @@ import { ReservaResponse } from '../../interfaces';
 @Component({
   selector: 'app-reservation-details',
   standalone: true,
-  imports: [CommonModule],
+  imports: [LucideAngularModule, CommonModule],
   templateUrl: './reservation-details.component.html',
 })
 export class ReservationDetailsComponent {

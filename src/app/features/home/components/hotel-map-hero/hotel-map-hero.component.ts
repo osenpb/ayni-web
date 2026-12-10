@@ -1,3 +1,4 @@
+import { LucideAngularModule } from 'lucide-angular';
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
@@ -52,7 +53,7 @@ const COS_LAT = Math.cos((-9.5 * Math.PI) / 180);
 @Component({
   standalone: true,
   selector: 'app-hotel-map-hero',
-  imports: [RouterLink],
+  imports: [LucideAngularModule, RouterLink],
   templateUrl: './hotel-map-hero.component.html',
   styleUrl: './hotel-map-hero.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

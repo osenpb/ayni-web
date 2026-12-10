@@ -1,3 +1,4 @@
+import { LucideAngularModule } from 'lucide-angular';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -22,7 +23,7 @@ Chart.register(...registerables);
 @Component({
   standalone: true,
   selector: 'app-dashboard-page',
-  imports: [CommonModule, RouterLink, CurrencySolPipe, EstadoBadgePipe],
+  imports: [LucideAngularModule, CommonModule, RouterLink, CurrencySolPipe, EstadoBadgePipe],
   templateUrl: './dashboard-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

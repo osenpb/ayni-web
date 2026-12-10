@@ -1,3 +1,4 @@
+import { LucideAngularModule } from 'lucide-angular';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -8,7 +9,7 @@ import { environment } from '../../../../../environments/environments';
 @Component({
   standalone: true,
   selector: 'app-contacto-page',
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [LucideAngularModule, CommonModule, FormsModule, RouterLink],
   templateUrl: './contacto-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

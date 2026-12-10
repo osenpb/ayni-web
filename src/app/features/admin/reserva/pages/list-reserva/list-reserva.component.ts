@@ -1,3 +1,4 @@
+import { LucideAngularModule } from 'lucide-angular';
 import { ReservaListResponse } from '../../../../../interfaces';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -13,7 +14,7 @@ import { FormatDatePipe } from '../../../../../shared/pipes/format-date.pipe';
 @Component({
   standalone: true,
   selector: 'app-list-reserva',
-  imports: [
+  imports: [LucideAngularModule, 
     CommonModule,
     RouterLink,
     FormsModule,

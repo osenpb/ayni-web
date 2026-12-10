@@ -1,3 +1,4 @@
+import { LucideAngularModule } from 'lucide-angular';
 import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -9,7 +10,7 @@ import { LoggerService } from '../../../../../core/services/logger.service';
 @Component({
   standalone: true,
   selector: 'app-select-departamento',
-  imports: [CommonModule, RouterLink],
+  imports: [LucideAngularModule, CommonModule, RouterLink],
   templateUrl: './select-departamento.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

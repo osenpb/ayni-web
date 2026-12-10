@@ -15,11 +15,11 @@
   <div class="relative">
     <button type="button" (click)="anterior()" [disabled]="!puedeRetroceder()" aria-label="Mes anterior"
       class="absolute left-0 top-0 z-10 flex h-9 w-9 items-center justify-center rounded-full text-neutral-600 transition hover:bg-neutral-100 disabled:opacity-25 disabled:hover:bg-transparent">
-      <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+      <lucide-icon name="chevron-left" class="h-4 w-4" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
     </button>
     <button type="button" (click)="siguiente()" [disabled]="!puedeAvanzar()" aria-label="Mes siguiente"
       class="absolute right-0 top-0 z-10 flex h-9 w-9 items-center justify-center rounded-full text-neutral-600 transition hover:bg-neutral-100 disabled:opacity-25 disabled:hover:bg-transparent">
-      <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+      <lucide-icon name="chevron-right" class="h-4 w-4" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
     </button>
 
     <div class="grid gap-8 md:grid-cols-2" (mouseleave)="salir()">

@@ -91,3 +91,5 @@
   /* El panel de administración mantiene títulos funcionales en sans */
   .admin-shell h1, .admin-shell h2, .admin-shell h3 { font-family: var(--font-sans); letter-spacing: 0; }
 }
+
+lucide-icon { display: inline-flex; flex-shrink: 0; }

@@ -32,23 +32,16 @@
             class="flex items-center justify-between px-6 py-4 border-b border-gray-100 last:border-b-0 hover:bg-gray-50 transition-colors cursor-pointer group">
             <div class="flex items-center gap-3">
               <div class="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center">
-                <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                </svg>
+                <lucide-icon name="map-pin" class="w-5 h-5 text-amber-600" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
               </div>
               <span class="text-gray-800 font-medium group-hover:text-indigo-600 transition-colors">{{ dep.nombre }}</span>
             </div>
-            <svg class="w-5 h-5 text-gray-400 group-hover:text-indigo-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-            </svg>
+            <lucide-icon name="chevron-right" class="w-5 h-5 text-gray-400 group-hover:text-indigo-600 transition-colors" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
           </a>
         }
       } @else {
         <div class="p-12 text-center text-gray-500">
-          <svg class="w-12 h-12 mx-auto text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
-          </svg>
+          <lucide-icon name="building-2" class="w-12 h-12 mx-auto text-gray-300 mb-4" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
           <p class="text-lg font-semibold">No hay departamentos registrados</p>
           <p class="text-sm mt-1">Primero debe crear departamentos en la sección correspondiente</p>
         </div>

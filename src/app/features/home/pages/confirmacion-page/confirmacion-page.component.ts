@@ -1,3 +1,4 @@
+import { LucideAngularModule } from 'lucide-angular';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
@@ -20,7 +21,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
 @Component({
   standalone: true,
   selector: 'app-confirmacion-page',
-  imports: [
+  imports: [LucideAngularModule, 
     CommonModule,
     LoadingSpinnerComponent,
     ErrorDisplayComponent,

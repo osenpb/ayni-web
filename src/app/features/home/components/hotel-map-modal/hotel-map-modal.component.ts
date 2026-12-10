@@ -1,3 +1,4 @@
+import { LucideAngularModule } from 'lucide-angular';
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
@@ -27,6 +28,7 @@ const PERU_BOUNDS = L.latLngBounds([-18.45, -81.45], [0.1, -68.5]);
   standalone: true,
   selector: 'app-hotel-map-modal',
   templateUrl: './hotel-map-modal.component.html',
+  imports: [LucideAngularModule],
   styleUrl: './hotel-map-modal.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

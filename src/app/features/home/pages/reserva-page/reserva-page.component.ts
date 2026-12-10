@@ -1,3 +1,4 @@
+import { LucideAngularModule } from 'lucide-angular';
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -21,7 +22,7 @@ const VENTANA_DIAS = 365;
 @Component({
   standalone: true,
   selector: 'app-reserva-page',
-  imports: [CommonModule, RouterLink, CurrencySolPipe, DateRangePickerComponent],
+  imports: [LucideAngularModule, CommonModule, RouterLink, CurrencySolPipe, DateRangePickerComponent],
   templateUrl: './reserva-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

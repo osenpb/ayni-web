@@ -19,9 +19,7 @@
         <div class="w-full md:w-auto md:min-w-[340px]">
           <div class="flex items-center bg-white border border-neutral-200 rounded-xl overflow-hidden shadow-sm focus-within:border-bosque-600 transition-colors duration-200">
             <div class="pl-4 text-neutral-400">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-              </svg>
+              <lucide-icon name="search" class="w-5 h-5" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
             </div>
             <input
               type="text"
@@ -51,7 +49,7 @@
         }
         <button type="button" (click)="mapaAbierto.set(true)"
           class="ml-auto inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white px-4 py-1.5 text-sm font-medium text-bosque-900 transition hover:bg-neutral-100">
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 20l-5.45-2.73A1 1 0 013 16.38V5.62a1 1 0 011.45-.9L9 7m0 13l6-3m-6 3V7m6 10l5.55 2.28A1 1 0 0021 18.38V7.62a1 1 0 00-.55-.89L15 4m0 13V4m0 0L9 7"/></svg>
+          <lucide-icon name="map" class="h-4 w-4" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
           Ver en el mapa
         </button>
       </div>
@@ -120,7 +118,7 @@
                   </span>
                   <span class="inline-flex items-center gap-1 font-medium text-terracota-100 transition-transform group-hover:translate-x-1">
                     Explorar
-                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    <lucide-icon name="arrow-right" class="h-4 w-4" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
                   </span>
                 </div>
               </div>
@@ -132,9 +130,7 @@
       @if (!loading() && departamentosFiltrados().length === 0) {
         <div class="max-w-sm mx-auto text-center py-20">
           <div class="w-16 h-16 bg-neutral-100 rounded-full flex items-center justify-center mx-auto mb-5 text-neutral-300">
-            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-            </svg>
+            <lucide-icon name="search" class="w-8 h-8" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
           </div>
           <h3 class="text-xl font-semibold text-neutral-800 mb-2 tracking-tight">Sin resultados</h3>
           <p class="text-neutral-400 text-sm mb-8 leading-relaxed">

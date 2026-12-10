@@ -19,7 +19,7 @@
         <form class="mt-9 flex max-w-lg items-stretch overflow-hidden rounded-xl border-[3px] border-terracota-500 bg-white shadow-lg shadow-bosque-900/10"
           (submit)="$event.preventDefault(); buscarDestino(q.value)">
           <label class="flex flex-1 items-center gap-3 px-4">
-            <svg class="h-5 w-5 shrink-0 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <lucide-icon name="search" class="h-5 w-5 shrink-0 text-neutral-400" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
             <input #q type="text" placeholder="¿A dónde quieres ir?" aria-label="Destino"
               class="w-full bg-transparent py-4 text-sm text-neutral-900 outline-none placeholder:text-neutral-500" />
           </label>
@@ -75,9 +75,7 @@
 
         <div class="group bg-white border border-neutral-200 rounded-xl p-7 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-300">
           <div class="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-bosque-50 text-bosque-900 transition-transform group-hover:scale-105">
-            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
-            </svg>
+            <lucide-icon name="sun" class="h-6 w-6" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
           </div>
           <h3 class="mb-2 text-base font-semibold text-neutral-900">Nuestra Misión</h3>
           <p class="text-sm leading-relaxed text-neutral-500">
@@ -87,9 +85,7 @@
 
         <div class="group bg-white border border-neutral-200 rounded-xl p-7 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-300">
           <div class="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-bosque-50 text-bosque-900 transition-transform group-hover:scale-105">
-            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0zM2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-            </svg>
+            <lucide-icon name="eye" class="h-6 w-6" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
           </div>
           <h3 class="mb-2 text-base font-semibold text-neutral-900">Nuestra Visión</h3>
           <p class="text-sm leading-relaxed text-neutral-500">
@@ -99,9 +95,7 @@
 
         <div class="group bg-white border border-neutral-200 rounded-xl p-7 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-300">
           <div class="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-bosque-50 text-bosque-900 transition-transform group-hover:scale-105">
-            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-            </svg>
+            <lucide-icon name="zap" class="h-6 w-6" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
           </div>
           <h3 class="mb-2 text-base font-semibold text-neutral-900">Valores Ayni</h3>
           <p class="text-sm leading-relaxed text-neutral-500">
@@ -177,27 +171,19 @@
       <a routerLink="/home/departamentos"
         class="mt-8 inline-flex items-center gap-2.5 rounded-lg bg-bosque-900 hover:bg-bosque-800 px-8 py-4 text-sm font-semibold text-white transition-all active:scale-97">
         Reservar ahora
-        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-        </svg>
+        <lucide-icon name="arrow-right" class="h-4 w-4" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
       </a>
       <div class="mt-8 flex flex-wrap justify-center gap-6 text-xs text-neutral-500">
         <span class="flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5 text-bosque-100" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
-          </svg>
+          <lucide-icon name="check" class="w-3.5 h-3.5 text-bosque-100" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
           Cancelación flexible
         </span>
         <span class="flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5 text-bosque-100" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
-          </svg>
+          <lucide-icon name="check" class="w-3.5 h-3.5 text-bosque-100" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
           Sin cargos ocultos
         </span>
         <span class="flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5 text-bosque-100" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
-          </svg>
+          <lucide-icon name="check" class="w-3.5 h-3.5 text-bosque-100" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
           Pago seguro
         </span>
       </div>

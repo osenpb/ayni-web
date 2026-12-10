@@ -1,3 +1,4 @@
+import { LucideAngularModule } from 'lucide-angular';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -72,7 +73,7 @@ declare global {
 @Component({
   standalone: true,
   selector: 'app-pago-page',
-  imports: [CommonModule, RouterLink, CurrencySolPipe, LoadingSpinnerComponent, ReservaSummaryComponent],
+  imports: [LucideAngularModule, CommonModule, RouterLink, CurrencySolPipe, LoadingSpinnerComponent, ReservaSummaryComponent],
   templateUrl: './pago-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -1,3 +1,4 @@
+import { LucideAngularModule } from 'lucide-angular';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { RegisterRequest } from '../../../../interfaces/auth/auth.interface';
@@ -8,7 +9,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
 @Component({
   selector: 'app-register-page',
   standalone: true,
-  imports: [RouterLink, ReactiveFormsModule],
+  imports: [LucideAngularModule, RouterLink, ReactiveFormsModule],
   templateUrl: './register-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

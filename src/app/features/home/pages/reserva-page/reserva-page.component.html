@@ -24,7 +24,7 @@
       <header class="mb-8 mt-3">
         <h1 class="text-3xl font-semibold tracking-tight text-neutral-900">{{ hotelData()?.hotel?.nombre }}</h1>
         <p class="mt-1 flex items-center gap-1.5 text-sm text-neutral-500">
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <lucide-icon name="map-pin" class="h-4 w-4" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
           {{ hotelData()?.hotel?.direccion }} · {{ hotelData()?.departamento?.nombre }}
         </p>
       </header>
@@ -77,7 +77,7 @@
                         </p>
                         <p class="mt-0.5 line-clamp-2 text-sm text-neutral-500">{{ hab.tipoHabitacion.descripcion }}</p>
                         <p class="mt-2 inline-flex items-center gap-1.5 text-xs text-neutral-500">
-                          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m10-6.13a3 3 0 11-6 0 3 3 0 016 0zM7 10a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                          <lucide-icon name="users" class="h-3.5 w-3.5" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
                           Hasta {{ hab.tipoHabitacion.capacidad }} {{ hab.tipoHabitacion.capacidad === 1 ? 'huésped' : 'huéspedes' }}
                         </p>
                       </div>

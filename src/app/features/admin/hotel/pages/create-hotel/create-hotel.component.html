@@ -6,9 +6,7 @@
       <h1 class="text-3xl font-bold text-gray-800">Crear Hotel</h1>
       <button (click)="volver()"
         class="px-5 py-2.5 bg-gray-200 text-gray-700 font-medium rounded-lg hover:bg-gray-300 transition flex items-center gap-2">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-        </svg>
+        <lucide-icon name="arrow-left" class="w-4 h-4" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
         Volver
       </button>
     </div>
@@ -76,9 +74,7 @@
             </svg>
             Creando...
             } @else {
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-            </svg>
+            <lucide-icon name="plus" class="w-5 h-5" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
             Crear Hotel
             }
           </button>

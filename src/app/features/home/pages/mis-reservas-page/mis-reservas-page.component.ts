@@ -1,3 +1,4 @@
+import { LucideAngularModule } from 'lucide-angular';
 import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -14,7 +15,7 @@ import { EditReservaModalComponent } from '../../components/edit-reserva-modal/e
 @Component({
   standalone: true,
   selector: 'app-mis-reservas-page',
-  imports: [
+  imports: [LucideAngularModule, 
     CommonModule,
     FormsModule,
     RouterLink,

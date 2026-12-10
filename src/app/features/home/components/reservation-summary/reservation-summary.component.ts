@@ -1,3 +1,4 @@
+import { LucideAngularModule } from 'lucide-angular';
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -8,7 +9,7 @@ import { FormatDatePipe } from '../../../../shared/pipes/format-date.pipe';
 @Component({
   selector: 'app-reservation-summary',
   standalone: true,
-  imports: [CommonModule, CurrencySolPipe, FormatDatePipe],
+  imports: [LucideAngularModule, CommonModule, CurrencySolPipe, FormatDatePipe],
   templateUrl: './reservation-summary.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
