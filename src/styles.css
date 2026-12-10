@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  /* Arcilla cálida — acción principal, errores */
-  --color-ayni-950: #2A0E04;
-  --color-ayni-900: #3D1A0E;
-  --color-ayni-800: #6B2D15;
-  --color-ayni-700: #8B3A1A;
-  --color-ayni-600: #A84825;
-  --color-ayni-500: #C45A30;
-  --color-ayni-400: #D4784F;
-  --color-ayni-300: #E4A080;
-  --color-ayni-200: #F0C4A8;
-  --color-ayni-100: #FAE8DC;
-  --color-ayni-50:  #FDF5F0;
+  /* Coral — acción principal, errores (paleta "Misty Morning") */
+  --color-ayni-950: #2B1410;
+  --color-ayni-900: #4A2217;
+  --color-ayni-800: #7A3A29;
+  --color-ayni-700: #9A4A35;
+  --color-ayni-600: #B85A41;
+  --color-ayni-500: #D97A60;
+  --color-ayni-400: #E39981;
+  --color-ayni-300: #ECB8A4;
+  --color-ayni-200: #F2D0C3;
+  --color-ayni-100: #F8E6DE;
+  --color-ayni-50:  #FCF3EF;
 
   /* Dorado inca — pago, estado pendiente, premium */
   --color-oro-800: #5C4208;
@@ -37,32 +37,45 @@
   --color-selva-100: #D0ECEB;
   --color-selva-50:  #EEF8F7;
 
-  /* Arena cálida — reemplaza todos los gray-* del proyecto */
-  --color-arena-950: #1C1410;
-  --color-arena-900: #2C2018;
-  --color-arena-800: #3E2E24;
-  --color-arena-700: #5C4A3C;
-  --color-arena-600: #7A6458;
-  --color-arena-500: #9A8478;
-  --color-arena-400: #BAA898;
-  --color-arena-300: #D5C8BE;
-  --color-arena-200: #E8DED8;
-  --color-arena-100: #F2EDE8;
-  --color-arena-50:  #FAF7F4;
+  /* Arena / malva — reemplaza los gray-* del proyecto */
+  --color-arena-950: #1B1417;
+  --color-arena-900: #2E2429;
+  --color-arena-800: #43363C;
+  --color-arena-700: #5F5058;
+  --color-arena-600: #7C6D75;
+  --color-arena-500: #9C8F96;
+  --color-arena-400: #BCB0B6;
+  --color-arena-300: #D3C8CE;
+  --color-arena-200: #DDD3D9;
+  --color-arena-100: #EAE3E7;
+  --color-arena-50:  #F6F2F4;
 
-  /* Verde bosque — acento navbar/CTA alternativo */
-  --color-bosque-900: #2D3A2D;
-  --color-bosque-800: #3A4A3A;
-  --color-bosque-100: #D6DDD6;
-  --color-bosque-50:  #EEF1EE;
+  /* Neutros fríos: sustituyen a la escala neutral por defecto de Tailwind */
+  --color-neutral-50:  #F4F5F7;
+  --color-neutral-100: #ECEDF0;
+  --color-neutral-200: #E1DADF;
+  --color-neutral-300: #CFC7CD;
+  --color-neutral-400: #868F9B;
+  --color-neutral-500: #66707C;
+  --color-neutral-600: #4F5B66;
+  --color-neutral-700: #3A4853;
+  --color-neutral-800: #28363F;
+  --color-neutral-900: #1B2A34;
+  --color-neutral-950: #111B22;
+
+  /* Azul pizarra — navbar, CTA alternativo y marca (antes verde bosque) */
+  --color-bosque-900: #233844;
+  --color-bosque-800: #30495A;
+  --color-bosque-100: #D6DFE4;
+  --color-bosque-50:  #EDF2F5;
 
   /* Tipografía */
   /* Terracota peruano — CTA principal del sistema de hotel */
-  --color-terracota-50:  #FDDDD5;
-  --color-terracota-100: #FBB8A4;
-  --color-terracota-500: #D4451A;
-  --color-terracota-600: #B33A15;
-  --color-terracota-900: #7A2210;
+  --color-terracota-50:  #F9E3DA;
+  --color-terracota-100: #F2B8A6;
+  --color-terracota-500: #C8553A;
+  --color-terracota-600: #AD452D;
+  --color-terracota-900: #6E2A1C;
 
   --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-sans:    'Figtree', system-ui, sans-serif;

@@ -154,7 +154,7 @@ export class HotelMapHeroComponent implements AfterViewInit, OnDestroy {
     ctx.scale(dpr, dpr);
     ctx.clearRect(0, 0, w, h);
 
-    ctx.fillStyle = 'rgba(5, 9, 7, 0.9)';
+    ctx.fillStyle = 'rgba(9, 16, 21, 0.9)';
     ctx.fillRect(0, 0, w, h);
 
     const trazar = (anillo: Ring) => {
