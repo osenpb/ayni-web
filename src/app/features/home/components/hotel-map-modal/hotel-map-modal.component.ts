@@ -51,9 +51,8 @@ export class HotelMapModalComponent implements AfterViewInit, OnDestroy {
     this.map = L.map(this.mapEl().nativeElement, {
       zoomControl: false,
       attributionControl: true,
-      minZoom: 5,
       maxZoom: 14,
-      maxBounds: PERU_BOUNDS.pad(0.25),
+      maxBounds: PERU_BOUNDS.pad(0.1),
       zoomSnap: 0.25,
     });
     this.map.attributionControl.setPrefix(false);
@@ -62,7 +61,7 @@ export class HotelMapModalComponent implements AfterViewInit, OnDestroy {
       attribution: 'Imágenes © Esri, Maxar, Earthstar Geographics',
       maxZoom: 14,
     }).addTo(this.map);
-    this.map.fitBounds(PERU_BOUNDS, { animate: false });
+    this.encuadrar();
 
     this.http.get<GeoJSON.FeatureCollection>('/geo/peru-departamentos.geojson').subscribe({
       next: (geo) =>
@@ -77,7 +76,19 @@ export class HotelMapModalComponent implements AfterViewInit, OnDestroy {
     this.pintarMarcadores();
     this.map.on('zoomend', () => this.pintarMarcadores());
     // El modal aparece con animación: se recalcula el tamaño cuando termina.
-    setTimeout(() => this.map?.invalidateSize(), 260);
+    setTimeout(() => this.encuadrar(), 280);
+  }
+
+  /** Vista completa del territorio peruano; es también el máximo alejamiento permitido. */
+  private encuadrar(): void {
+    const map = this.map;
+    if (!map) return;
+    map.invalidateSize(false);
+    map.setMinZoom(0);
+    const zoom = map.getBoundsZoom(PERU_BOUNDS, false, L.point(24, 24));
+    map.setMinZoom(zoom);
+    map.fitBounds(PERU_BOUNDS, { animate: false, padding: [24, 24] });
+    this.pintarMarcadores();
   }
 
   ngOnDestroy(): void {
