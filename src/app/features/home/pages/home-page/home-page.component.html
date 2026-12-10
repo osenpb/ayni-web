@@ -1,7 +1,66 @@
 <div class="min-h-screen bg-neutral-50 font-sans">
 
-  <!-- ── Hero: mapa del Perú con los hoteles ── -->
-  <app-hotel-map-hero [hoteles]="hoteles()" />
+  <!-- ── Portada: fotos de destinos ── -->
+  <section class="relative overflow-hidden bg-gradient-to-b from-[#ecdfcd] via-[#f3eadc] to-neutral-50 px-4 pb-28 pt-28 sm:px-6 lg:pb-32 lg:pt-32">
+    <div class="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+
+      <div>
+        <span class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.3em] text-terracota-900">
+          <span class="h-px w-8 bg-terracota-900/50"></span>
+          Hoteles del Perú
+        </span>
+        <h1 class="mt-5 font-display text-[2.8rem] font-semibold leading-[1.06] tracking-tight text-bosque-900 sm:text-6xl">
+          Descubre el Perú, <span class="text-terracota-600">hotel por hotel</span>
+        </h1>
+        <p class="mt-6 max-w-md text-lg leading-relaxed text-neutral-600">
+          De las lagunas de los Andes a las dunas de la costa y la selva amazónica. Reserva en hoteles seleccionados y vive cada destino.
+        </p>
+        <div class="mt-9 flex flex-wrap items-center gap-4">
+          <a routerLink="/home/departamentos"
+            class="inline-flex items-center gap-2 rounded-full bg-bosque-900 px-7 py-3.5 text-sm font-semibold tracking-wide text-white shadow-lg shadow-bosque-900/20 transition hover:bg-bosque-800 active:scale-[0.98]">
+            Explorar destinos
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+          <a routerLink="/home/hoteles" class="text-sm font-semibold text-bosque-900 underline-offset-4 hover:underline">Ver todos los hoteles</a>
+        </div>
+        @if (totalHoteles() > 0) {
+          <p class="mt-8 text-sm text-neutral-500">
+            <strong class="font-semibold text-bosque-900">{{ totalHoteles() }} hoteles</strong> afiliados en destinos de costa, sierra y selva.
+          </p>
+        }
+      </div>
+
+      <!-- Mosaico de lugares -->
+      <div class="grid grid-cols-2 gap-4 sm:gap-5">
+        <div class="space-y-4 sm:space-y-5">
+          @for (l of [lugares()[0], lugares()[1]]; track l.nombre; let i = $index) {
+            <a [routerLink]="l.enlace" class="group relative block overflow-hidden rounded-[1.75rem] shadow-xl shadow-bosque-900/10"
+               [class]="i === 0 ? 'h-72 sm:h-80' : 'h-52 sm:h-60'">
+              <img [src]="l.img" [alt]="l.nombre" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+              <div class="absolute inset-x-0 bottom-0 p-5 text-white">
+                <p class="font-display text-xl font-semibold leading-tight">{{ l.nombre }}</p>
+                <p class="mt-0.5 text-xs text-white/80">{{ l.frase }}</p>
+              </div>
+            </a>
+          }
+        </div>
+        <div class="space-y-4 pt-10 sm:space-y-5 sm:pt-14">
+          @for (l of [lugares()[2], lugares()[3]]; track l.nombre; let i = $index) {
+            <a [routerLink]="l.enlace" class="group relative block overflow-hidden rounded-[1.75rem] shadow-xl shadow-bosque-900/10"
+               [class]="i === 0 ? 'h-52 sm:h-60' : 'h-72 sm:h-80'">
+              <img [src]="l.img" [alt]="l.nombre" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+              <div class="absolute inset-x-0 bottom-0 p-5 text-white">
+                <p class="font-display text-xl font-semibold leading-tight">{{ l.nombre }}</p>
+                <p class="mt-0.5 text-xs text-white/80">{{ l.frase }}</p>
+              </div>
+            </a>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ── Tarjetas Misión / Visión / Valores ── -->
   <section class="relative -mt-14 z-30 px-4 sm:px-6">
@@ -74,6 +133,11 @@
       </div>
     </div>
   </section>
+
+  <!-- ── Mapa: dónde estamos ── -->
+  <div class="mt-16">
+    <app-hotel-map-hero [hoteles]="hoteles()" />
+  </div>
 
   <!-- ── Galería de experiencias ── -->
   <section class="pt-12 pb-16 px-4 sm:px-6">

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
@@ -24,6 +24,21 @@ export class HomePageComponent implements OnInit {
   loading = signal<boolean>(true);
 
   hoteles = signal<HotelResponse[]>([]);
+
+  /** Lugares de la portada: foto propia y enlace al destino (si ya está cargado). */
+  lugares = computed(() => {
+    const idDe = (nombre: string) => this.hoteles().find((h) => h.departamento?.nombre === nombre)?.departamento?.id;
+    return [
+      { nombre: 'Ancash', frase: 'Lagunas de la Cordillera Blanca', img: '/img/destinos/ancash.jpg' },
+      { nombre: 'Ica', frase: 'Dunas y oasis de Huacachina', img: '/img/destinos/ica.jpg' },
+      { nombre: 'Loreto', frase: 'La selva amazónica', img: '/img/destinos/loreto.jpg' },
+      { nombre: 'Cajamarca', frase: 'Calles coloniales y campiña', img: '/img/destinos/cajamarca.jpg' },
+    ].map((l) => {
+      const id = idDe(l.nombre);
+      return { ...l, enlace: id != null ? ['/home/hoteles', id] : ['/home/departamentos'] };
+    });
+  });
+  totalHoteles = computed(() => this.hoteles().length);
 
   ngOnInit(): void {
     this.loadDepartamentosDestacados();
