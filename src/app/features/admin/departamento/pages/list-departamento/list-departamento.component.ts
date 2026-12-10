@@ -40,6 +40,7 @@ export class ListDepartamentoPageComponent implements OnInit {
       },
       error: (err) => {
         this.logger.error('Error cargando departamentos', err);
+        this.notification.error('No se pudieron cargar los departamentos. Intente nuevamente.');
         this.loading.set(false);
       },
     });
@@ -73,7 +74,7 @@ export class ListDepartamentoPageComponent implements OnInit {
       },
       error: (err) => {
         this.logger.error('Error eliminando departamento', err);
-        this.notification.error('No se pudo eliminar el departamento. Puede tener hoteles asociados.');
+        this.notification.error(err?.error?.message || 'No se pudo eliminar el departamento.');
         this.procesando.set(false);
       },
     });

@@ -183,15 +183,6 @@ export class ReservaPublicService {
       );
   }
 
-  confirmarPago(reservaId: number): Observable<any> {
-    return this.http.patch(`${baseUrl}/reservas/${reservaId}/pagar`, {}).pipe(
-      catchError((error: any) => {
-        this.logger.error('Error al confirmar pago:', error);
-        return throwError(() => error);
-      })
-    );
-  }
-
   cancelarReserva(reservaId: number): Observable<void> {
     return this.http.delete<void>(`${baseUrl}/reservas/${reservaId}`).pipe(
       catchError((error: any) => {

@@ -29,7 +29,7 @@
         </span>
         <h2 class="text-4xl font-semibold text-white leading-tight tracking-tight mb-5">
           Descubre el Perú<br/>
-          <span class="italic font-normal text-bosque-100">como nunca antes</span>
+          <span class="font-normal text-bosque-100">como nunca antes</span>
         </h2>
         <p class="text-neutral-400 text-sm leading-relaxed max-w-xs">
           Más de 50 propiedades únicas en los destinos más emblemáticos del país te esperan.
@@ -118,7 +118,7 @@
               <label class="text-[10px] font-medium text-neutral-400 uppercase tracking-[0.1em]">
                 Contraseña
               </label>
-              <a href="#" class="text-[11px] text-neutral-400 hover:text-bosque-900 transition-colors">
+              <a routerLink="/auth/forgot-password" class="text-[11px] text-neutral-400 hover:text-bosque-900 transition-colors">
                 ¿Olvidaste tu clave?
               </a>
             </div>
@@ -162,7 +162,8 @@
           <div class="flex-1 h-px bg-neutral-100"></div>
         </div>
 
-        <!-- Credenciales de prueba -->
+        <!-- Credenciales de prueba: solo en desarrollo, nunca en producción -->
+        @if (!esProduccion) {
         <div class="bg-neutral-50 border border-neutral-100 rounded-xl px-5 py-4">
           <p class="text-[10px] font-medium text-neutral-400 uppercase tracking-[0.12em] flex items-center gap-2 mb-2.5">
             <span class="w-1.5 h-1.5 rounded-full bg-selva-500 animate-pulse inline-block"></span>
@@ -173,6 +174,7 @@
             <p class="text-[11px] font-mono text-neutral-500">admin&#64;hotel.com &middot; admin123</p>
           </div>
         </div>
+        }
 
         <p class="text-[11px] text-neutral-400 text-center leading-relaxed mt-6">
           ¿Servidor inactivo? Ve la preview en el

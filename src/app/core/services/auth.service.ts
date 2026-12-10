@@ -97,6 +97,15 @@ export class AuthService {
     );
   }
 
+  /** Solicita el correo de recuperación. La respuesta es la misma exista o no la cuenta. */
+  forgotPassword(email: string): Observable<{ message: string }> {
+    return this.http.post<{ message: string }>(`${baseUrl}/forgot-password`, { email });
+  }
+
+  resetPassword(token: string, password: string): Observable<{ message: string }> {
+    return this.http.post<{ message: string }>(`${baseUrl}/reset-password`, { token, password });
+  }
+
   /**
    * Logout del usuario
    */

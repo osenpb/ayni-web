@@ -171,7 +171,10 @@ export class PdfGeneratorService {
 
     if (reserva.detalles?.length) {
       reserva.detalles.forEach((detalle: any) => {
-        const habInfo = this.getHabitacionInfo(detalle.habitacionId, reserva.hotel);
+        const habInfo = {
+          numero: detalle.habitacionNumero ?? String(detalle.habitacionId),
+          tipo: detalle.tipoHabitacion ?? 'No especificado',
+        };
         doc.text(`Habitación N° ${habInfo.numero}`, 25, y);
         doc.text(habInfo.tipo, 80, y);
         doc.text(this.formatCurrency(detalle.precioNoche), pageWidth - 30, y, { align: 'right' });

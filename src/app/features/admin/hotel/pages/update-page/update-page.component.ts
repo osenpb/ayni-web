@@ -53,6 +53,8 @@ export class UpdateHotelComponent implements OnInit {
       nombre: ['', Validators.required],
       direccion: ['', Validators.required],
       departamento: ['', Validators.required],
+      latitud: [null],
+      longitud: [null],
       habitaciones: this.fb.array([])
     });
   }
@@ -99,6 +101,8 @@ export class UpdateHotelComponent implements OnInit {
         this.hotelForm.patchValue({
           nombre: hotel.nombre,
           direccion: hotel.direccion,
+          latitud: hotel.latitud ?? null,
+          longitud: hotel.longitud ?? null,
           departamento: hotel.departamento?.id || ''
         });
 
@@ -147,6 +151,8 @@ export class UpdateHotelComponent implements OnInit {
       nombre: this.hotelForm.value.nombre,
       direccion: this.hotelForm.value.direccion,
       departamentoId: Number(this.hotelForm.value.departamento),
+      latitud: this.hotelForm.value.latitud ?? null,
+      longitud: this.hotelForm.value.longitud ?? null,
       habitaciones: this.hotelForm.value.habitaciones.map((hab: any) => ({
         ...(hab.id ? { id: hab.id } : {}),
         numero: hab.numero,
@@ -154,7 +160,7 @@ export class UpdateHotelComponent implements OnInit {
         precio: hab.precio,
         tipoHabitacionId: Number(hab.tipoHabitacion),
       })),
-      imagenUrl: ''
+      // Sin imagenUrl: el backend conserva la imagen actual
     };
 
     this.logger.log('Payload a enviar:', payload);

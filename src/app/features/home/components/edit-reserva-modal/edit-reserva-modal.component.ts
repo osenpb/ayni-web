@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, effect, input, output, signal } fro
 import { CommonModule } from '@angular/common';
 
 import { ReservaListResponse, ReservaUpdateRequest } from '../../../../interfaces';
+import { isoDateFromToday } from '../../../../shared/utils/local-date';
 
 @Component({
   selector: 'app-edit-reserva-modal',
@@ -41,9 +42,7 @@ export class EditReservaModalComponent {
   }
 
   getMinDate(): string {
-    const tomorrow = new Date();
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    return tomorrow.toISOString().split('T')[0];
+    return isoDateFromToday(1);
   }
 
   calcularNoches(): number {
@@ -64,13 +63,7 @@ export class EditReservaModalComponent {
       return;
     }
 
-    const mananaISO = new Date(
-      new Date().getFullYear(),
-      new Date().getMonth(),
-      new Date().getDate() + 1
-    ).toISOString().split('T')[0];
-
-    if (fechaInicio < mananaISO) {
+    if (fechaInicio < this.getMinDate()) {
       this.editError.set('Las reservas deben realizarse con al menos 24 horas de anticipación');
       return;
     }

@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { CanActivate, Router } from '@angular/router';
+import { ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot } from '@angular/router';
 import { AuthService } from '../services/auth.service';
 import { map, tap } from 'rxjs/operators';
 
@@ -14,7 +14,7 @@ export class AuthGuard implements CanActivate {
   private authService = inject(AuthService);
   private router = inject(Router);
 
-  canActivate() {
+  canActivate(_route?: ActivatedRouteSnapshot, state?: RouterStateSnapshot) {
     // Si ya está autenticado según el signal cacheado, permitir sin HTTP
     if (this.authService.isAuthenticated()) {
       return true;
@@ -30,7 +30,9 @@ export class AuthGuard implements CanActivate {
       }),
       tap((isAuthenticated) => {
         if (!isAuthenticated) {
-          this.router.navigate(['/auth/login']);
+          this.router.navigate(['/auth/login'], {
+            queryParams: state?.url ? { returnUrl: state.url } : undefined,
+          });
         }
       })
     );

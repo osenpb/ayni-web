@@ -4,7 +4,7 @@ import { AuthGuard, AdminGuard, LoginGuard } from './core/guards';
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'auth/login',
+    redirectTo: 'home',
     pathMatch: 'full',
   },
 
@@ -16,7 +16,7 @@ export const routes: Routes = [
   {
     path: 'home',
     loadChildren: () => import('./features/home/home.routes'),
-    canActivate: [AuthGuard], // Requiere autenticación
+    // Público: el catálogo se ve sin sesión; las rutas de reserva piden login (ver home.routes.ts)
   },
   {
     path: 'admin',

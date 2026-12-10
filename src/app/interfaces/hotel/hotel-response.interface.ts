@@ -11,6 +11,8 @@ export interface HotelResponse {
   departamento: DepartamentoResponse;
   habitaciones: HabitacionResponse[];
   imagenUrl: string | null;
+  latitud?: number | null;
+  longitud?: number | null;
 }
 
 /**

@@ -14,6 +14,8 @@ export interface DetalleReserva {
   id: number;
   habitacionId: number;
   precioNoche: number;
+  habitacionNumero?: string | null;
+  tipoHabitacion?: string | null;
 }
 
 // ==================== TIPOS ANIDADOS PARA ReservaListResponse ====================

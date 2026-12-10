@@ -59,6 +59,7 @@ export class ListReservaPageComponent {
       },
       error: (err) => {
         this.logger.error('Error cargando reservas', err);
+        this.notification.error('No se pudieron cargar las reservas. Intente nuevamente.');
         this.loading.set(false);
       },
     });
@@ -154,7 +155,7 @@ export class ListReservaPageComponent {
         this.logger.error('Error eliminando reserva', err);
         this.procesando.set(false);
         this.cerrarModalEliminar();
-        this.notification.error('No se pudo eliminar la reserva');
+        this.notification.error(err?.error?.message || 'No se pudo cancelar la reserva');
       },
     });
   }

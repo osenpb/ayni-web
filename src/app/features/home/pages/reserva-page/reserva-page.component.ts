@@ -15,6 +15,7 @@ import { ReservaPublicService } from '../../../../services/reserva-public.servic
 import { AuthService } from '../../../../core/services/auth.service';
 import { LoggerService } from '../../../../core/services/logger.service';
 import { CurrencySolPipe } from '../../../../shared/pipes/currency-sol.pipe';
+import { isoDateFromToday } from '../../../../shared/utils/local-date';
 
 interface HabitacionSeleccionada {
   index: number;
@@ -68,11 +69,7 @@ export class ReservaPageComponent implements OnInit {
   });
 
   // Fecha mínima (mañana - 24 horas de anticipación)
-  minDate = (() => {
-    const tomorrow = new Date();
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    return tomorrow.toISOString().split('T')[0];
-  })();
+  minDate = isoDateFromToday(1);
 
   // Computed para calcular las noches (ahora usa signals)
   noches = computed(() => {
@@ -149,10 +146,13 @@ export class ReservaPageComponent implements OnInit {
     const user = this.authService.getCurrentUser();
     if (user) {
       this.clienteForm.patchValue({
-        nombreCompleto: user.username || '',
+        nombreCompleto: `${user.nombre ?? ''} ${user.apellido ?? ''}`.trim(),
+        dni: user.dni || '',
         correo: user.email || '',
         telefono: user.telefono || '',
       });
+      // La reserva se registra a nombre de la cuenta: estos datos son de solo lectura.
+      this.clienteForm.disable();
     }
   }
 
@@ -175,13 +175,9 @@ export class ReservaPageComponent implements OnInit {
   }
 
   cargarHabitacionesIniciales(hotelId: number): void {
-    // Cargar habitaciones con fechas por defecto (hoy + 1 día)
-    const hoy = new Date();
-    const manana = new Date(hoy);
-    manana.setDate(manana.getDate() + 1);
-
-    const fechaInicio = hoy.toISOString().split('T')[0];
-    const fechaFin = manana.toISOString().split('T')[0];
+    // Fechas por defecto: una noche a partir de mañana (24 horas de anticipación)
+    const fechaInicio = isoDateFromToday(1);
+    const fechaFin = isoDateFromToday(2);
 
     this.fechasForm.patchValue({
       fechaInicio: fechaInicio,

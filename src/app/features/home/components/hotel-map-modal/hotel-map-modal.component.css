@@ -1,0 +1,39 @@
+:host { display: contents; }
+.backdrop { animation: fade .25s ease both; }
+.panel { animation: pop .28s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+
+:host ::ng-deep .leaflet-container { background: #0b100d; font-family: inherit; }
+:host ::ng-deep .leaflet-control-attribution { background: rgba(0,0,0,.4); color: rgba(255,255,255,.5); font-size: 9px; }
+:host ::ng-deep .leaflet-control-attribution a { color: rgba(255,255,255,.6); }
+:host ::ng-deep .leaflet-bar { border: 1px solid rgba(255,255,255,.15); box-shadow: none; }
+:host ::ng-deep .leaflet-bar a { background: rgba(10,14,12,.85); color: #fff; border-bottom-color: rgba(255,255,255,.12); }
+:host ::ng-deep .leaflet-bar a:hover { background: rgba(40,48,44,.95); }
+
+:host ::ng-deep .ayni-pin-dot {
+  display: block; width: 18px; height: 18px; border-radius: 9999px; background: #ff7a45;
+  border: 2px solid #fff; box-shadow: 0 0 12px 3px rgba(255,122,69,.75); transition: transform .18s, background .18s;
+}
+:host ::ng-deep .ayni-pin:hover .ayni-pin-dot, :host ::ng-deep .ayni-pin:focus .ayni-pin-dot { transform: scale(1.5); background: #fff; }
+:host ::ng-deep .ayni-pin { outline: none; }
+
+:host ::ng-deep .ayni-tip {
+  background: rgba(10,14,12,.95); color: #fff; border: 1px solid rgba(255,255,255,.15); border-radius: 10px;
+  padding: 7px 11px; box-shadow: none;
+}
+:host ::ng-deep .ayni-tip::before { display: none; }
+:host ::ng-deep .ayni-tip strong { display: block; font-size: 13px; font-weight: 600; }
+:host ::ng-deep .ayni-tip span { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+
+:host ::ng-deep .ayni-popup .leaflet-popup-content-wrapper { background: #fff; border-radius: 14px; padding: 0; overflow: hidden; }
+:host ::ng-deep .ayni-popup .leaflet-popup-content { margin: 0; width: 240px !important; }
+:host ::ng-deep .ayni-popup .leaflet-popup-tip { background: #fff; }
+:host ::ng-deep .ayni-ficha img { display: block; width: 100%; height: 120px; object-fit: cover; }
+:host ::ng-deep .ayni-ficha strong { display: block; padding: 12px 14px 2px; font-size: 15px; color: #111; }
+:host ::ng-deep .ayni-ficha span { display: block; padding: 0 14px; font-size: 12px; color: #6b7280; }
+:host ::ng-deep .ayni-ficha button {
+  margin: 12px 14px 14px; width: calc(100% - 28px); padding: 9px 0; border: 0; border-radius: 9999px; cursor: pointer;
+  background: #d9480f; color: #fff; font-size: 13px; font-weight: 600;
+}
+:host ::ng-deep .ayni-ficha button:hover { background: #bd3d0a; }

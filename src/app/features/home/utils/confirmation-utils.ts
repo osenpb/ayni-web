@@ -9,7 +9,8 @@ export class ConfirmationUtils {
    * Formatea una fecha en formato largo en español peruano
    */
   static formatDate(dateString: string): string {
-    const date = new Date(dateString);
+    // Sin la hora, la fecha se interpreta como UTC y en Perú muestra el día anterior
+    const date = new Date(`${dateString}T00:00:00`);
     return date.toLocaleDateString('es-PE', {
       weekday: 'long',
       day: '2-digit',
@@ -41,6 +42,15 @@ export class ConfirmationUtils {
   /**
    * Obtiene información de una habitación por su ID
    */
+  /** Número y tipo vienen en el propio detalle de la reserva (el backend los incluye). */
+  static getDetalleInfo(detalle: { habitacionId: number; habitacionNumero?: string | null; tipoHabitacion?: string | null; precioNoche: number }): { numero: string; tipo: string; precio: number } {
+    return {
+      numero: detalle.habitacionNumero ?? String(detalle.habitacionId),
+      tipo: detalle.tipoHabitacion ?? 'No especificado',
+      precio: detalle.precioNoche,
+    };
+  }
+
   static getHabitacionInfo(habitacionId: number, hotel: ReservaResponse['hotel']): { numero: string; tipo: string; precio: number } {
     if (!hotel?.habitaciones) {
       return { numero: habitacionId.toString(), tipo: 'Standard', precio: 0 };

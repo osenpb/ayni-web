@@ -186,6 +186,7 @@ export class MisReservasPageComponent implements OnInit {
       error: (err: any) => {
         this.logger.error('Error actualizando reserva:', err);
         this.procesando.set(false);
+        this.cerrarModalEditar();
         if (err.status === 403) {
           this.error.set('No tiene permiso para actualizar esta reserva');
         } else {

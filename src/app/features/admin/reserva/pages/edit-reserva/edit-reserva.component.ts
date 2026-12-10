@@ -129,6 +129,10 @@ export class EditReservaPageComponent implements OnInit {
       estado: reserva.estado || 'CONFIRMADA',
     });
 
+    // Los datos del cliente pertenecen a su cuenta: aquí son solo informativos.
+    ['clienteNombre', 'clienteApellido', 'clienteDni', 'clienteCorreo', 'clienteTelefono']
+      .forEach((campo) => this.reservaForm.get(campo)?.disable());
+
     // Cargar habitaciones del hotel
     if (reserva.hotel?.id) {
       this.hotelService.getById(reserva.hotel.id).subscribe({

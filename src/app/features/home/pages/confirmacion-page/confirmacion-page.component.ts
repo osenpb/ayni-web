@@ -62,30 +62,8 @@ export class ConfirmacionPageComponent implements OnInit {
       const reservaId = Number(id);
       this.reservaId.set(reservaId);
 
-      if (mpStatus === 'approved') {
-        this.confirmarPagoYRefrescar(reservaId);
-        return;
-      }
-
       this.loadReserva(reservaId);
     }
-  }
-
-  private confirmarPagoYRefrescar(reservaId: number): void {
-    this.loading.set(true);
-    this.mensajePago.set('Estado reportado por Mercado Pago: approved. Confirmando reserva...');
-
-    this.reservaService.confirmarPago(reservaId).subscribe({
-      next: () => {
-        this.mensajePago.set('Pago aprobado y reserva confirmada.');
-        this.loadReserva(reservaId);
-      },
-      error: (err) => {
-        this.logger.warn('No se pudo confirmar pago inmediatamente. Consultando estado real.', err);
-        this.mensajePago.set(null);
-        this.loadReserva(reservaId);
-      },
-    });
   }
 
   loadReserva(id: number): void {

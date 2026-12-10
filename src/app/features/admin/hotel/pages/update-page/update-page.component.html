@@ -48,6 +48,19 @@
         }
       </div>
 
+      <!-- Ubicación en el mapa -->
+      <div class="mb-4 grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-gray-700 font-semibold">Latitud: <span class="text-gray-400 font-normal">(opcional)</span></label>
+          <input type="number" step="any" formControlName="latitud" placeholder="-12.046400" class="w-full border rounded p-2 mt-1">
+        </div>
+        <div>
+          <label class="block text-gray-700 font-semibold">Longitud: <span class="text-gray-400 font-normal">(opcional)</span></label>
+          <input type="number" step="any" formControlName="longitud" placeholder="-77.042800" class="w-full border rounded p-2 mt-1">
+        </div>
+        <p class="col-span-2 -mt-2 text-xs text-gray-500">Si los completas, el hotel aparece en el mapa de la pantalla principal.</p>
+      </div>
+
       <!-- Departamento -->
       <div class="mb-6">
         <label class="block text-gray-700 font-semibold">Departamento: *</label>

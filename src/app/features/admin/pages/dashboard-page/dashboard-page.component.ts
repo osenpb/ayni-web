@@ -198,14 +198,15 @@ export class DashboardPageComponent implements OnInit, AfterViewInit, OnDestroy 
         this.estadoChart = new Chart(ctx, {
           type: 'doughnut',
           data: {
-            labels: ['Confirmadas', 'Canceladas'],
+            labels: ['Confirmadas', 'Pendientes', 'Canceladas'],
             datasets: [
               {
                 data: [
                   data.reservasPorEstado['CONFIRMADA'] || 0,
+                  data.reservasPorEstado['PENDIENTE'] || 0,
                   data.reservasPorEstado['CANCELADA'] || 0,
                 ],
-                backgroundColor: ['#10B981', '#EF4444'],
+                backgroundColor: ['#10B981', '#F59E0B', '#EF4444'],
                 borderWidth: 0,
               },
             ],

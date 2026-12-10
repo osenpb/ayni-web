@@ -26,6 +26,10 @@ export const adminRoutes: Routes = [
           import('./departamento/departamento.routes').then((m) => m.departamentoRoutes),
       },
       {
+        path: 'contacto',
+        loadChildren: () => import('./contacto/contacto.routes').then((m) => m.contactoRoutes),
+      },
+      {
         path: 'reserva',
         loadChildren: () => import('./reserva/reserva.routes').then((m) => m.reservaRoutes),
       },

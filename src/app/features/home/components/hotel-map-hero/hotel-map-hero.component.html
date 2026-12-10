@@ -1,0 +1,88 @@
+<section class="relative isolate overflow-hidden bg-[#070b09] text-white">
+
+  <!-- Escenario del mapa: ocupa toda la sección en escritorio y va debajo del texto en móvil -->
+  <div class="relative h-[540px] lg:absolute lg:inset-0 lg:h-auto">
+    <div #mapEl class="map-tiles absolute inset-0 isolate z-0" aria-hidden="true"></div>
+    <canvas #maskEl class="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true"></canvas>
+
+    <!-- Puntos de los hoteles -->
+    <div class="absolute inset-0">
+      @for (pin of pins(); track pin.hotel.id) {
+        <a
+          [routerLink]="['/home/hoteles', pin.hotel.departamento.id]"
+          class="pin group absolute z-10 -translate-x-1/2 -translate-y-1/2 hover:z-30 focus-visible:z-30"
+          [style.left.px]="pin.x"
+          [style.top.px]="pin.y"
+          [style.animation-delay.ms]="pin.delay"
+          [attr.aria-label]="pin.hotel.nombre + ', ' + pin.hotel.departamento.nombre"
+        >
+          <span class="pin-dot"></span>
+          <span class="pin-tooltip">
+            <strong class="block font-display text-[15px] leading-tight">{{ pin.hotel.nombre }}</strong>
+            <span class="mt-0.5 block text-[10px] uppercase tracking-[0.18em] text-white/60">
+              {{ pin.hotel.departamento.nombre }}
+            </span>
+          </span>
+        </a>
+      }
+    </div>
+
+    <!-- Viñeta: funde el mapa con el fondo y deja leer el texto -->
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,#070b09_88%)]"></div>
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#070b09] to-transparent lg:h-32 lg:from-neutral-50"></div>
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#070b09] to-transparent"></div>
+  </div>
+
+  <!-- Contenido -->
+  <div class="pointer-events-none relative z-20 mx-auto grid max-w-7xl gap-10 px-6 pb-10 pt-20 sm:px-10 lg:min-h-[780px] lg:grid-cols-[minmax(0,24rem)_1fr_minmax(0,16rem)] lg:items-center lg:py-24">
+
+    <div class="pointer-events-auto hero-rise">
+      <span class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.32em] text-terracota-100">
+        <span class="h-px w-8 bg-terracota-100/60"></span>
+        Hoteles del Perú
+      </span>
+      <h1 class="mt-5 max-w-[22rem] font-display text-[2.75rem] font-semibold leading-[1.08] tracking-tight sm:text-[3.1rem] lg:max-w-[24rem]">
+        Cada rincón del Perú, <em class="font-semibold not-italic text-terracota-100">un lugar para ti</em>
+      </h1>
+      <p class="mt-6 max-w-md text-base font-light leading-relaxed text-white/70">
+        Elige tu destino y reserva en hoteles seleccionados, de la costa a la selva pasando por los Andes.
+      </p>
+      <div class="mt-9 flex flex-wrap items-center gap-4">
+        <a routerLink="/home/departamentos"
+          class="inline-flex items-center gap-2 rounded-full bg-terracota-500 px-7 py-3.5 text-sm font-semibold tracking-wide text-white shadow-lg shadow-terracota-900/40 transition hover:bg-terracota-600 active:scale-[0.98]">
+          Explorar destinos
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+          </svg>
+        </a>
+        <a routerLink="/home/hoteles" class="text-sm font-medium text-white/80 underline-offset-4 transition hover:text-white hover:underline">
+          Ver todos los hoteles
+        </a>
+        <button type="button" (click)="modalAbierto.set(true)"
+          class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-5 py-3 text-sm font-medium text-white backdrop-blur transition hover:border-white/50 hover:bg-white/10">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 20l-5.45-2.73A1 1 0 013 16.38V5.62a1 1 0 011.45-.9L9 7m0 13l6-3m-6 3V7m6 10l5.55 2.28A1 1 0 0021 18.38V7.62a1 1 0 00-.55-.89L15 4m0 13V4m0 0L9 7"/>
+          </svg>
+          Ver mapa de hoteles
+        </button>
+      </div>
+    </div>
+
+    <div class="hidden lg:block"></div>
+
+    <div class="pointer-events-auto hero-rise hero-rise-late lg:justify-self-end">
+      <div class="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-md">
+        <p class="font-display text-5xl font-semibold leading-none">{{ totalHoteles() }}</p>
+        <p class="mt-2 text-[11px] uppercase tracking-[0.22em] text-white/60">hoteles afiliados</p>
+        <div class="my-5 h-px bg-white/10"></div>
+        <p class="font-display text-5xl font-semibold leading-none">{{ totalDestinos() }}</p>
+        <p class="mt-2 text-[11px] uppercase tracking-[0.22em] text-white/60">destinos</p>
+        <p class="mt-5 text-xs leading-relaxed text-white/50">Toca un punto del mapa para ver los hoteles de ese destino.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+@if (modalAbierto()) {
+  <app-hotel-map-modal [hoteles]="conUbicacion()" (cerrar)="modalAbierto.set(false)" />
+}

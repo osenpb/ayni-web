@@ -1,19 +1,24 @@
 import { HttpHandlerFn, HttpRequest, HttpErrorResponse } from '@angular/common/http';
-import { inject } from '@angular/core';
+import { Injector, inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
 import { LoggerService } from '../services/logger.service';
+import { AuthService } from '../services/auth.service';
+
+const RUTAS_AUTH = [
+  '/api/auth/login',
+  '/api/auth/register',
+  '/api/auth/forgot-password',
+  '/api/auth/reset-password',
+];
 
 export function authInterceptor(req: HttpRequest<unknown>, next: HttpHandlerFn) {
   const logger = inject(LoggerService);
-  // Obtener token del localStorage directamente
+  const injector = inject(Injector);
   const token = localStorage.getItem('token');
+  const esRutaAuth = RUTAS_AUTH.some((ruta) => req.url.includes(ruta));
 
-  // Solo agregar token si existe y no es ruta de auth
-  if (
-    token &&
-    !req.url.includes('/api/auth/login') &&
-    !req.url.includes('/api/auth/register')
-  ) {
+  if (token && !esRutaAuth) {
     req = req.clone({
       headers: req.headers.set('Authorization', `Bearer ${token}`),
     });
@@ -21,15 +26,13 @@ export function authInterceptor(req: HttpRequest<unknown>, next: HttpHandlerFn) 
 
   return next(req).pipe(
     catchError((error: HttpErrorResponse) => {
-      // Solo limpiar localStorage si es 401 y NO es una petición a /me
-      // Esto evita que se pierda la sesión durante la verificación inicial
-      if (error.status === 401 && !req.url.includes('/api/v1/auth/')) {
-        logger.warn('Error 401 detectado en:', req.url);
-        // No redirigir automáticamente, dejar que el componente maneje el error
-        // Solo limpiar el storage si el token es inválido
-        if (!req.url.includes('/me')) {
-          localStorage.removeItem('token');
-          localStorage.removeItem('user');
+      // El backend responde 401 con el token vencido o inválido: cerrar la sesión y volver al login.
+      if (error.status === 401 && !esRutaAuth && token) {
+        logger.warn('Sesión expirada o inválida (401) en:', req.url);
+        injector.get(AuthService).logout();
+        const router = injector.get(Router);
+        if (!router.url.startsWith('/auth')) {
+          router.navigate(['/auth/login']);
         }
       }
       return throwError(() => error);

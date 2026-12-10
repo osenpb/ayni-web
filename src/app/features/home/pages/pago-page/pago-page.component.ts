@@ -387,23 +387,11 @@ export class PagoPageComponent implements OnInit, OnDestroy {
           const statusDetail = this.normalizarCodigoEstado(response.statusDetail);
 
           if (this.esEstadoAprobado(status, statusDetail)) {
-            this.reservaService.confirmarPago(reservaId).subscribe({
-              next: () => {
-                this.router.navigate(['/home/reserva', reservaId, 'confirmacion'], {
-                  queryParams: {
-                    paymentId: response.paymentId,
-                    mpStatus: response.status,
-                  },
-                });
-              },
-              error: () => {
-                // Si no confirma en este punto, confirmacion-page volvera a intentarlo.
-                this.router.navigate(['/home/reserva', reservaId, 'confirmacion'], {
-                  queryParams: {
-                    paymentId: response.paymentId,
-                    mpStatus: response.status,
-                  },
-                });
+            // El backend confirma la reserva con el pago devuelto por Mercado Pago.
+            this.router.navigate(['/home/reserva', reservaId, 'confirmacion'], {
+              queryParams: {
+                paymentId: response.paymentId,
+                mpStatus: response.status,
               },
             });
             return;
@@ -537,18 +525,19 @@ export class PagoPageComponent implements OnInit, OnDestroy {
   }
 
   private construirMensajePagoNoConfirmado(status: string, statusDetail: string): string {
-    const code = (statusDetail || status || '').toUpperCase();
-
+    // Valores de `status_detail` de Mercado Pago
     const motivos: Record<string, string> = {
-      OTHE: 'rechazado por error general.',
-      CALL: 'rechazado con validacion para autorizar.',
-      FUND: 'rechazado por importe insuficiente.',
-      SECU: 'rechazado por codigo de seguridad invalido.',
-      EXPI: 'rechazado por problema de fecha de vencimiento.',
-      FORM: 'rechazado por error de formulario.',
+      cc_rejected_insufficient_amount: 'la tarjeta tiene fondos insuficientes.',
+      cc_rejected_bad_filled_security_code: 'el código de seguridad es incorrecto.',
+      cc_rejected_bad_filled_date: 'la fecha de vencimiento es incorrecta.',
+      cc_rejected_bad_filled_card_number: 'el número de tarjeta es incorrecto.',
+      cc_rejected_bad_filled_other: 'revisa los datos de la tarjeta.',
+      cc_rejected_call_for_authorize: 'tu banco debe autorizar el pago. Comunícate con él.',
+      cc_rejected_other_reason: 'la tarjeta rechazó el pago. Prueba con otra.',
     };
 
-    const motivo = motivos[code] || 'no fue posible confirmar el pago con los datos enviados.';
+    const motivo =
+      motivos[statusDetail || status] || 'no fue posible confirmar el pago con los datos enviados.';
     return `Pago no confirmado: ${motivo}`;
   }
 

@@ -64,7 +64,7 @@ export class ReservationDetailsComponent {
     return ConfirmationUtils.calcularNoches(this.reserva()!);
   }
 
-  getHabitacionInfo(habitacionId: number) {
-    return ConfirmationUtils.getHabitacionInfo(habitacionId, this.reserva()?.hotel!);
+  getDetalleInfo(detalle: Parameters<typeof ConfirmationUtils.getDetalleInfo>[0]) {
+    return ConfirmationUtils.getDetalleInfo(detalle);
   }
 }

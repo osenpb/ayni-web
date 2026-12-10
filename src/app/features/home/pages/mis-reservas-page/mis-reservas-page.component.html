@@ -6,7 +6,7 @@
       <div>
         <span class="text-[11px] font-medium text-bosque-900 uppercase tracking-[0.15em] block mb-2">Gestionar estadías</span>
         <h1 class="font-sans text-4xl font-semibold text-neutral-900">
-          Mis <span class="italic font-normal">Reservas</span>
+          Mis <span class="font-normal">Reservas</span>
         </h1>
       </div>
       <p class="text-sm text-neutral-400 leading-relaxed md:text-right max-w-xs">Organiza tus próximos encuentros con el confort.</p>
@@ -58,6 +58,18 @@
         </div>
       </div>
     </div>
+
+    @if (successMessage()) {
+      <div role="status" class="mb-6 rounded-xl border border-bosque-100 bg-bosque-50 px-4 py-3 text-sm text-bosque-900">
+        {{ successMessage() }}
+      </div>
+    }
+
+    @if (error()) {
+      <div role="alert" class="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        {{ error() }}
+      </div>
+    }
 
     <!-- Loading -->
     @if (loading()) {
@@ -155,7 +167,7 @@
     }
 
     <!-- Estado vacío -->
-    @if (!loading() && reservas().length === 0) {
+    @if (!loading() && !error() && reservas().length === 0) {
       <div class="bg-white rounded-2xl p-16 text-center border border-dashed border-neutral-200">
         <div class="w-16 h-16 bg-neutral-100 rounded-full flex items-center justify-center mx-auto mb-5 text-neutral-300">
           <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -184,4 +196,27 @@
     (confirmar)="confirmarEditar($event)"
     (cerrar)="cerrarModalEditar()"
   ></app-edit-reserva-modal>
+}
+
+@if (showModalEliminar()) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-neutral-900/50 px-4">
+    <div role="dialog" aria-modal="true" aria-labelledby="cancelar-titulo" class="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl">
+      <h2 id="cancelar-titulo" class="text-lg font-semibold text-neutral-900">
+        Cancelar reserva #{{ reservaSeleccionada()?.id }}
+      </h2>
+      <p class="mt-2 text-sm text-neutral-500">
+        Se cancelará tu reserva en {{ reservaSeleccionada()?.hotel?.nombre }}. No se puede deshacer.
+      </p>
+      <div class="mt-6 flex justify-end gap-2">
+        <button type="button" (click)="cerrarModalEliminar()" [disabled]="procesando()"
+          class="rounded-lg bg-neutral-100 px-4 py-2 text-sm font-medium text-neutral-700 hover:bg-neutral-200 disabled:opacity-50">
+          Volver
+        </button>
+        <button type="button" (click)="confirmarEliminar()" [disabled]="procesando()"
+          class="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-50">
+          {{ procesando() ? 'Cancelando…' : 'Sí, cancelar' }}
+        </button>
+      </div>
+    </div>
+  </div>
 }

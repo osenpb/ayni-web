@@ -9,4 +9,6 @@ export interface HotelRequest {
   departamentoId: number;
   habitaciones?: HabitacionRequest[];
   imagenUrl?: string;
+  latitud?: number | null;
+  longitud?: number | null;
 }

@@ -1,71 +1,7 @@
 <div class="min-h-screen bg-neutral-50 font-sans">
 
-  <!-- ── Hero carousel ── -->
-  <section class="relative h-[620px] w-full overflow-hidden">
-
-    <!-- Imágenes -->
-    <div class="absolute inset-0 z-0">
-      @for (slideImg of slides; track $index) {
-        @if (currentSlide() === $index) {
-          <div class="absolute inset-0">
-            <img [src]="slideImg.url" [alt]="slideImg.title"
-              class="h-full w-full object-cover" />
-            <div class="absolute inset-0 bg-gradient-to-t from-neutral-950/80 via-neutral-950/30 to-neutral-950/10"></div>
-          </div>
-        }
-      }
-    </div>
-
-    <!-- Flechas -->
-    <div class="absolute inset-x-4 top-1/2 z-20 flex -translate-y-1/2 justify-between px-4 md:inset-x-10">
-      <button (click)="prevSlide()"
-        class="group flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/20 backdrop-blur-sm transition-all hover:bg-bosque-900 hover:border-bosque-900">
-        <svg class="h-5 w-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-        </svg>
-      </button>
-      <button (click)="nextSlide()"
-        class="group flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/20 backdrop-blur-sm transition-all hover:bg-bosque-900 hover:border-bosque-900">
-        <svg class="h-5 w-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-        </svg>
-      </button>
-    </div>
-
-    <!-- Texto central -->
-    <div class="relative z-10 flex h-full flex-col items-center justify-center px-4 text-center">
-      <span class="mb-5 inline-block rounded-full bg-white/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.25em] text-white/80 backdrop-blur-sm">
-        Bienvenidos a Ayni
-      </span>
-      <h1 class="max-w-4xl text-5xl font-bold text-white md:text-6xl leading-tight tracking-tight">
-        @switch (currentSlide()) {
-          @case (0) { Trabajamos con hoteles de todo el <span class="italic text-bosque-100">Perú</span> }
-          @case (1) { Confort que abraza tus <span class="italic text-bosque-100">Sentidos</span> }
-          @case (2) { Crea recuerdos en el <span class="italic text-bosque-100">Paraíso</span> }
-        }
-      </h1>
-      <p class="mt-6 max-w-lg text-base text-white/70 font-light leading-relaxed">
-        Reserva experiencias auténticas en los destinos más emblemáticos del Perú con un servicio que entiende tus necesidades.
-      </p>
-      <a routerLink="/home/departamentos"
-        class="mt-8 inline-flex items-center gap-2 rounded-lg bg-bosque-900 hover:bg-bosque-800 px-7 py-3.5 text-sm font-semibold text-white transition-all active:scale-97">
-        Explorar destinos
-        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-        </svg>
-      </a>
-    </div>
-
-    <!-- Indicadores -->
-    <div class="absolute bottom-8 left-1/2 z-20 flex -translate-x-1/2 gap-2.5">
-      @for (slide of [0, 1, 2]; track slide) {
-        <button (click)="goToSlide(slide)"
-          [class]="currentSlide() === slide ? 'w-8 bg-bosque-900' : 'w-2 bg-white/40 hover:bg-white/60'"
-          class="h-2 rounded-full transition-all duration-500">
-        </button>
-      }
-    </div>
-  </section>
+  <!-- ── Hero: mapa del Perú con los hoteles ── -->
+  <app-hotel-map-hero [hoteles]="hoteles()" />
 
   <!-- ── Tarjetas Misión / Visión / Valores ── -->
   <section class="relative -mt-14 z-30 px-4 sm:px-6">

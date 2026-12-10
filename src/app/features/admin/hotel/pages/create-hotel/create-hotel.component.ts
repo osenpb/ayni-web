@@ -31,6 +31,8 @@ export class CreateHotelPageComponent implements OnInit {
     nombre: ['', Validators.required],
     direccion: ['', Validators.required],
     departamentoId: ['', Validators.required],
+    latitud: [null as number | null],
+    longitud: [null as number | null],
   });
 
   ngOnInit(): void {
@@ -65,6 +67,8 @@ export class CreateHotelPageComponent implements OnInit {
       departamentoId: Number(formValue.departamentoId),
       habitaciones: [],
       imagenUrl: '',
+      latitud: formValue.latitud ?? null,
+      longitud: formValue.longitud ?? null,
     };
 
     this.hotelService.createHotel(hotelData).subscribe({

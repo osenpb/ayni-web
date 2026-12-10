@@ -66,22 +66,10 @@ export class ListHotelPageComponent implements OnInit {
       },
       error: (err) => {
         this.logger.error('Error cargando hoteles:', err);
+        this.notification.error('No se pudieron cargar los hoteles. Intente nuevamente.');
         this.loading.set(false);
       },
     });
-  }
-
-  buscarHabitacionesDisponibles(): void {
-    const inicio = this.fechaInicio();
-    const fin = this.fechaFin();
-
-    if (!inicio || !fin) {
-      this.notification.warning('Seleccione ambas fechas');
-      return;
-    }
-
-    // Aquí podrías implementar la búsqueda de habitaciones disponibles
-    this.logger.log('Buscando habitaciones disponibles:', inicio, fin);
   }
 
   // Modal eliminar
@@ -117,7 +105,7 @@ export class ListHotelPageComponent implements OnInit {
       },
       error: (err) => {
         this.logger.error('Error eliminando hotel:', err);
-        this.notification.error('Error al eliminar el hotel');
+        this.notification.error(err?.error?.message || 'Error al eliminar el hotel');
         this.procesando.set(false);
       },
     });

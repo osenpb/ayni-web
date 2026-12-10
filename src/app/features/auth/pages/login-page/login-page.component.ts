@@ -2,8 +2,9 @@ import { AuthResponse, LoginRequest } from '../../../../interfaces/auth/auth.int
 import { AuthService } from '../../../../core/services/auth.service';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { LoggerService } from '../../../../core/services/logger.service';
+import { environment } from '../../../../../environments/environments';
 
 @Component({
   selector: 'app-login-page',
@@ -13,10 +14,12 @@ import { LoggerService } from '../../../../core/services/logger.service';
 })
 export class LoginPageComponent {
   fb = inject(FormBuilder);
+  readonly esProduccion = environment.production;
   hasError = signal(false);
   isPosting = signal(false);
 
   router = inject(Router);
+  private route = inject(ActivatedRoute);
 
   loginForm = this.fb.group({
     email: ['', [Validators.required, Validators.email]],
@@ -61,7 +64,9 @@ export class LoginPageComponent {
         if (user.role.rolename === 'ADMIN') {
           this.router.navigate(['/admin']);
         } else {
-          this.router.navigate(['/home']);
+          // Solo se acepta una ruta interna como retorno (evita redirecciones abiertas)
+          const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+          this.router.navigateByUrl(returnUrl && returnUrl.startsWith('/') && !returnUrl.startsWith('//') ? returnUrl : '/home');
         }
       },
       error: (err) => {

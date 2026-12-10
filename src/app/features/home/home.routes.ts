@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { AuthGuard } from '../../core/guards';
 import { HomePageComponent } from './pages/home-page/home-page.component';
 import { DepartamentosPageComponent } from './pages/departamentos-page/departamentos-page.component';
 import { HotelesPageComponent } from './pages/hoteles-page/hoteles-page.component';
@@ -33,18 +34,22 @@ export const homeRoutes: Routes = [
       },
       {
         path: 'hotel/:hotelId/reservar',
+        canActivate: [AuthGuard],
         component: ReservaPageComponent,
       },
       {
         path: 'reserva/:reservaId/pago',
+        canActivate: [AuthGuard],
         component: PagoPageComponent,
       },
       {
         path: 'reserva/:reservaId/confirmacion',
+        canActivate: [AuthGuard],
         component: ConfirmacionPageComponent,
       },
       {
         path: 'mis-reservas',
+        canActivate: [AuthGuard],
         component: MisReservasPageComponent,
       },
       {

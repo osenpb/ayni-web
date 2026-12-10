@@ -67,7 +67,8 @@
       <!-- Sección: Datos del Cliente -->
       <div class="bg-white border border-gray-200 rounded-lg mb-6">
         <div class="px-4 py-3 border-b border-gray-200">
-          <h2 class="text-lg font-medium text-gray-800">Datos del Cliente</h2>
+          <h2 class="text-lg font-medium text-gray-800">Datos de tu cuenta</h2>
+          <p class="text-xs text-gray-500 mt-1">La reserva se registra a nombre de tu cuenta.</p>
         </div>
         <div class="p-4">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -246,7 +247,7 @@
             }
 
             <!-- Botón Añadir habitación -->
-            @if (getHabitacionesParaSelect(0).length > habitacionesSeleccionadas().length) {
+            @if (habitacionesDisponibles().length > habitacionesSeleccionadas().length) {
               <button
                 type="button"
                 (click)="agregarHabitacion()"
