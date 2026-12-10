@@ -15,7 +15,7 @@ import { HttpClient } from '@angular/common/http';
 import { RouterLink } from '@angular/router';
 
 import { HotelResponse } from '../../../../interfaces';
-import { nombreEnMapa, normalizarNombre } from '../../../../shared/utils/map-geo';
+import { areaYCentroide, nombreEnMapa, nombreLegible, normalizarNombre } from '../../../../shared/utils/map-geo';
 import { HotelMapModalComponent } from '../hotel-map-modal/hotel-map-modal.component';
 
 interface Pin {
@@ -27,6 +27,11 @@ interface Pin {
 
 interface Departamento {
   nombre: string;
+  etiqueta: string;
+  cx: number;
+  cy: number;
+  grande: boolean;
+  hoteles: number;
   d: string;
   tono: number;
   conHoteles: boolean;
@@ -69,6 +74,7 @@ export class HotelMapHeroComponent implements AfterViewInit, OnDestroy {
   aspecto = signal(0.72);
   pins = signal<Pin[]>([]);
   modalAbierto = signal(false);
+  hover = signal<string | null>(null);
 
   conUbicacion = computed(() =>
     this.hoteles().filter((h) => h.latitud != null && h.longitud != null),
@@ -127,11 +133,28 @@ export class HotelMapHeroComponent implements AfterViewInit, OnDestroy {
       this.hoteles().map((h) => nombreEnMapa(h.departamento?.nombre ?? '')),
     );
 
+    // Centroide del anillo más grande de cada departamento (sirve para colocar su nombre).
+    const medidas = crudos.map((c) => {
+      const proyectados = c.rings.map((r) => r.map(([lng, lat]) => this.proyectar(lng, lat)));
+      return proyectados.map((r) => areaYCentroide(r)).sort((a, b) => b.area - a.area)[0] ?? { area: 0, cx: 0, cy: 0 };
+    });
+    const areaMax = Math.max(...medidas.map((m) => m.area));
+    const porDep = new Map<string, number>();
+    for (const h of this.hoteles()) {
+      const n = nombreEnMapa(h.departamento?.nombre ?? '');
+      porDep.set(n, (porDep.get(n) ?? 0) + 1);
+    }
+
     this.viewBox.set(`0 0 ${ancho.toFixed(2)} ${alto.toFixed(2)}`);
     this.aspecto.set(ancho / alto);
     this.departamentos.set(
       crudos.map((c, i) => ({
         nombre: c.nombre,
+        etiqueta: nombreLegible(c.nombre),
+        cx: medidas[i].cx,
+        cy: medidas[i].cy,
+        grande: medidas[i].area >= areaMax * 0.1,
+        hoteles: porDep.get(c.nombre) ?? 0,
         tono: i % 4,
         conHoteles: conHoteles.has(c.nombre),
         d: c.rings

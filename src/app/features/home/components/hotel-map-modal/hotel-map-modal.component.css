@@ -44,3 +44,10 @@
   box-shadow: 0 0 16px 4px rgba(232,131,106,.55); transition: transform .18s;
 }
 :host ::ng-deep .ayni-pin:hover .ayni-cluster { transform: scale(1.15); }
+
+:host ::ng-deep .ayni-dep-label, :host ::ng-deep .ayni-dep-hover {
+  background: transparent; border: 0; box-shadow: none; color: rgba(255,255,255,.55); font-size: 10px; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase; text-shadow: 0 0 4px rgba(11,20,25,.9); pointer-events: none;
+}
+:host ::ng-deep .ayni-dep-label::before, :host ::ng-deep .ayni-dep-hover::before { display: none; }
+:host ::ng-deep .ayni-dep-hover { color: #fff; font-size: 11px; }

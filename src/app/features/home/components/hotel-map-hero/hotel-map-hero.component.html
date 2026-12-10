@@ -10,7 +10,14 @@
           @for (dep of departamentos(); track dep.nombre) {
             <path [attr.d]="dep.d" class="dep" [class.dep-on]="dep.conHoteles"
               [class.tono-0]="dep.tono === 0" [class.tono-1]="dep.tono === 1"
-              [class.tono-2]="dep.tono === 2" [class.tono-3]="dep.tono === 3" />
+              [class.tono-2]="dep.tono === 2" [class.tono-3]="dep.tono === 3"
+              [class.dep-hover]="hover() === dep.nombre"
+              (mouseenter)="hover.set(dep.nombre)" (mouseleave)="hover.set(null)" />
+          }
+          @for (dep of departamentos(); track dep.nombre) {
+            <text [attr.x]="dep.cx" [attr.y]="dep.cy" text-anchor="middle" class="etiqueta"
+              [class.etiqueta-on]="dep.grande || hover() === dep.nombre"
+              [class.etiqueta-hover]="hover() === dep.nombre">{{ dep.etiqueta }}</text>
           }
         </svg>
 

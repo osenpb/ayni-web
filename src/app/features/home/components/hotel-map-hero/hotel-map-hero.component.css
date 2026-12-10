@@ -15,6 +15,16 @@
 .dep-on.tono-2 { fill: #385869; }
 .dep-on.tono-3 { fill: #43677a; }
 
+/* Nombres de los departamentos: se ven en los grandes y en cualquiera al pasar el mouse */
+.dep.dep-hover { fill: #5b8296; }
+.etiqueta {
+  font-size: 24px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  fill: rgba(255, 255, 255, 0.5); pointer-events: none; opacity: 0; transition: opacity 0.2s;
+  paint-order: stroke; stroke: rgba(11, 20, 25, 0.55); stroke-width: 4px; stroke-linejoin: round;
+}
+.etiqueta-on { opacity: 1; }
+.etiqueta-hover { fill: #fff; font-size: 28px; }
+
 /* Punto del hotel */
 .pin { display: block; width: 12px; height: 12px; opacity: 0; animation: pin-in 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards; }
 .pin-dot {

@@ -15,7 +15,7 @@ import { Router } from '@angular/router';
 import * as L from 'leaflet';
 
 import { HotelResponse } from '../../../../interfaces';
-import { TONOS, TONOS_CON_HOTELES, nombreEnMapa, normalizarNombre } from '../../../../shared/utils/map-geo';
+import { TONOS, TONOS_CON_HOTELES, nombreEnMapa, nombreLegible, normalizarNombre } from '../../../../shared/utils/map-geo';
 
 const PERU_BOUNDS = L.latLngBounds([-18.45, -81.45], [0.1, -68.5]);
 
@@ -62,7 +62,17 @@ export class HotelMapModalComponent implements AfterViewInit, OnDestroy {
         const conHoteles = new Set(this.hoteles().map((h) => nombreEnMapa(h.departamento?.nombre ?? '')));
         const nombre = (f?: GeoJSON.Feature) => normalizarNombre(String((f?.properties as { nombre?: string })?.nombre ?? ''));
         L.geoJSON(geo, {
-          interactive: false,
+          onEachFeature: (f, layer) => {
+            const nombreDep = nombreLegible(nombre(f));
+            const lb = (layer as L.Polygon).getBounds();
+            // Permanente solo si la zona es grande; las chicas muestran el nombre al pasar el mouse.
+            const grande = (lb.getEast() - lb.getWest()) * (lb.getNorth() - lb.getSouth()) >= 6;
+            layer.bindTooltip(nombreDep, {
+              permanent: grande, direction: 'center', sticky: !grande, className: grande ? 'ayni-dep-label' : 'ayni-dep-hover',
+            });
+            layer.on('mouseover', () => (layer as L.Path).setStyle({ fillColor: '#5b8296' }));
+            layer.on('mouseout', () => (layer as L.GeoJSON).resetStyle?.());
+          },
           style: (f) => {
             const i = geo.features.indexOf(f as GeoJSON.Feature) % 4;
             const on = conHoteles.has(nombre(f));
