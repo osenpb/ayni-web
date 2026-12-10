@@ -6,8 +6,8 @@
   stroke: rgba(255, 255, 255, 0.85); stroke-width: 1.1; stroke-linejoin: round;
   vector-effect: non-scaling-stroke; transition: fill 0.25s;
 }
-.dep { fill: #dbe7f8; }
-.dep-on { fill: #ffd34d; }
+.dep { fill: #dcebe1; }
+.dep-on { fill: #f1cf72; }
 
 .rotulo { font-size: 26px; letter-spacing: 0.3em; text-transform: uppercase; fill: rgba(255,255,255,0.5); font-weight: 600; pointer-events: none; }
 .rotulo-agua { fill: rgba(170, 205, 225, 0.6); font-size: 30px; letter-spacing: 0.4em; }
@@ -16,21 +16,21 @@
 .dep.dep-hover { fill: #f5c030; }
 .etiqueta {
   font-size: 24px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
-  fill: rgba(11, 42, 99, 0.9); pointer-events: none; opacity: 0; transition: opacity 0.2s;
+  fill: rgba(20, 50, 38, 0.9); pointer-events: none; opacity: 0; transition: opacity 0.2s;
   paint-order: stroke; stroke: rgba(255, 255, 255, 0.7); stroke-width: 4px; stroke-linejoin: round;
 }
 .etiqueta-on { opacity: 1; }
-.etiqueta-hover { fill: #0b2a63; font-size: 28px; }
+.etiqueta-hover { fill: #143226; font-size: 28px; }
 
 /* Marcador de destino: círculo con la cantidad de hoteles */
 .pin { display: block; width: 28px; height: 28px; opacity: 0; animation: pin-in 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards; }
 .pin-dot {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-  border-radius: 9999px; background: #003B95; border: 2px solid #fff;
+  border-radius: 9999px; background: #1F4D3A; border: 2px solid #fff;
   font-size: 12px; font-weight: 700; line-height: 1; color: #fff;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); transition: transform 0.2s, background 0.2s;
 }
-.pin:hover .pin-dot, .pin:focus-visible .pin-dot { background: #0f62d6; transform: scale(1.15); }
+.pin:hover .pin-dot, .pin:focus-visible .pin-dot { background: #33765A; transform: scale(1.15); }
 .pin:focus-visible { outline: none; }
 
 .pin-tooltip {

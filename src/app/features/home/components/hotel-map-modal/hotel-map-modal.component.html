@@ -5,12 +5,12 @@
     <div #mapEl class="absolute inset-0"></div>
 
     <div class="pointer-events-none absolute inset-x-0 top-0 z-[500] flex items-start justify-between gap-4 bg-gradient-to-b from-[#bcd8f5] via-[#bcd8f5]/70 to-transparent p-5 pb-12">
-      <div class="text-[#0b2a63]">
+      <div class="text-[#143226]">
         <p class="text-lg font-semibold leading-tight">Nuestros hoteles</p>
-        <p class="mt-0.5 text-xs text-[#0b2a63]/70">{{ hoteles().length }} ubicaciones · acerca el mapa y toca un punto para ver su ficha</p>
+        <p class="mt-0.5 text-xs text-[#143226]/70">{{ hoteles().length }} ubicaciones · acerca el mapa y toca un punto para ver su ficha</p>
       </div>
       <button type="button" (click)="cerrar.emit()"
-        class="pointer-events-auto rounded-full border border-[#0b2a63]/20 bg-white/70 p-2 text-[#0b2a63] transition hover:bg-white" aria-label="Cerrar">
+        class="pointer-events-auto rounded-full border border-[#143226]/20 bg-white/70 p-2 text-[#143226] transition hover:bg-white" aria-label="Cerrar">
         <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
     </div>
