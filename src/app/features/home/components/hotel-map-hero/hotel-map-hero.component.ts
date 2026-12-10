@@ -75,6 +75,7 @@ export class HotelMapHeroComponent implements AfterViewInit, OnDestroy {
   aspecto = signal(0.72);
   pins = signal<Pin[]>([]);
   hover = signal<string | null>(null);
+  graticula = signal('');
   rotulos = signal<{ texto: string; x: number; y: number; agua: boolean }[]>([]);
 
   conUbicacion = computed(() =>
@@ -148,8 +149,23 @@ export class HotelMapHeroComponent implements AfterViewInit, OnDestroy {
       porDep.set(n, (porDep.get(n) ?? 0) + 1);
     }
 
+    // Retícula de meridianos y paralelos cada 2,5° para dar textura al fondo.
+    let g = '';
+    for (let lng = -115; lng <= -35; lng += 2.5) {
+      const [x0, y0] = this.proyectar(lng, 14);
+      const [x1, y1] = this.proyectar(lng, -42);
+      g += `M${x0.toFixed(1)},${y0.toFixed(1)}L${x1.toFixed(1)},${y1.toFixed(1)}`;
+    }
+    for (let lat = 14; lat >= -42; lat -= 2.5) {
+      const [x0, y0] = this.proyectar(-115, lat);
+      const [x1, y1] = this.proyectar(-35, lat);
+      g += `M${x0.toFixed(1)},${y0.toFixed(1)}L${x1.toFixed(1)},${y1.toFixed(1)}`;
+    }
+    this.graticula.set(g);
+
     this.rotulos.set(ROTULOS.map((r) => {
-      const [x, y] = this.proyectar(r.lng, r.lat);
+      // En la portada el rótulo del mar va más abajo para no quedar detrás del título.
+      const [x, y] = this.proyectar(r.agua ? -80 : r.lng, r.agua ? -16 : r.lat);
       return { texto: r.texto, x, y, agua: !!r.agua };
     }));
 
