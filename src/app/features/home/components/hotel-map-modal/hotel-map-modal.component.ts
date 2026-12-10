@@ -40,6 +40,7 @@ export class HotelMapModalComponent implements AfterViewInit, OnDestroy {
 
   private mapEl = viewChild.required<ElementRef<HTMLDivElement>>('mapEl');
   private map?: L.Map;
+  private capa = L.layerGroup();
 
   @HostListener('document:keydown.escape')
   onEscape(): void {
@@ -51,7 +52,7 @@ export class HotelMapModalComponent implements AfterViewInit, OnDestroy {
       zoomControl: false,
       attributionControl: true,
       minZoom: 5,
-      maxZoom: 11,
+      maxZoom: 14,
       maxBounds: PERU_BOUNDS.pad(0.25),
       zoomSnap: 0.25,
     });
@@ -59,7 +60,7 @@ export class HotelMapModalComponent implements AfterViewInit, OnDestroy {
     L.control.zoom({ position: 'bottomright', zoomInTitle: 'Acercar', zoomOutTitle: 'Alejar' }).addTo(this.map);
     L.tileLayer(TILE_URL, {
       attribution: 'Imágenes © Esri, Maxar, Earthstar Geographics',
-      maxZoom: 11,
+      maxZoom: 14,
     }).addTo(this.map);
     this.map.fitBounds(PERU_BOUNDS, { animate: false });
 
@@ -72,30 +73,68 @@ export class HotelMapModalComponent implements AfterViewInit, OnDestroy {
       error: () => undefined, // sin contorno igual se ven mapa y puntos
     });
 
-    for (const hotel of this.hoteles()) {
-      const marcador = L.marker([hotel.latitud!, hotel.longitud!], {
-        icon: L.divIcon({
-          className: 'ayni-pin',
-          html: '<span class="ayni-pin-dot"></span>',
-          iconSize: [18, 18],
-          iconAnchor: [9, 9],
-        }),
-        title: hotel.nombre,
-        keyboard: true,
-      }).addTo(this.map);
-      marcador.bindTooltip(this.tooltip(hotel), {
-        direction: 'top',
-        offset: [0, -10],
-        className: 'ayni-tip',
-      });
-      marcador.bindPopup(this.ficha(hotel), { className: 'ayni-popup', closeButton: false, minWidth: 220 });
-    }
+    this.capa.addTo(this.map);
+    this.pintarMarcadores();
+    this.map.on('zoomend', () => this.pintarMarcadores());
     // El modal aparece con animación: se recalcula el tamaño cuando termina.
     setTimeout(() => this.map?.invalidateSize(), 260);
   }
 
   ngOnDestroy(): void {
     this.map?.remove();
+  }
+
+  /** Agrupa los hoteles que quedan a menos de ~30 px; al tocar un grupo el mapa se acerca a él. */
+  private pintarMarcadores(): void {
+    const map = this.map;
+    if (!map) return;
+    this.capa.clearLayers();
+    const grupos: { x: number; y: number; hoteles: HotelResponse[] }[] = [];
+    for (const h of this.hoteles()) {
+      const p = map.latLngToContainerPoint([h.latitud!, h.longitud!]);
+      const g = grupos.find((x) => Math.hypot(x.x - p.x, x.y - p.y) < 30);
+      if (g) g.hoteles.push(h);
+      else grupos.push({ x: p.x, y: p.y, hoteles: [h] });
+    }
+    for (const g of grupos) {
+      if (g.hoteles.length === 1) {
+        this.marcadorHotel(g.hoteles[0]).addTo(this.capa);
+        continue;
+      }
+      const lat = g.hoteles.reduce((a, h) => a + h.latitud!, 0) / g.hoteles.length;
+      const lng = g.hoteles.reduce((a, h) => a + h.longitud!, 0) / g.hoteles.length;
+      const maxZoom = 12;
+      const m = L.marker([lat, lng], {
+        icon: L.divIcon({
+          className: 'ayni-pin',
+          html: `<span class="ayni-cluster">${g.hoteles.length}</span>`,
+          iconSize: [34, 34],
+          iconAnchor: [17, 17],
+        }),
+        title: `${g.hoteles.length} hoteles`,
+      });
+      m.on('click', () => {
+        const limites = L.latLngBounds(g.hoteles.map((h) => [h.latitud!, h.longitud!] as [number, number]));
+        map.fitBounds(limites.pad(0.6), { maxZoom, animate: true });
+      });
+      m.addTo(this.capa);
+    }
+  }
+
+  private marcadorHotel(hotel: HotelResponse): L.Marker {
+    const marcador = L.marker([hotel.latitud!, hotel.longitud!], {
+      icon: L.divIcon({
+        className: 'ayni-pin',
+        html: '<span class="ayni-pin-dot"></span>',
+        iconSize: [18, 18],
+        iconAnchor: [9, 9],
+      }),
+      title: hotel.nombre,
+      keyboard: true,
+    });
+    marcador.bindTooltip(this.tooltip(hotel), { direction: 'top', offset: [0, -10], className: 'ayni-tip' });
+    marcador.bindPopup(this.ficha(hotel), { className: 'ayni-popup', closeButton: false, minWidth: 220 });
+    return marcador;
   }
 
   private tooltip(h: HotelResponse): HTMLElement {

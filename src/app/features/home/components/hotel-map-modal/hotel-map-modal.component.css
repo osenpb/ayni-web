@@ -37,3 +37,10 @@
   background: #d9480f; color: #fff; font-size: 13px; font-weight: 600;
 }
 :host ::ng-deep .ayni-ficha button:hover { background: #bd3d0a; }
+
+:host ::ng-deep .ayni-cluster {
+  display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 9999px;
+  background: rgba(217,72,15,.92); color: #fff; font-size: 13px; font-weight: 700; border: 2px solid #fff;
+  box-shadow: 0 0 16px 4px rgba(255,122,69,.55); transition: transform .18s;
+}
+:host ::ng-deep .ayni-pin:hover .ayni-cluster { transform: scale(1.15); }
