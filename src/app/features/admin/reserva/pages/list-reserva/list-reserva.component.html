@@ -215,14 +215,16 @@
                       <lucide-icon name="square-pen" class="w-3.5 h-3.5" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
                       Editar
                     </button>
-                    <button
-                      type="button"
-                      (click)="abrirModalEliminar(reserva)"
-                      class="px-3 py-2 text-xs font-medium bg-red-50 text-red-700 rounded-lg hover:bg-red-100 transition-all flex items-center gap-1"
-                    >
-                      <lucide-icon name="trash-2" class="w-3.5 h-3.5" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
-                      Eliminar
-                    </button>
+                    @if (reserva.estado !== 'CANCELADA') {
+                      <button
+                        type="button"
+                        (click)="abrirModalEliminar(reserva)"
+                        class="px-3 py-2 text-xs font-medium bg-red-50 text-red-700 rounded-lg hover:bg-red-100 transition-all flex items-center gap-1"
+                      >
+                        <lucide-icon name="x" class="w-3.5 h-3.5" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
+                        Cancelar
+                      </button>
+                    }
                   </div>
                 </td>
               </tr>
@@ -264,62 +266,41 @@
   }
 </div>
 
-<!-- Modal Confirmar Eliminación -->
+<!-- Modal Cancelar reserva (con motivo para el huésped) -->
 @if (showModalEliminar()) {
-  <div class="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full mx-4 overflow-hidden">
-      <!-- Header del modal -->
-      <div class="p-6 text-center">
-        <div
-          class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4"
-        >
-          <lucide-icon name="triangle-alert" class="w-8 h-8 text-red-600" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+    <div role="dialog" aria-modal="true" aria-labelledby="cancelar-titulo"
+      class="w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-xl">
+      <div class="p-6">
+        <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-100">
+          <lucide-icon name="triangle-alert" class="h-6 w-6 text-red-600" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
         </div>
-        <h3 class="text-xl font-bold text-neutral-800 mb-2">¿Eliminar Reserva?</h3>
-        <p class="text-neutral-600">
-          Está a punto de eliminar la reserva <strong>#{{ reservaSeleccionada()?.id }}</strong> de
-          <strong
-            >{{ reservaSeleccionada()?.usuario?.nombre }}
-            {{ reservaSeleccionada()?.usuario?.apellido }}</strong
-          >.
+        <h3 id="cancelar-titulo" class="font-display text-lg font-semibold text-neutral-900">Cancelar la reserva #{{ reservaSeleccionada()?.id }}</h3>
+        <p class="mt-1 text-sm text-neutral-600">
+          De {{ reservaSeleccionada()?.usuario?.nombre }} {{ reservaSeleccionada()?.usuario?.apellido }}.
+          Las fechas quedarán libres y se le enviará un correo con el motivo; también lo verá en Mi cuenta.
         </p>
-        <p class="text-sm text-red-600 mt-2">Esta acción no se puede deshacer.</p>
+        <label for="motivo" class="mt-4 block text-sm font-medium text-neutral-700">Motivo para el huésped</label>
+        <textarea id="motivo" rows="3" maxlength="500" [value]="motivo()"
+          (input)="motivo.set($any($event.target).value)"
+          placeholder="Ej. El hotel cerrará por mantenimiento en esas fechas."
+          class="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-bosque-700"></textarea>
+        <p class="mt-1 text-xs text-neutral-500">
+          Mínimo {{ motivoMinimo }} caracteres · {{ motivo().trim().length }}/500
+        </p>
+        <p class="mt-3 text-xs text-neutral-500">
+          Si ya pagó, la devolución se gestiona aparte desde Mercado Pago.
+        </p>
       </div>
-
-      <!-- Botones -->
-      <div class="flex gap-3 p-4 bg-neutral-50 border-t border-neutral-200">
-        <button
-          (click)="cerrarModalEliminar()"
-          [disabled]="procesando()"
-          class="flex-1 px-4 py-2.5 bg-neutral-200 text-neutral-800 font-medium rounded-xl hover:bg-neutral-300 transition disabled:opacity-50"
-        >
-          Cancelar
+      <div class="flex gap-3 border-t border-neutral-200 bg-neutral-50 p-4">
+        <button type="button" (click)="cerrarModalEliminar()" [disabled]="procesando()"
+          class="flex-1 rounded-xl bg-neutral-200 px-4 py-2.5 font-medium text-neutral-800 transition hover:bg-neutral-300 disabled:opacity-50">
+          Volver
         </button>
-        <button
-          (click)="confirmarEliminar()"
-          [disabled]="procesando()"
-          class="flex-1 px-4 py-2.5 bg-red-600 text-white font-medium rounded-xl hover:bg-red-700 transition disabled:opacity-50 flex items-center justify-center gap-2"
-        >
-          @if (procesando()) {
-            <svg class="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
-              <circle
-                class="opacity-25"
-                cx="12"
-                cy="12"
-                r="10"
-                stroke="currentColor"
-                stroke-width="4"
-              ></circle>
-              <path
-                class="opacity-75"
-                fill="currentColor"
-                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-              ></path>
-            </svg>
-            Eliminando...
-          } @else {
-            Sí, eliminar
-          }
+        <button type="button" (click)="confirmarEliminar()"
+          [disabled]="procesando() || motivo().trim().length < motivoMinimo"
+          class="flex-1 rounded-xl bg-red-600 px-4 py-2.5 font-medium text-white transition hover:bg-red-700 disabled:opacity-50">
+          {{ procesando() ? 'Cancelando…' : 'Cancelar reserva' }}
         </button>
       </div>
     </div>

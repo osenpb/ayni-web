@@ -55,10 +55,11 @@ export class ReservaService {
     );
   }
 
-  delete(id: number): Observable<void> {
-    return this.http.delete<void>(`${baseUrl}/reservas/${id}`).pipe(
+  /** Cancela la reserva con un motivo que se le comunica al huésped (no la borra). */
+  cancelar(id: number, motivo: string): Observable<void> {
+    return this.http.delete<void>(`${baseUrl}/reservas/${id}`, { body: { motivo } }).pipe(
       catchError((error: any) => {
-        this.logger.error('Error al eliminar reserva:', error);
+        this.logger.error('Error al cancelar reserva:', error);
         return throwError(() => error);
       })
     );

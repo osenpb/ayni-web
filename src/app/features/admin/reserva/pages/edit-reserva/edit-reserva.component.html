@@ -256,6 +256,7 @@
           <div class="max-w-xs">
             <select
               formControlName="estado"
+              (change)="estadoElegido.set($any($event.target).value)"
               class="w-full px-4 py-2.5 border border-neutral-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-bosque-700 transition"
             >
               @for (estado of estados; track estado.value) {
@@ -263,6 +264,15 @@
               }
             </select>
           </div>
+          @if (pideMotivo()) {
+            <div class="mt-4 max-w-xl rounded-xl border border-red-200 bg-red-50 p-4">
+              <label for="motivo" class="block text-sm font-medium text-red-800">Motivo de la cancelación</label>
+              <p class="text-xs text-red-700/80">Se enviará por correo al huésped y lo verá en Mi cuenta.</p>
+              <textarea id="motivo" rows="3" maxlength="500" formControlName="motivo"
+                placeholder="Ej. El hotel cerrará por mantenimiento en esas fechas."
+                class="mt-2 w-full rounded-lg border border-red-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-400"></textarea>
+            </div>
+          }
         </div>
 
         <!-- Error -->

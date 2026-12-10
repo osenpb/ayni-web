@@ -1,7 +1,7 @@
 import { LucideAngularModule } from 'lucide-angular';
 import { PROVEEDOR_ICONOS } from '../../../../../shared/icons';
 import { ReservaListResponse, ReservaAdminUpdateDTO } from '../../../../../interfaces';
-import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -61,7 +61,13 @@ export class EditReservaPageComponent implements OnInit {
     fechaInicio: ['', Validators.required],
     fechaFin: ['', Validators.required],
     estado: ['CONFIRMADA', Validators.required],
+    motivo: [''],
   });
+
+  /** Estado con el que llegó la reserva y el elegido ahora: el motivo se pide solo al cancelar. */
+  estadoOriginal = signal<string>('');
+  estadoElegido = signal<string>('');
+  pideMotivo = computed(() => this.estadoElegido() === 'CANCELADA' && this.estadoOriginal() !== 'CANCELADA');
 
   estados = [
     { value: 'PENDIENTE', label: 'Pendiente' },
@@ -131,6 +137,8 @@ export class EditReservaPageComponent implements OnInit {
       fechaFin: reserva.fechaFin || '',
       estado: reserva.estado || 'CONFIRMADA',
     });
+    this.estadoOriginal.set(reserva.estado || '');
+    this.estadoElegido.set(reserva.estado || 'CONFIRMADA');
 
     // Los datos del cliente pertenecen a su cuenta: aquí son solo informativos.
     ['clienteNombre', 'clienteApellido', 'clienteDni', 'clienteCorreo', 'clienteTelefono']
@@ -291,12 +299,19 @@ export class EditReservaPageComponent implements OnInit {
       return;
     }
 
+    const motivo = (formValue.motivo ?? '').trim();
+    if (this.pideMotivo() && motivo.length < 10) {
+      this.errorMessage.set('Explica al huésped el motivo de la cancelación (mínimo 10 caracteres)');
+      return;
+    }
+
     const reservaData: ReservaAdminUpdateDTO = {
       fechaInicio: formValue.fechaInicio!,
       fechaFin: formValue.fechaFin!,
       estado: formValue.estado!,
       hotelId: Number(formValue.hotelId),
       habitaciones: habitacionesIds,
+      ...(this.pideMotivo() ? { motivo } : {}),
     };
 
     this.logger.log('Enviando actualización:', reservaData);

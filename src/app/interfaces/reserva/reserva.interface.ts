@@ -72,6 +72,9 @@ export interface ReservaListResponse {
   fechaFin: string;
   total: number;
   estado: EstadoReserva;
+  /** Por qué se canceló; solo viene si la reserva está cancelada. */
+  motivoCancelacion?: string | null;
+  canceladaPorHotel?: boolean | null;
   hotel: HotelSimple;
   usuario: UsuarioSimple;
   detalles: DetalleSimple[];
@@ -183,6 +186,8 @@ export interface ReservaAdminUpdateDTO {
   estado: string;
   hotelId: number;
   habitaciones: number[];
+  /** Obligatorio al cancelar: se le explica al huésped. */
+  motivo?: string;
 }
 
 // ==================== TIPOS PARA MIS RESERVAS ====================

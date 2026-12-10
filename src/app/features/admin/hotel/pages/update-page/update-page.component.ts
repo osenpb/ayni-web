@@ -9,13 +9,16 @@ import { HotelService } from '../../../../../services/hotel.service';
 import { TipoHabitacionService } from '../../../../../services/tipo-habitacion.service';
 import { DepartamentoService } from '../../../../../services/departamento.service';
 import { LoggerService } from '../../../../../core/services/logger.service';
+import { LucideAngularModule } from 'lucide-angular';
+import { PROVEEDOR_ICONOS } from '../../../../../shared/icons';
 import { NotificationService } from '../../../../../core/services/notification.service';
 
 @Component({
   selector: 'app-hotel-form',
   standalone: true,
   templateUrl: './update-page.component.html',
-  imports: [ReactiveFormsModule, CommonModule, RouterModule]
+  imports: [ReactiveFormsModule, CommonModule, RouterModule, LucideAngularModule],
+  providers: [PROVEEDOR_ICONOS]
 })
 export class UpdateHotelComponent implements OnInit {
   hotelForm!: FormGroup;

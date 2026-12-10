@@ -46,6 +46,8 @@ export class ListReservaPageComponent {
   showModalEliminar = signal<boolean>(false);
   reservaSeleccionada = signal<ReservaListResponse | null>(null);
   procesando = signal<boolean>(false);
+  motivo = signal<string>('');
+  readonly motivoMinimo = 10;
 
   constructor() {
     this.loadReservas();
@@ -128,6 +130,7 @@ export class ListReservaPageComponent {
   // === MODAL ELIMINAR ===
   abrirModalEliminar(reserva: ReservaListResponse): void {
     this.reservaSeleccionada.set(reserva);
+    this.motivo.set('');
     this.showModalEliminar.set(true);
   }
 
@@ -138,15 +141,16 @@ export class ListReservaPageComponent {
 
   confirmarEliminar(): void {
     const reserva = this.reservaSeleccionada();
-    if (!reserva) return;
+    const motivo = this.motivo().trim();
+    if (!reserva || motivo.length < this.motivoMinimo) return;
 
     this.procesando.set(true);
 
-    this.reservaService.delete(reserva.id).subscribe({
+    this.reservaService.cancelar(reserva.id, motivo).subscribe({
       next: () => {
         this.procesando.set(false);
         this.cerrarModalEliminar();
-        this.successMessage.set(`Reserva #${reserva.id} eliminada exitosamente`);
+        this.successMessage.set(`Reserva #${reserva.id} cancelada y el huésped fue notificado`);
 
         // Recargar lista
         this.loadReservas();
