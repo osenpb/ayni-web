@@ -97,6 +97,20 @@ export class AuthService {
     );
   }
 
+  /** Actualiza nombre, apellido y teléfono de la cuenta y refresca la sesión local. */
+  updateProfile(data: { nombre: string; apellido: string; telefono: string }): Observable<UserResponse> {
+    return this.http.put<UserResponse>(`${baseUrl}/me`, data).pipe(
+      tap((user) => {
+        localStorage.setItem('user', JSON.stringify(user));
+        this._user.set(user);
+      }),
+    );
+  }
+
+  changePassword(currentPassword: string, newPassword: string): Observable<{ message: string }> {
+    return this.http.post<{ message: string }>(`${baseUrl}/change-password`, { currentPassword, newPassword });
+  }
+
   /** Solicita el correo de recuperación. La respuesta es la misma exista o no la cuenta. */
   forgotPassword(email: string): Observable<{ message: string }> {
     return this.http.post<{ message: string }>(`${baseUrl}/forgot-password`, { email });

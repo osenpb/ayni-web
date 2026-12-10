@@ -9,6 +9,7 @@ import { ConfirmacionPageComponent } from './pages/confirmacion-page/confirmacio
 
 import { ContactoPageComponent } from './pages/contacto-page/contacto-page.component';
 import { ClienteLayoutComponent } from './layout/cliente-layout/cliente-layout.component';
+import { CuentaPageComponent } from './pages/cuenta-page/cuenta-page.component';
 import { MisReservasPageComponent } from './pages/mis-reservas-page/mis-reservas-page.component';
 
 export const homeRoutes: Routes = [
@@ -51,6 +52,11 @@ export const homeRoutes: Routes = [
         path: 'mis-reservas',
         canActivate: [AuthGuard],
         component: MisReservasPageComponent,
+      },
+      {
+        path: 'cuenta',
+        canActivate: [AuthGuard],
+        component: CuentaPageComponent,
       },
       {
         path: 'contacto',

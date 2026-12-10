@@ -41,12 +41,12 @@
             Mis Reservas
           </a>
           <div class="flex items-center gap-3">
-            <div class="flex items-center gap-2.5">
-              <div class="flex h-8 w-8 items-center justify-center rounded-full bg-bosque-900 text-[11px] font-semibold text-white ring-1 ring-neutral-700">
+            <a routerLink="/home/cuenta" title="Mi cuenta" class="group flex items-center gap-2.5 rounded-full py-1 pr-2 transition-colors">
+              <div class="flex h-8 w-8 items-center justify-center rounded-full bg-bosque-900 text-[11px] font-semibold text-white ring-1 ring-neutral-700 transition group-hover:ring-neutral-400">
                 {{ usuario()?.username?.substring(0,2) | uppercase }}
               </div>
-              <span class="text-sm font-medium text-neutral-300">{{ usuario()?.username }}</span>
-            </div>
+              <span class="text-sm font-medium text-neutral-300 transition-colors group-hover:text-white">{{ usuario()?.username }}</span>
+            </a>
             <div class="h-4 w-px bg-neutral-700"></div>
             <button (click)="openLogoutModal()"
               class="text-neutral-500 hover:text-neutral-200 transition-colors"
@@ -109,6 +109,9 @@
           </div>
           <a routerLink="/home/mis-reservas" (click)="toggleMobileMenu()" class="block rounded-lg px-4 py-3 text-sm font-medium text-neutral-300 hover:bg-neutral-800 transition-colors">
             Mis Reservas
+          </a>
+          <a routerLink="/home/cuenta" (click)="toggleMobileMenu()" class="block rounded-lg px-4 py-3 text-sm font-medium text-neutral-300 hover:bg-neutral-800 transition-colors">
+            Mi cuenta
           </a>
           <button (click)="openLogoutModal()" class="w-full rounded-lg border border-neutral-700 py-3 text-center text-sm font-medium text-neutral-300 hover:bg-neutral-800 transition-colors">
             Cerrar Sesión
