@@ -2,46 +2,31 @@
   <img src="public/img/logo.png" alt="Ayni" width="220">
 </p>
 
+# Ayni · Hotel reservations across Peru
 
-# Ayni - hotel reservations
+Ayni connects travelers with affiliated hotels from the coast, the Andes and the Amazon. Browse destinations on an interactive map, pick your dates on a live availability calendar, pay online and manage your trips in one place.
 
-A minimalist e-commerce built with Angular 20 and Tailwind. Features smooth, fast interactions, and reusable component architecture.
+## What you can do
 
-## Frontend Technologies
+- **Discover** – explore Peru by department, with photos, hotel map and search.
+- **Book with confidence** – the calendar only offers free dates; payment is handled by Mercado Pago and confirms the booking automatically.
+- **Stay in control** – see your reservations, change dates while a booking is unpaid, or cancel.
+- **Run the business** – an admin panel with sales dashboard, hotels and rooms, reservations and contact messages. Hotels can cancel a booking with a reason, and the guest is notified.
 
-  - Angular 20
-  - TypeScript
-  - Tailwind CSS 4
-    
-## Features
+## Built with
 
-- admin – Administrative module (dashboard, product, category and order management)
-- auth – Authentication module (login and registration)
-- home – Landing module (navigation bar, footer, categories, brands, about section)
-- reservas – Reservation management
-  
-## The Process
+Angular 20 · TypeScript · Tailwind CSS 4 · Leaflet · Chart.js · Lucide icons
 
-The goal of this project was to build a platform that connects clients with hotels across Peru, delivering a user-friendly experience while maintaining the real-world flow of a reservation system.
+## Run it locally
 
-## Architecture
+1. Start the [backend](https://github.com/osenpb/b_ayni_sistema_reservas).
+2. `npm install`
+3. `ng serve` and open http://localhost:4200
 
-    /-app
-      |-core
-      |-features
-      |-interfaces
-      |-services
-  
-## Running the Project
-
- 1. Clone this repository and the [backend](https://github.com/osenpb/b_ayni_sistema_reservas)
- 2. Install dependencies: npm install
- 3. Run development server: ng serve
- 4. Open http://localhost:4200 in your browser
-
-## 🎞️ Preview
+## Preview
 
 https://github.com/user-attachments/assets/1b0d6227-b9ed-4354-9fe0-cc9b10fda8fe
 
+---
 
- 
+© 2026 Ayni · Copyright by Osen
