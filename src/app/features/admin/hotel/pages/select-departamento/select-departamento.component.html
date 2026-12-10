@@ -3,15 +3,15 @@
 
     <!-- Header -->
     <div class="mb-6">
-      <h1 class="text-3xl font-bold text-gray-800">Selecciona un Departamento</h1>
-      <p class="text-gray-500 mt-1">Elige un departamento para gestionar sus hoteles</p>
+      <h1 class="text-xl font-semibold text-neutral-800">Selecciona un Departamento</h1>
+      <p class="text-neutral-500 mt-1">Elige un departamento para gestionar sus hoteles</p>
     </div>
 
     <!-- Loading -->
     @if (loading()) {
-    <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-12">
-      <div class="flex justify-center items-center gap-2 text-gray-500">
-        <svg class="animate-spin h-6 w-6 text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none"
+    <div class="bg-white rounded-2xl shadow-sm border border-neutral-200 p-12">
+      <div class="flex justify-center items-center gap-2 text-neutral-500">
+        <svg class="animate-spin h-6 w-6 text-bosque-900" xmlns="http://www.w3.org/2000/svg" fill="none"
           viewBox="0 0 24 24">
           <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
           <path class="opacity-75" fill="currentColor"
@@ -25,23 +25,23 @@
 
     <!-- Lista de departamentos -->
     @else {
-    <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+    <div class="bg-white rounded-2xl shadow-sm border border-neutral-200 overflow-hidden">
       @if (departamentos().length > 0) {
         @for (dep of departamentos(); track dep.id) {
           <a [routerLink]="['/admin/hotel/departamento', dep.id]"
-            class="flex items-center justify-between px-6 py-4 border-b border-gray-100 last:border-b-0 hover:bg-gray-50 transition-colors cursor-pointer group">
+            class="flex items-center justify-between px-6 py-4 border-b border-neutral-100 last:border-b-0 hover:bg-neutral-50 transition-colors cursor-pointer group">
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center">
-                <lucide-icon name="map-pin" class="w-5 h-5 text-amber-600" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
+              <div class="w-10 h-10 bg-terracota-100 rounded-lg flex items-center justify-center">
+                <lucide-icon name="map-pin" class="w-5 h-5 text-terracota-600" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
               </div>
-              <span class="text-gray-800 font-medium group-hover:text-indigo-600 transition-colors">{{ dep.nombre }}</span>
+              <span class="text-neutral-800 font-medium group-hover:text-bosque-900 transition-colors">{{ dep.nombre }}</span>
             </div>
-            <lucide-icon name="chevron-right" class="w-5 h-5 text-gray-400 group-hover:text-indigo-600 transition-colors" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
+            <lucide-icon name="chevron-right" class="w-5 h-5 text-neutral-400 group-hover:text-bosque-900 transition-colors" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
           </a>
         }
       } @else {
-        <div class="p-12 text-center text-gray-500">
-          <lucide-icon name="building-2" class="w-12 h-12 mx-auto text-gray-300 mb-4" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
+        <div class="p-12 text-center text-neutral-500">
+          <lucide-icon name="building-2" class="w-12 h-12 mx-auto text-neutral-300 mb-4" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
           <p class="text-lg font-semibold">No hay departamentos registrados</p>
           <p class="text-sm mt-1">Primero debe crear departamentos en la sección correspondiente</p>
         </div>

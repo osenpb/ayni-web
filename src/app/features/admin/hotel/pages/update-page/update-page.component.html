@@ -10,14 +10,14 @@
 
   @if (loading()) {
     <div class="text-center py-8">
-      <p class="text-gray-600">Cargando datos...</p>
+      <p class="text-neutral-600">Cargando datos...</p>
     </div>
   } @else {
     <form [formGroup]="hotelForm" (ngSubmit)="onSubmit()">
 
 
       <div class="mb-4">
-        <label class="block text-gray-700 font-semibold">Nombre: *</label>
+        <label class="block text-neutral-700 font-semibold">Nombre: *</label>
         <input
           type="text"
           formControlName="nombre"
@@ -34,7 +34,7 @@
 
       <!-- Dirección -->
       <div class="mb-4">
-        <label class="block text-gray-700 font-semibold">Dirección: *</label>
+        <label class="block text-neutral-700 font-semibold">Dirección: *</label>
         <input
           type="text"
           formControlName="direccion"
@@ -51,19 +51,19 @@
       <!-- Ubicación en el mapa -->
       <div class="mb-4 grid grid-cols-2 gap-4">
         <div>
-          <label class="block text-gray-700 font-semibold">Latitud: <span class="text-gray-400 font-normal">(opcional)</span></label>
+          <label class="block text-neutral-700 font-semibold">Latitud: <span class="text-neutral-400 font-normal">(opcional)</span></label>
           <input type="number" step="any" formControlName="latitud" placeholder="-12.046400" class="w-full border rounded p-2 mt-1">
         </div>
         <div>
-          <label class="block text-gray-700 font-semibold">Longitud: <span class="text-gray-400 font-normal">(opcional)</span></label>
+          <label class="block text-neutral-700 font-semibold">Longitud: <span class="text-neutral-400 font-normal">(opcional)</span></label>
           <input type="number" step="any" formControlName="longitud" placeholder="-77.042800" class="w-full border rounded p-2 mt-1">
         </div>
-        <p class="col-span-2 -mt-2 text-xs text-gray-500">Si los completas, el hotel aparece en el mapa de la pantalla principal.</p>
+        <p class="col-span-2 -mt-2 text-xs text-neutral-500">Si los completas, el hotel aparece en el mapa de la pantalla principal.</p>
       </div>
 
       <!-- Departamento -->
       <div class="mb-6">
-        <label class="block text-gray-700 font-semibold">Departamento: *</label>
+        <label class="block text-neutral-700 font-semibold">Departamento: *</label>
         <select
           formControlName="departamento"
           class="w-full border rounded p-2 mt-1"
@@ -90,7 +90,7 @@
         @for (hab of habitaciones.controls; track $index) {
           <div
             [formGroupName]="$index"
-            class="border rounded p-4 mb-4 bg-gray-50"
+            class="border rounded p-4 mb-4 bg-neutral-50"
           >
             <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
 
@@ -156,7 +156,7 @@
 
         <!-- Mensaje si no hay habitaciones -->
         @if (habitaciones.length === 0) {
-          <div class="text-gray-500 text-center py-4 border-2 border-dashed rounded">
+          <div class="text-neutral-500 text-center py-4 border-2 border-dashed rounded">
             No hay habitaciones. Añade al menos una.
           </div>
         }
@@ -166,7 +166,7 @@
       <button
         type="button"
         (click)="addHabitacion()"
-        class="mb-6 bg-indigo-500 text-white px-4 py-2 rounded hover:bg-indigo-600 transition"
+        class="mb-6 bg-bosque-700 text-white px-4 py-2 rounded hover:bg-bosque-900 transition"
       >
         ➕ Añadir Habitación
       </button>
@@ -175,7 +175,7 @@
       <button
         type="submit"
         [disabled]="hotelForm.invalid"
-        class="w-full bg-green-600 text-white py-3 rounded hover:bg-green-700 transition disabled:bg-gray-400 disabled:cursor-not-allowed"
+        class="w-full bg-green-600 text-white py-3 rounded hover:bg-green-700 transition disabled:bg-neutral-400 disabled:cursor-not-allowed"
       >
         💾 Guardar Hotel
       </button>

@@ -3,16 +3,16 @@
     <!-- Header -->
     <div class="flex justify-between items-center mb-6">
       <div>
-        <h1 class="text-3xl font-bold text-gray-800">Reserva Nro {{ reservaId() }}</h1>
+        <h1 class="text-xl font-semibold text-neutral-800">Reserva Nro {{ reservaId() }}</h1>
         @if (reserva()) {
-          <p class="text-gray-500 mt-1">
+          <p class="text-neutral-500 mt-1">
             Dirección del hotel: {{ reserva()?.hotel?.direccion || 'Sin dirección' }}
           </p>
         }
       </div>
       <button
         [routerLink]="['/admin/reserva/list']"
-        class="px-5 py-2.5 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition-all"
+        class="px-5 py-2.5 bg-bosque-900 text-white font-medium rounded-lg hover:bg-bosque-800 transition-all"
       >
         Volver
       </button>
@@ -20,10 +20,10 @@
 
     <!-- Loading -->
     @if (loading()) {
-      <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-12">
-        <div class="flex justify-center items-center gap-2 text-gray-500">
+      <div class="bg-white rounded-2xl shadow-sm border border-neutral-200 p-12">
+        <div class="flex justify-center items-center gap-2 text-neutral-500">
           <svg
-            class="animate-spin h-6 w-6 text-indigo-600"
+            class="animate-spin h-6 w-6 text-bosque-900"
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 24 24"
@@ -51,18 +51,18 @@
     @else {
       <form (ngSubmit)="onSubmit()" [formGroup]="reservaForm" class="space-y-6">
         <!-- Sección: Ubicación -->
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
-          <h3 class="text-lg font-semibold text-gray-800 mb-4 pb-2 border-b border-gray-100">
+        <div class="bg-white rounded-2xl shadow-sm border border-neutral-200 p-6">
+          <h3 class="text-lg font-semibold text-neutral-800 mb-4 pb-2 border-b border-neutral-100">
             Ubicación
           </h3>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <!-- Departamento -->
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Departamento</label>
+              <label class="block text-sm font-medium text-neutral-700 mb-1">Departamento</label>
               <select
                 formControlName="departamentoId"
                 (change)="onDepartamentoChange($event)"
-                class="w-full px-4 py-2.5 border border-gray-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                class="w-full px-4 py-2.5 border border-neutral-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-bosque-700 transition"
               >
                 <option value="">Seleccione departamento</option>
                 @for (dep of departamentos(); track dep.id) {
@@ -72,11 +72,11 @@
             </div>
             <!-- Hotel -->
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Hotel</label>
+              <label class="block text-sm font-medium text-neutral-700 mb-1">Hotel</label>
               <select
                 formControlName="hotelId"
                 (change)="onHotelChange($event)"
-                class="w-full px-4 py-2.5 border border-gray-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                class="w-full px-4 py-2.5 border border-neutral-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-bosque-700 transition"
               >
                 <option value="">Seleccione hotel</option>
                 @for (hotel of hotelesFiltrados(); track hotel.id) {
@@ -88,120 +88,120 @@
         </div>
 
         <!-- Sección: Datos del Cliente -->
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
-          <h3 class="text-lg font-semibold text-gray-800 mb-4 pb-2 border-b border-gray-100">
+        <div class="bg-white rounded-2xl shadow-sm border border-neutral-200 p-6">
+          <h3 class="text-lg font-semibold text-neutral-800 mb-4 pb-2 border-b border-neutral-100">
             Datos del Cliente
           </h3>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <!-- Nombre -->
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Nombre</label>
+              <label class="block text-sm font-medium text-neutral-700 mb-1">Nombre</label>
               <input
                 type="text"
                 formControlName="clienteNombre"
-                class="w-full px-4 py-2.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                class="w-full px-4 py-2.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-bosque-700 transition"
                 [class.border-red-500]="clienteNombreInvalid"
-                [class.border-gray-300]="!clienteNombreInvalid"
+                [class.border-neutral-300]="!clienteNombreInvalid"
               />
             </div>
 
             <!-- Apellido -->
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Apellido</label>
+              <label class="block text-sm font-medium text-neutral-700 mb-1">Apellido</label>
               <input
                 type="text"
                 formControlName="clienteApellido"
-                class="w-full px-4 py-2.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                class="w-full px-4 py-2.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-bosque-700 transition"
                 [class.border-red-500]="clienteApellidoInvalid"
-                [class.border-gray-300]="!clienteApellidoInvalid"
+                [class.border-neutral-300]="!clienteApellidoInvalid"
               />
             </div>
 
             <!-- DNI -->
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">DNI</label>
+              <label class="block text-sm font-medium text-neutral-700 mb-1">DNI</label>
               <input
                 type="text"
                 formControlName="clienteDni"
                 maxlength="8"
-                class="w-full px-4 py-2.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                class="w-full px-4 py-2.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-bosque-700 transition"
                 [class.border-red-500]="clienteDniInvalid"
-                [class.border-gray-300]="!clienteDniInvalid"
+                [class.border-neutral-300]="!clienteDniInvalid"
               />
             </div>
 
             <!-- Correo -->
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Correo electrónico</label>
+              <label class="block text-sm font-medium text-neutral-700 mb-1">Correo electrónico</label>
               <input
                 type="email"
                 formControlName="clienteCorreo"
-                class="w-full px-4 py-2.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                class="w-full px-4 py-2.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-bosque-700 transition"
                 [class.border-red-500]="clienteCorreoInvalid"
-                [class.border-gray-300]="!clienteCorreoInvalid"
+                [class.border-neutral-300]="!clienteCorreoInvalid"
               />
             </div>
 
             <!-- Teléfono -->
             <div class="md:col-span-2">
-              <label class="block text-sm font-medium text-gray-700 mb-1">Teléfono</label>
+              <label class="block text-sm font-medium text-neutral-700 mb-1">Teléfono</label>
               <input
                 type="text"
                 formControlName="clienteTelefono"
                 maxlength="9"
-                class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                class="w-full px-4 py-2.5 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-bosque-700 transition"
               />
             </div>
           </div>
         </div>
 
         <!-- Sección: Fechas de la Reserva -->
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
-          <h3 class="text-lg font-semibold text-gray-800 mb-4 pb-2 border-b border-gray-100">
+        <div class="bg-white rounded-2xl shadow-sm border border-neutral-200 p-6">
+          <h3 class="text-lg font-semibold text-neutral-800 mb-4 pb-2 border-b border-neutral-100">
             Fechas de la Reserva
           </h3>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <!-- Fecha Entrada -->
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Fecha de Entrada</label>
+              <label class="block text-sm font-medium text-neutral-700 mb-1">Fecha de Entrada</label>
               <input
                 type="date"
                 formControlName="fechaInicio"
-                class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                class="w-full px-4 py-2.5 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-bosque-700 transition"
               />
             </div>
 
             <!-- Fecha Salida -->
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Fecha de Salida</label>
+              <label class="block text-sm font-medium text-neutral-700 mb-1">Fecha de Salida</label>
               <input
                 type="date"
                 formControlName="fechaFin"
-                class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                class="w-full px-4 py-2.5 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-bosque-700 transition"
               />
             </div>
           </div>
         </div>
 
         <!-- Sección: Seleccionar habitaciones -->
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
-          <h3 class="text-lg font-semibold text-gray-800 mb-4 pb-2 border-b border-gray-100">
+        <div class="bg-white rounded-2xl shadow-sm border border-neutral-200 p-6">
+          <h3 class="text-lg font-semibold text-neutral-800 mb-4 pb-2 border-b border-neutral-100">
             Seleccionar habitaciones
           </h3>
 
           @if (habitacionesDisponibles().length > 0) {
             @for (sel of habitacionesSeleccionadas(); track sel.index) {
               <div class="mb-4">
-                <label class="block text-sm font-medium text-gray-700 mb-1"
+                <label class="block text-sm font-medium text-neutral-700 mb-1"
                   >Habitación {{ sel.index }}</label
                 >
                 <div class="flex items-center gap-2">
                   <select
                     [value]="sel.habitacionId || ''"
                     (change)="onHabitacionChange(sel.index, $event)"
-                    class="flex-1 px-4 py-2.5 border border-gray-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                    class="flex-1 px-4 py-2.5 border border-neutral-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-bosque-700 transition"
                   >
                     <option value="">-- Seleccionar --</option>
                     @for (hab of getHabitacionesParaSelect(sel.index); track hab.id) {
@@ -229,34 +229,34 @@
               <button
                 type="button"
                 (click)="agregarHabitacion()"
-                class="px-4 py-2 border border-indigo-500 text-indigo-600 font-medium rounded-lg hover:bg-indigo-50 transition"
+                class="px-4 py-2 border border-bosque-700 text-bosque-900 font-medium rounded-lg hover:bg-bosque-50 transition"
               >
                 Añadir habitación
               </button>
             }
 
             <!-- Total -->
-            <div class="mt-6 pt-4 border-t border-gray-200">
-              <p class="text-lg font-bold text-gray-800">
-                Total: <span class="text-indigo-600">{{ calcularTotal() | currencySol }}</span>
+            <div class="mt-6 pt-4 border-t border-neutral-200">
+              <p class="text-lg font-bold text-neutral-800">
+                Total: <span class="text-bosque-900">{{ calcularTotal() | currencySol }}</span>
               </p>
             </div>
           } @else {
-            <p class="text-gray-500 py-4">
+            <p class="text-neutral-500 py-4">
               Seleccione un hotel para ver las habitaciones disponibles
             </p>
           }
         </div>
 
         <!-- Sección: Estado -->
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
-          <h3 class="text-lg font-semibold text-gray-800 mb-4 pb-2 border-b border-gray-100">
+        <div class="bg-white rounded-2xl shadow-sm border border-neutral-200 p-6">
+          <h3 class="text-lg font-semibold text-neutral-800 mb-4 pb-2 border-b border-neutral-100">
             Estado de la Reserva
           </h3>
           <div class="max-w-xs">
             <select
               formControlName="estado"
-              class="w-full px-4 py-2.5 border border-gray-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+              class="w-full px-4 py-2.5 border border-neutral-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-bosque-700 transition"
             >
               @for (estado of estados; track estado.value) {
                 <option [value]="estado.value">{{ estado.label }}</option>
@@ -304,7 +304,7 @@
           <button
             type="button"
             [routerLink]="['/admin/reserva/list']"
-            class="flex-1 py-3 bg-gray-200 text-gray-700 font-semibold rounded-xl hover:bg-gray-300 transition"
+            class="flex-1 py-3 bg-neutral-200 text-neutral-700 font-semibold rounded-xl hover:bg-neutral-300 transition"
           >
             Cancelar
           </button>

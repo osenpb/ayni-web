@@ -1,22 +1,18 @@
-<div class="admin-shell flex min-h-screen bg-gray-100">
-    <!-- Sidebar -->
-    <app-sidebar></app-sidebar>
+<div class="flex min-h-screen bg-neutral-50">
+  <app-sidebar></app-sidebar>
 
-    <!-- Main Content -->
-    <main class="flex-1 ml-64">
-        <!-- Top Bar -->
-        <header class="bg-white shadow-sm sticky top-0 z-50">
-            <div class="flex items-center justify-between px-8 py-4">
-                <div>
-                    <h1 class="text-2xl font-bold text-gray-800">Dashboard</h1>
-                    <p class="text-sm text-gray-500">Bienvenido al panel de administración</p>
-                </div>
-            </div>
-        </header>
+  <main class="ml-64 flex-1">
+    <header class="sticky top-0 z-40 border-b border-neutral-200 bg-white/90 backdrop-blur">
+      <div class="px-8 py-5">
+        <h1 class="font-display text-xl font-semibold tracking-tight text-neutral-900">{{ seccion().titulo }}</h1>
+        @if (seccion().sub) {
+          <p class="mt-0.5 text-sm text-neutral-500">{{ seccion().sub }}</p>
+        }
+      </div>
+    </header>
 
-        <!-- Las rutas hijas van aca, x eso el router outlet en este apartado -->
-        <section class="p-6">
-            <router-outlet></router-outlet>
-        </section>
-    </main>
+    <section class="p-8">
+      <router-outlet></router-outlet>
+    </section>
+  </main>
 </div>

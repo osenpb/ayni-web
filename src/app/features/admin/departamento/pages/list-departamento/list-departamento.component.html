@@ -3,7 +3,7 @@
 
     <!-- Header -->
     <div class="mb-6">
-      <h1 class="text-3xl font-bold text-gray-800">Departamentos</h1>
+      <h1 class="text-xl font-semibold text-neutral-800">Departamentos</h1>
     </div>
 
     <!-- Mensaje de éxito -->
@@ -18,12 +18,12 @@
     }
 
     <!-- Tabla -->
-    <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+    <div class="bg-white rounded-2xl shadow-sm border border-neutral-200 overflow-hidden">
 
       @if (loading()) {
       <div class="p-12 text-center">
-        <div class="flex justify-center items-center gap-2 text-gray-500">
-          <svg class="animate-spin h-6 w-6 text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none"
+        <div class="flex justify-center items-center gap-2 text-neutral-500">
+          <svg class="animate-spin h-6 w-6 text-bosque-900" xmlns="http://www.w3.org/2000/svg" fill="none"
             viewBox="0 0 24 24">
             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
             <path class="opacity-75" fill="currentColor"
@@ -37,9 +37,9 @@
 
       @else if (departamentos().length > 0) {
       <div class="overflow-x-auto">
-        <table class="min-w-full divide-y divide-gray-200">
+        <table class="min-w-full divide-y divide-neutral-200">
           <!-- Cabecera -->
-          <thead class="bg-gray-800 text-white">
+          <thead class="bg-bosque-50 text-bosque-900">
             <tr>
               <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider">
                 Nombre
@@ -54,19 +54,19 @@
           </thead>
 
           <!-- Cuerpo -->
-          <tbody class="divide-y divide-gray-100 bg-white">
+          <tbody class="divide-y divide-neutral-100 bg-white">
             @for (dep of departamentos(); track dep.id) {
-            <tr class="hover:bg-gray-50 transition-colors">
-              <td class="px-6 py-4 text-sm font-medium text-gray-800">
+            <tr class="hover:bg-neutral-50 transition-colors">
+              <td class="px-6 py-4 text-sm font-medium text-neutral-800">
                 {{ dep.nombre }}
               </td>
-              <td class="px-6 py-4 text-sm text-gray-600">
+              <td class="px-6 py-4 text-sm text-neutral-600">
                 {{ dep.detalle || 'Sin detalle' }}
               </td>
               <td class="px-6 py-4">
                 <div class="flex justify-center gap-2">
                   <button [routerLink]="['/admin/departamento/editar', dep.id]"
-                    class="p-2 bg-indigo-100 text-indigo-600 rounded-lg hover:bg-indigo-200 transition" title="Editar">
+                    class="p-2 bg-bosque-100 text-bosque-900 rounded-lg hover:bg-bosque-100 transition" title="Editar">
                     <lucide-icon name="square-pen" class="w-4 h-4" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
                   </button>
                   <button (click)="abrirModalEliminar(dep)"
@@ -83,8 +83,8 @@
       }
 
       @else {
-      <div class="p-12 text-center text-gray-500">
-        <lucide-icon name="map-pin" class="w-12 h-12 mx-auto text-gray-300 mb-4" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
+      <div class="p-12 text-center text-neutral-500">
+        <lucide-icon name="map-pin" class="w-12 h-12 mx-auto text-neutral-300 mb-4" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
         <p class="text-lg font-semibold">No hay departamentos registrados</p>
         <p class="text-sm mt-1">Crea el primer departamento para comenzar</p>
       </div>
@@ -95,13 +95,13 @@
     <!-- Botones de acción -->
     <div class="flex justify-between items-center mt-6">
       <button [routerLink]="['/admin/dashboard']"
-        class="px-5 py-2.5 bg-gray-700 text-white font-medium rounded-lg hover:bg-gray-800 transition flex items-center gap-2">
+        class="px-5 py-2.5 bg-neutral-700 text-white font-medium rounded-lg hover:bg-neutral-800 transition flex items-center gap-2">
         <lucide-icon name="arrow-left" class="w-4 h-4" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
         Volver a departamentos
       </button>
 
       <button [routerLink]="['/admin/departamento/crear']"
-        class="px-5 py-2.5 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition flex items-center gap-2">
+        class="px-5 py-2.5 bg-bosque-900 text-white font-medium rounded-lg hover:bg-bosque-800 transition flex items-center gap-2">
         <lucide-icon name="plus" class="w-4 h-4" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
         Nuevo Departamento
       </button>
@@ -119,17 +119,17 @@
       <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
         <lucide-icon name="triangle-alert" class="w-8 h-8 text-red-600" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
       </div>
-      <h3 class="text-xl font-bold text-gray-800 mb-2">¿Eliminar Departamento?</h3>
-      <p class="text-gray-600">
+      <h3 class="text-xl font-bold text-neutral-800 mb-2">¿Eliminar Departamento?</h3>
+      <p class="text-neutral-600">
         Está a punto de eliminar el departamento <strong>"{{ departamentoSeleccionado()?.nombre }}"</strong>.
       </p>
       <p class="text-sm text-red-600 mt-2">Esta acción no se puede deshacer y eliminará todos los hoteles asociados.</p>
     </div>
 
     <!-- Botones -->
-    <div class="flex gap-3 p-4 bg-gray-50 border-t border-gray-200">
+    <div class="flex gap-3 p-4 bg-neutral-50 border-t border-neutral-200">
       <button (click)="cerrarModalEliminar()" [disabled]="procesando()"
-        class="flex-1 px-4 py-2.5 bg-gray-200 text-gray-800 font-medium rounded-xl hover:bg-gray-300 transition disabled:opacity-50">
+        class="flex-1 px-4 py-2.5 bg-neutral-200 text-neutral-800 font-medium rounded-xl hover:bg-neutral-300 transition disabled:opacity-50">
         Cancelar
       </button>
       <button (click)="confirmarEliminar()" [disabled]="procesando()"

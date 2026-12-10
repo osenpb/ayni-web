@@ -1,81 +1,63 @@
-<aside class="w-64 bg-linear-to-b from-gray-800 to-gray-900 text-white fixed h-screen overflow-y-auto shadow-xl">
-  <!-- Header -->
-  <div class="p-6 bg-black bg-opacity-20 border-b border-gray-700">
-    <h2 class="text-2xl font-bold flex items-center gap-3 pb-4">
-      <lucide-icon name="building-2" class="w-8 h-8 text-indigo-400" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
-      <span>Admin Panel</span>
-    </h2>
-    <div class="w-full p-2 bg-black bg-opacity-30 rounded-lg">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-full bg-indigo-500 flex items-center justify-center">
-          <lucide-icon name="user" class="w-5 h-5" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
-        </div>
-        <div class="flex-1">
-          <p class="text-sm font-semibold">Administrador</p>
-          <p class="text-xs text-gray-400">admin&#64;hotel.com</p>
-        </div>
-      </div>
-    </div>
+<aside class="fixed flex h-screen w-64 flex-col overflow-y-auto bg-gradient-to-b from-[#173D2E] to-[#0f2a20] text-white">
+  <div class="px-6 pb-5 pt-6">
+    <a routerLink="/admin/dashboard" class="flex items-center gap-3">
+      <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-terracota-500 text-bosque-900">
+        <lucide-icon name="building-2" class="h-5 w-5" [strokeWidth]="2" aria-hidden="true"></lucide-icon>
+      </span>
+      <span>
+        <span class="block font-display text-lg font-semibold leading-tight">Ayni</span>
+        <span class="block text-[11px] uppercase tracking-[0.2em] text-white/45">Administración</span>
+      </span>
+    </a>
   </div>
 
-  <!-- Menu -->
-  <nav class="py-6">
-    <!-- Dashboard Section -->
-    <div class="mb-6">
-      <div class="px-6 mb-3">
-        <span class="text-xs uppercase text-gray-500 font-semibold tracking-wider">Principal</span>
-      </div>
-      <a [routerLink]="['/admin/dashboard']" routerLinkActive="bg-indigo-600 bg-opacity-30 border-l-4 border-indigo-500"
-        class="flex items-center gap-3 px-6 py-3 text-gray-300 hover:bg-indigo-600 hover:bg-opacity-20 hover:text-white transition-all duration-200">
-        <lucide-icon name="chart-column" class="w-5 h-5" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
-        <span>Dashboard</span>
+  <nav class="flex-1 pb-4">
+      <p class="mb-2 mt-2 px-6 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/35">Principal</p>
+      <a [routerLink]="['/admin/dashboard']" routerLinkActive="bg-white/12 text-white before:opacity-100"
+        class="relative mx-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-white/65 transition-colors before:absolute before:-left-3 before:top-2 before:bottom-2 before:w-1 before:rounded-r before:bg-terracota-500 before:opacity-0 before:transition-opacity hover:bg-white/8 hover:text-white">
+        <lucide-icon name="chart-column" class="h-[18px] w-[18px]" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
+        <span>Resumen</span>
       </a>
-    </div>
-
-    <!-- Gestión Section -->
-    <div class="mb-6">
-      <div class="px-6 mb-3">
-        <span class="text-xs uppercase text-gray-500 font-semibold tracking-wider">Gestión</span>
-      </div>
-      <a [routerLink]="['/admin/reserva/list']" routerLinkActive="bg-indigo-600 bg-opacity-30 border-l-4 border-indigo-500"
-        class="flex items-center gap-3 px-6 py-3 text-gray-300 hover:bg-indigo-600 hover:bg-opacity-20 hover:text-white transition-all duration-200">
-        <lucide-icon name="clipboard-list" class="w-5 h-5" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
+      <p class="mb-2 mt-6 px-6 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/35">Gestión</p>
+      <a [routerLink]="['/admin/reserva/list']" routerLinkActive="bg-white/12 text-white before:opacity-100"
+        class="relative mx-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-white/65 transition-colors before:absolute before:-left-3 before:top-2 before:bottom-2 before:w-1 before:rounded-r before:bg-terracota-500 before:opacity-0 before:transition-opacity hover:bg-white/8 hover:text-white">
+        <lucide-icon name="clipboard-list" class="h-[18px] w-[18px]" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
         <span>Reservas</span>
       </a>
-      <a [routerLink]="['/admin/hotel/list']" routerLinkActive="bg-indigo-600 bg-opacity-30 border-l-4 border-indigo-500"
-        class="flex items-center gap-3 px-6 py-3 text-gray-300 hover:bg-indigo-600 hover:bg-opacity-20 hover:text-white transition-all duration-200">
-        <lucide-icon name="building-2" class="w-5 h-5" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
+      <a [routerLink]="['/admin/hotel/list']" routerLinkActive="bg-white/12 text-white before:opacity-100"
+        class="relative mx-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-white/65 transition-colors before:absolute before:-left-3 before:top-2 before:bottom-2 before:w-1 before:rounded-r before:bg-terracota-500 before:opacity-0 before:transition-opacity hover:bg-white/8 hover:text-white">
+        <lucide-icon name="building-2" class="h-[18px] w-[18px]" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
         <span>Hoteles</span>
       </a>
-      <a [routerLink]="['/admin/departamento/list']"
-        routerLinkActive="bg-indigo-600 bg-opacity-30 border-l-4 border-indigo-500"
-        class="flex items-center gap-3 px-6 py-3 text-gray-300 hover:bg-indigo-600 hover:bg-opacity-20 hover:text-white transition-all duration-200">
-        <lucide-icon name="map-pin" class="w-5 h-5" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
+      <a [routerLink]="['/admin/departamento/list']" routerLinkActive="bg-white/12 text-white before:opacity-100"
+        class="relative mx-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-white/65 transition-colors before:absolute before:-left-3 before:top-2 before:bottom-2 before:w-1 before:rounded-r before:bg-terracota-500 before:opacity-0 before:transition-opacity hover:bg-white/8 hover:text-white">
+        <lucide-icon name="map-pin" class="h-[18px] w-[18px]" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
         <span>Departamentos</span>
       </a>
-      <a [routerLink]="['/admin/contacto']"
-        routerLinkActive="bg-indigo-600 bg-opacity-30 border-l-4 border-indigo-500"
-        class="flex items-center gap-3 px-6 py-3 text-gray-300 hover:bg-indigo-600 hover:bg-opacity-20 hover:text-white transition-all duration-200">
-        <lucide-icon name="mail" class="w-5 h-5" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
+      <a [routerLink]="['/admin/contacto']" routerLinkActive="bg-white/12 text-white before:opacity-100"
+        class="relative mx-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-white/65 transition-colors before:absolute before:-left-3 before:top-2 before:bottom-2 before:w-1 before:rounded-r before:bg-terracota-500 before:opacity-0 before:transition-opacity hover:bg-white/8 hover:text-white">
+        <lucide-icon name="mail" class="h-[18px] w-[18px]" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
         <span>Mensajes</span>
       </a>
-    </div>
-
-    <!-- Sistema Section -->
-    <div class="mb-6">
-      <div class="px-6 mb-3">
-        <span class="text-xs uppercase text-gray-500 font-semibold tracking-wider">Sistema</span>
-      </div>
-      <a [routerLink]="['/home']"
-        class="flex items-center gap-3 px-6 py-3 text-gray-300 hover:bg-gray-600 hover:bg-opacity-20 hover:text-white transition-all duration-200">
-        <lucide-icon name="house" class="w-5 h-5" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
-        <span>Ir al Sitio</span>
+      <p class="mb-2 mt-6 px-6 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/35">Sistema</p>
+      <a [routerLink]="['/home']" routerLinkActive="bg-white/12 text-white before:opacity-100"
+        class="relative mx-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-white/65 transition-colors before:absolute before:-left-3 before:top-2 before:bottom-2 before:w-1 before:rounded-r before:bg-terracota-500 before:opacity-0 before:transition-opacity hover:bg-white/8 hover:text-white">
+        <lucide-icon name="house" class="h-[18px] w-[18px]" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
+        <span>Ir al sitio</span>
       </a>
-      <a (click)="cerrarSesion()"
-        class="flex items-center gap-3 px-6 py-3 text-gray-300 hover:bg-red-600 hover:bg-opacity-20 hover:text-red-400 transition-all duration-200 cursor-pointer">
-        <lucide-icon name="log-out" class="w-5 h-5" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
-        <span>Cerrar Sesión</span>
-      </a>
-    </div>
   </nav>
+
+  <div class="border-t border-white/10 p-4">
+    <div class="flex items-center gap-3 rounded-xl bg-white/6 p-3">
+      <span class="flex h-9 w-9 items-center justify-center rounded-full bg-terracota-500 text-sm font-semibold text-bosque-900">AD</span>
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-sm font-semibold">Administrador</p>
+        <p class="truncate text-xs text-white/50">admin&#64;hotel.com</p>
+      </div>
+      <button type="button" (click)="cerrarSesion()" title="Cerrar sesión" aria-label="Cerrar sesión"
+        class="rounded-lg p-2 text-white/60 transition-colors hover:bg-white/10 hover:text-white">
+        <lucide-icon name="log-out" class="h-[18px] w-[18px]" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
+      </button>
+    </div>
+  </div>
 </aside>
