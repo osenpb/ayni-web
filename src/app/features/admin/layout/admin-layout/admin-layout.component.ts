@@ -11,6 +11,7 @@ const TITULOS: [string, { titulo: string; sub: string }][] = [
   ['/admin/reserva', { titulo: 'Reservas', sub: 'Consulta y gestiona las reservas de los huéspedes' }],
   ['/admin/hotel', { titulo: 'Hoteles', sub: 'Administra los hoteles y sus habitaciones' }],
   ['/admin/departamento', { titulo: 'Departamentos', sub: 'Destinos disponibles en la plataforma' }],
+  ['/admin/usuarios', { titulo: 'Usuarios', sub: 'Cuentas y roles de la plataforma' }],
   ['/admin/contacto', { titulo: 'Mensajes', sub: 'Consultas enviadas desde el formulario de contacto' }],
   ['/admin/dashboard', { titulo: 'Resumen', sub: 'Vista general del sistema de reservas' }],
 ];

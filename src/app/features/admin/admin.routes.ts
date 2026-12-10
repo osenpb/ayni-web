@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { superadminGuard } from '../../core/guards/escritura.guard';
 import { AdminLayoutComponent } from './layout/admin-layout/admin-layout.component';
 import { DashboardPageComponent } from './pages/dashboard-page/dashboard-page.component';
 
@@ -28,6 +29,11 @@ export const adminRoutes: Routes = [
       {
         path: 'contacto',
         loadChildren: () => import('./contacto/contacto.routes').then((m) => m.contactoRoutes),
+      },
+      {
+        path: 'usuarios',
+        canActivate: [superadminGuard],
+        loadChildren: () => import('./usuarios/usuarios.routes').then((m) => m.usuariosRoutes),
       },
       {
         path: 'reserva',
