@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="public/img/logo.png" alt="Ayni" width="220">
+</p>
+
 
 # Ayni - hotel reservations
 
