@@ -42,3 +42,20 @@ export function areaYCentroide(ring: [number, number][]): { area: number; cx: nu
   if (a === 0) return { area: 0, cx: ring[0]?.[0] ?? 0, cy: ring[0]?.[1] ?? 0 };
   return { area: Math.abs(a / 2), cx: cx / (3 * a), cy: cy / (3 * a) };
 }
+
+/** Tierra de los países vecinos, muy simplificada (lng, lat). Se dibuja debajo de Perú para dar contexto. */
+export const VECINOS: [number, number][] = [
+  [-80.9, -2.3], [-80.0, -0.9], [-80.1, 0.9], [-78.9, 1.3], [-77.4, 3.8], [-77.3, 8], [-60, 8], [-40, 8],
+  [-40, -30], [-71.5, -30], [-70.6, -27], [-70.2, -23], [-70.2, -19.5], [-70.4, -18.35],
+  [-70, -15], [-72, -11], [-74, -8], [-75.5, -5], [-77, -3], [-78.5, -4.5], [-80.3, -3.4],
+];
+
+/** Rótulos de contexto: agua y países vecinos (lng, lat). */
+export const ROTULOS: { texto: string; lng: number; lat: number; agua?: boolean }[] = [
+  { texto: 'Océano Pacífico', lng: -84.5, lat: -9, agua: true },
+  { texto: 'Ecuador', lng: -78.6, lat: 0.1 },
+  { texto: 'Colombia', lng: -72.5, lat: 1.8 },
+  { texto: 'Brasil', lng: -66, lat: -6 },
+  { texto: 'Bolivia', lng: -64.5, lat: -15.5 },
+  { texto: 'Chile', lng: -69.3, lat: -21.5 },
+];

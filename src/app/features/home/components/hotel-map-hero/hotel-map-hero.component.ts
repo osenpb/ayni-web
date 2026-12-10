@@ -15,7 +15,7 @@ import { HttpClient } from '@angular/common/http';
 import { RouterLink } from '@angular/router';
 
 import { HotelResponse } from '../../../../interfaces';
-import { areaYCentroide, nombreEnMapa, nombreLegible, normalizarNombre } from '../../../../shared/utils/map-geo';
+import { ROTULOS, VECINOS, areaYCentroide, nombreEnMapa, nombreLegible, normalizarNombre } from '../../../../shared/utils/map-geo';
 import { HotelMapModalComponent } from '../hotel-map-modal/hotel-map-modal.component';
 
 interface Pin {
@@ -75,6 +75,8 @@ export class HotelMapHeroComponent implements AfterViewInit, OnDestroy {
   pins = signal<Pin[]>([]);
   modalAbierto = signal(false);
   hover = signal<string | null>(null);
+  vecinos = signal('');
+  rotulos = signal<{ texto: string; x: number; y: number; agua: boolean }[]>([]);
 
   conUbicacion = computed(() =>
     this.hoteles().filter((h) => h.latitud != null && h.longitud != null),
@@ -144,6 +146,15 @@ export class HotelMapHeroComponent implements AfterViewInit, OnDestroy {
       const n = nombreEnMapa(h.departamento?.nombre ?? '');
       porDep.set(n, (porDep.get(n) ?? 0) + 1);
     }
+
+    this.vecinos.set(VECINOS.map(([lng, lat], k) => {
+      const [x, y] = this.proyectar(lng, lat);
+      return `${k === 0 ? 'M' : 'L'}${x.toFixed(2)},${y.toFixed(2)}`;
+    }).join('') + 'Z');
+    this.rotulos.set(ROTULOS.map((r) => {
+      const [x, y] = this.proyectar(r.lng, r.lat);
+      return { texto: r.texto, x, y, agua: !!r.agua };
+    }));
 
     this.viewBox.set(`0 0 ${ancho.toFixed(2)} ${alto.toFixed(2)}`);
     this.aspecto.set(ancho / alto);

@@ -15,6 +15,11 @@
 .dep-on.tono-2 { fill: #385869; }
 .dep-on.tono-3 { fill: #43677a; }
 
+/* Contexto: tierra vecina más apagada que el agua y rótulos tenues */
+.vecinos { fill: #17262f; stroke: rgba(236, 214, 200, 0.12); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.rotulo { font-size: 26px; letter-spacing: 0.3em; text-transform: uppercase; fill: rgba(255,255,255,0.22); font-weight: 600; pointer-events: none; }
+.rotulo-agua { fill: rgba(150, 190, 215, 0.35); font-style: normal; font-size: 30px; letter-spacing: 0.4em; }
+
 /* Nombres de los departamentos: se ven en los grandes y en cualquiera al pasar el mouse */
 .dep.dep-hover { fill: #5b8296; }
 .etiqueta {

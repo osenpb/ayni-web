@@ -15,7 +15,7 @@ import { Router } from '@angular/router';
 import * as L from 'leaflet';
 
 import { HotelResponse } from '../../../../interfaces';
-import { TONOS, TONOS_CON_HOTELES, nombreEnMapa, nombreLegible, normalizarNombre } from '../../../../shared/utils/map-geo';
+import { ROTULOS, TONOS, VECINOS, TONOS_CON_HOTELES, nombreEnMapa, nombreLegible, normalizarNombre } from '../../../../shared/utils/map-geo';
 
 const PERU_BOUNDS = L.latLngBounds([-18.45, -81.45], [0.1, -68.5]);
 
@@ -59,6 +59,15 @@ export class HotelMapModalComponent implements AfterViewInit, OnDestroy {
 
     this.http.get<GeoJSON.FeatureCollection>('/geo/peru-departamentos.geojson').subscribe({
       next: (geo) => {
+        const tierra = L.polygon(VECINOS.map(([lng, lat]) => [lat, lng] as L.LatLngTuple), {
+          interactive: false, fillColor: '#17262f', fillOpacity: 1, color: 'rgba(236,214,200,.12)', weight: 1,
+        }).addTo(this.map!);
+        for (const r of ROTULOS) {
+          L.marker([r.lat, r.lng], {
+            interactive: false,
+            icon: L.divIcon({ className: r.agua ? 'ayni-rotulo ayni-agua' : 'ayni-rotulo', html: r.texto, iconSize: [0, 0] }),
+          }).addTo(this.map!);
+        }
         const conHoteles = new Set(this.hoteles().map((h) => nombreEnMapa(h.departamento?.nombre ?? '')));
         const nombre = (f?: GeoJSON.Feature) => normalizarNombre(String((f?.properties as { nombre?: string })?.nombre ?? ''));
         L.geoJSON(geo, {
@@ -81,7 +90,8 @@ export class HotelMapModalComponent implements AfterViewInit, OnDestroy {
               fillColor: (on ? TONOS_CON_HOTELES : TONOS)[i],
             };
           },
-        }).addTo(this.map!).bringToBack();
+        }).addTo(this.map!);
+        tierra.bringToBack();
       },
       error: () => undefined, // sin contorno igual se ven los puntos
     });

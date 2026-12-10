@@ -7,6 +7,10 @@
     <div class="absolute inset-0 flex items-center justify-center lg:-mt-6 lg:pl-[8%]">
       <div #wrapEl class="relative h-[82%] max-w-full" [style.aspect-ratio]="aspecto()">
         <svg [attr.viewBox]="viewBox()" class="mapa absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
+          <path [attr.d]="vecinos()" class="vecinos" />
+          @for (r of rotulos(); track r.texto) {
+            <text [attr.x]="r.x" [attr.y]="r.y" text-anchor="middle" class="rotulo" [class.rotulo-agua]="r.agua">{{ r.texto }}</text>
+          }
           @for (dep of departamentos(); track dep.nombre) {
             <path [attr.d]="dep.d" class="dep" [class.dep-on]="dep.conHoteles"
               [class.tono-0]="dep.tono === 0" [class.tono-1]="dep.tono === 1"
