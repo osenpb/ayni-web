@@ -1,7 +1,7 @@
-import { LUCIDE_ICONS, LucideIconProvider, ArrowLeft, ArrowRight, Banknote, BookOpen, Building2, Calendar, ChartColumn, Check, ChevronDown, ChevronLeft, ChevronRight, CircleAlert, ClipboardList, Clock, CreditCard, Eye, Funnel, House, IdCard, Info, Lock, LogOut, Mail, Map, MapPin, Menu, Phone, Plus, Search, ShieldCheck, SquarePen, Sun, Trash2, TriangleAlert, User, Users, X, Zap } from 'lucide-angular';
+import { LUCIDE_ICONS, LucideIconProvider, Target, Telescope, HandHeart, ArrowLeft, ArrowRight, Banknote, BookOpen, Building2, Calendar, ChartColumn, Check, ChevronDown, ChevronLeft, ChevronRight, CircleAlert, ClipboardList, Clock, CreditCard, Eye, Funnel, House, IdCard, Info, Lock, LogOut, Mail, Map, MapPin, Menu, Phone, Plus, Search, ShieldCheck, SquarePen, Sun, Trash2, TriangleAlert, User, Users, X, Zap } from 'lucide-angular';
 
 /** Íconos Lucide que usa la app (solo se empaquetan estos). */
-export const ICONOS = { ArrowLeft, ArrowRight, Banknote, BookOpen, Building2, Calendar, ChartColumn, Check, ChevronDown, ChevronLeft, ChevronRight, CircleAlert, ClipboardList, Clock, CreditCard, Eye, Funnel, House, IdCard, Info, Lock, LogOut, Mail, Map, MapPin, Menu, Phone, Plus, Search, ShieldCheck, SquarePen, Sun, Trash2, TriangleAlert, User, Users, X, Zap };
+export const ICONOS = { Target, Telescope, HandHeart, ArrowLeft, ArrowRight, Banknote, BookOpen, Building2, Calendar, ChartColumn, Check, ChevronDown, ChevronLeft, ChevronRight, CircleAlert, ClipboardList, Clock, CreditCard, Eye, Funnel, House, IdCard, Info, Lock, LogOut, Mail, Map, MapPin, Menu, Phone, Plus, Search, ShieldCheck, SquarePen, Sun, Trash2, TriangleAlert, User, Users, X, Zap };
 
 /** Proveedor para registrar los íconos en cada componente que usa <lucide-icon>. */
 export const PROVEEDOR_ICONOS = { provide: LUCIDE_ICONS, multi: true, useValue: new LucideIconProvider(ICONOS) };
