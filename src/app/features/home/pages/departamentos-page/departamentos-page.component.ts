@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { forkJoin } from 'rxjs';
@@ -22,6 +22,7 @@ export class DepartamentosPageComponent {
   private reservaPublicService = inject(ReservaPublicService);
   private logger = inject(LoggerService);
   private http = inject(HttpClient);
+  private route = inject(ActivatedRoute);
 
   /** Silueta de cada departamento (para los que aún no tienen foto propia). */
   siluetas = signal<Map<string, string>>(new Map());
@@ -112,6 +113,8 @@ export class DepartamentosPageComponent {
   };
 
   constructor() {
+    const q = this.route.snapshot.queryParamMap.get('q');
+    if (q) this.busqueda.set(q);
     this.loadDepartamentos();
     this.http.get<GeoJSON.FeatureCollection>('/geo/peru-departamentos.geojson').subscribe({
       next: (geo) => this.siluetas.set(this.construirSiluetas(geo)),

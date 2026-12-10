@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 import { ExperiencesGalleryComponent } from "../../components/experiences-gallery/experiences-gallery.component";
 import { ReservaPublicService } from '../../../../services/reserva-public.service';
@@ -19,6 +19,12 @@ import { LoggerService } from '../../../../core/services/logger.service';
 export class HomePageComponent implements OnInit {
   private reservaService = inject(ReservaPublicService);
   private logger = inject(LoggerService);
+  private router = inject(Router);
+
+  buscarDestino(texto: string): void {
+    const q = texto.trim();
+    this.router.navigate(['/home/departamentos'], q ? { queryParams: { q } } : {});
+  }
 
   departamentosDestacados = signal<DepartamentoResponse[]>([]);
   loading = signal<boolean>(true);

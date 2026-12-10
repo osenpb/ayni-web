@@ -1,11 +1,11 @@
-<nav class="fixed top-0 z-50 w-full border-b border-neutral-800 bg-[#14212a] transition-all duration-300">
+<nav class="fixed top-0 z-50 w-full border-b border-white/10 bg-bosque-900 transition-all duration-300">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="flex h-16 items-center justify-between">
 
       <!-- Logo -->
       <a routerLink="/home" class="flex items-center gap-2.5">
         <div class="w-8 h-8 border border-neutral-700 rounded-full flex items-center justify-center">
-          <svg class="w-4 h-4 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 text-white/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
               d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
           </svg>
@@ -18,17 +18,17 @@
         <a routerLink="/home"
            routerLinkActive="text-bosque-100"
            [routerLinkActiveOptions]="{exact: true}"
-           class="px-4 py-5 text-sm font-medium text-neutral-400 transition-colors hover:text-white">
+           class="px-4 py-5 text-sm font-medium text-white/75 transition-colors hover:text-white">
           Inicio
         </a>
         <a routerLink="/home/departamentos"
            routerLinkActive="text-bosque-100"
-           class="px-4 py-5 text-sm font-medium text-neutral-400 transition-colors hover:text-white">
+           class="px-4 py-5 text-sm font-medium text-white/75 transition-colors hover:text-white">
           Explorar Destinos
         </a>
         <a routerLink="/home/contacto"
            routerLinkActive="text-bosque-100"
-           class="px-4 py-5 text-sm font-medium text-neutral-400 transition-colors hover:text-white">
+           class="px-4 py-5 text-sm font-medium text-white/75 transition-colors hover:text-white">
           Ayuda
         </a>
 
@@ -37,7 +37,7 @@
         @if (isAuthenticated()) {
           <a routerLink="/home/mis-reservas"
              routerLinkActive="text-bosque-100"
-             class="mr-2 px-4 py-2 text-sm font-medium text-neutral-400 transition-colors hover:text-white">
+             class="mr-2 px-4 py-2 text-sm font-medium text-white/75 transition-colors hover:text-white">
             Mis Reservas
           </a>
           <div class="relative">
@@ -46,15 +46,15 @@
               <span class="flex h-8 w-8 items-center justify-center rounded-full bg-bosque-900 text-[11px] font-semibold text-white ring-1 ring-neutral-700 transition group-hover:ring-neutral-400">
                 {{ usuario()?.username?.substring(0,2) | uppercase }}
               </span>
-              <span class="text-sm font-medium text-neutral-300 transition-colors group-hover:text-white">{{ usuario()?.username }}</span>
-              <svg class="h-3.5 w-3.5 text-neutral-500 transition-transform" [class.rotate-180]="userMenuOpen()" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <span class="text-sm font-medium text-white/90 transition-colors group-hover:text-white">{{ usuario()?.username }}</span>
+              <svg class="h-3.5 w-3.5 text-white/60 transition-transform" [class.rotate-180]="userMenuOpen()" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
               </svg>
             </button>
 
             @if (userMenuOpen()) {
               <button type="button" class="fixed inset-0 z-40 cursor-default" (click)="userMenuOpen.set(false)" aria-label="Cerrar menú"></button>
-              <div role="menu" class="absolute right-0 top-full z-50 mt-2 w-56 overflow-hidden rounded-xl border border-neutral-700 bg-[#14212a] p-1.5 shadow-2xl">
+              <div role="menu" class="absolute right-0 top-full z-50 mt-2 w-56 overflow-hidden rounded-xl border border-neutral-700 bg-bosque-900 p-1.5 shadow-2xl">
                 <div class="px-3 pb-2 pt-1.5">
                   <p class="truncate text-sm font-semibold text-white">{{ usuario()?.username }}</p>
                   <p class="truncate text-xs text-neutral-400">{{ usuario()?.email }}</p>
@@ -78,10 +78,10 @@
           </div>
         } @else {
           <div class="flex items-center gap-2">
-            <a routerLink="/auth/login" class="px-4 py-2 text-sm font-medium text-neutral-400 hover:text-white transition-colors">
+            <a routerLink="/auth/login" class="px-4 py-2 text-sm font-medium text-white/75 hover:text-white transition-colors">
               Ingresar
             </a>
-            <a routerLink="/auth/register" class="rounded-lg bg-bosque-900 px-5 py-2 text-sm font-semibold text-white transition-all hover:bg-bosque-800 active:scale-95">
+            <a routerLink="/auth/register" class="rounded-lg bg-white px-5 py-2 text-sm font-semibold text-bosque-900 transition-all hover:bg-bosque-50 active:scale-95">
               Únete a Ayni
             </a>
           </div>

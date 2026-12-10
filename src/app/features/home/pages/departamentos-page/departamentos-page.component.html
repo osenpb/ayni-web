@@ -1,14 +1,14 @@
 <div class="min-h-screen bg-neutral-50">
 
   <!-- Hero "Escoge tu Destino" — compacto y editorial -->
-  <section class="bg-gradient-to-b from-[#e9dfd0] to-neutral-50 px-4 pb-6 pt-14">
+  <section class="bg-gradient-to-b from-[#e3edfb] to-neutral-50 px-4 pb-6 pt-14">
     <div class="max-w-7xl mx-auto">
 
       <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-10">
         <div>
-          <span class="text-[11px] font-medium text-terracota-900 uppercase tracking-[0.2em] block mb-3">Destinos Exclusivos</span>
+          <span class="text-[11px] font-medium text-bosque-700 uppercase tracking-[0.2em] block mb-3">Destinos Exclusivos</span>
           <h1 class="text-4xl md:text-5xl font-semibold text-bosque-900 leading-tight tracking-tight">
-            Escoge tu <span class="font-normal text-terracota-900">Destino</span>
+            Escoge tu <span class="font-normal text-bosque-700">Destino</span>
           </h1>
           <p class="text-neutral-600 text-sm max-w-md mt-3 leading-relaxed">
             Desde los picos de los Andes hasta la serenidad de la costa. Encuentra el refugio perfecto para tu próxima historia.
@@ -17,7 +17,7 @@
 
         <!-- Buscador inline -->
         <div class="w-full md:w-auto md:min-w-[340px]">
-          <div class="flex items-center bg-white border border-neutral-200 rounded-xl overflow-hidden shadow-sm focus-within:border-bosque-700 transition-colors duration-200">
+          <div class="flex items-center bg-white border border-neutral-200 rounded-xl overflow-hidden shadow-sm focus-within:border-bosque-600 transition-colors duration-200">
             <div class="pl-4 text-neutral-400">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
@@ -90,10 +90,10 @@
                   class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
               } @else {
                 <!-- Sin foto propia: silueta del departamento sobre el mar -->
-                <div class="absolute inset-0 bg-gradient-to-br from-[#9fc7d3] to-[#6fa3b5]">
+                <div class="absolute inset-0 bg-gradient-to-br from-[#9cc2f0] to-[#5f95d9]">
                   @if (silueta(dep.nombre); as d) {
                     <svg viewBox="0 0 100 100" class="absolute inset-x-0 top-3 h-[66%] w-full transition-transform duration-700 group-hover:scale-105" aria-hidden="true">
-                      <path [attr.d]="d" fill="#f1e3cb" stroke="#fff" stroke-width="0.8" stroke-linejoin="round" />
+                      <path [attr.d]="d" fill="#fff1c2" stroke="#fff" stroke-width="0.8" stroke-linejoin="round" />
                     </svg>
                   }
                 </div>

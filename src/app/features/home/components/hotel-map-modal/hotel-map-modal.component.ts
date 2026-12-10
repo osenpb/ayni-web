@@ -60,7 +60,7 @@ export class HotelMapModalComponent implements AfterViewInit, OnDestroy {
     this.http.get<GeoJSON.FeatureCollection>('/geo/peru-departamentos.geojson').subscribe({
       next: (geo) => {
         const tierra = L.polygon(VECINOS.map(([lng, lat]) => [lat, lng] as L.LatLngTuple), {
-          interactive: false, className: 'ayni-tierra', fillColor: '#f1ece2', fillOpacity: 1, stroke: false,
+          interactive: false, className: 'ayni-tierra', fillColor: '#e9eef6', fillOpacity: 1, stroke: false,
         }).addTo(this.map!);
         for (const r of ROTULOS) {
           L.marker([r.lat, r.lng], {
@@ -79,7 +79,7 @@ export class HotelMapModalComponent implements AfterViewInit, OnDestroy {
             layer.bindTooltip(nombreDep, {
               permanent: grande, direction: 'center', sticky: !grande, className: grande ? 'ayni-dep-label' : 'ayni-dep-hover',
             });
-            layer.on('mouseover', () => (layer as L.Path).setStyle({ fillColor: '#d9a98e' }));
+            layer.on('mouseover', () => (layer as L.Path).setStyle({ fillColor: '#f5c030' }));
             layer.on('mouseout', () => (layer as L.GeoJSON).resetStyle?.());
           },
           style: (f) => {
@@ -87,7 +87,7 @@ export class HotelMapModalComponent implements AfterViewInit, OnDestroy {
             const on = conHoteles.has(nombre(f));
             return {
               color: '#ffffff', weight: 1.2, fillOpacity: 1,
-              fillColor: on ? (i % 2 ? '#ecc9b4' : '#e9c2ab') : (i % 2 ? '#efe0c6' : '#f3e6cf'),
+              fillColor: on ? (i % 2 ? '#ffe08a' : '#ffd766') : (i % 2 ? '#f0f4fa' : '#e6edf8'),
             };
           },
         }).addTo(this.map!);
