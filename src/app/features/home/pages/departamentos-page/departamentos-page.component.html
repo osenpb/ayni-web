@@ -1,31 +1,31 @@
 <div class="min-h-screen bg-neutral-50">
 
   <!-- Hero "Escoge tu Destino" — compacto y editorial -->
-  <section class="bg-neutral-900 px-4 py-14">
+  <section class="bg-gradient-to-b from-[#e9dfd0] to-neutral-50 px-4 pb-6 pt-14">
     <div class="max-w-7xl mx-auto">
 
       <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-10">
         <div>
-          <span class="text-[11px] font-medium text-bosque-100 uppercase tracking-[0.2em] block mb-3">Destinos Exclusivos</span>
-          <h1 class="text-4xl md:text-5xl font-semibold text-white leading-tight tracking-tight">
-            Escoge tu <span class="font-normal text-bosque-100">Destino</span>
+          <span class="text-[11px] font-medium text-terracota-900 uppercase tracking-[0.2em] block mb-3">Destinos Exclusivos</span>
+          <h1 class="text-4xl md:text-5xl font-semibold text-bosque-900 leading-tight tracking-tight">
+            Escoge tu <span class="font-normal text-terracota-900">Destino</span>
           </h1>
-          <p class="text-neutral-400 text-sm max-w-md mt-3 leading-relaxed">
+          <p class="text-neutral-600 text-sm max-w-md mt-3 leading-relaxed">
             Desde los picos de los Andes hasta la serenidad de la costa. Encuentra el refugio perfecto para tu próxima historia.
           </p>
         </div>
 
         <!-- Buscador inline -->
         <div class="w-full md:w-auto md:min-w-[340px]">
-          <div class="flex items-center bg-neutral-800 border border-neutral-700 rounded-xl overflow-hidden focus-within:border-bosque-100 transition-colors duration-200">
-            <div class="pl-4 text-neutral-500">
+          <div class="flex items-center bg-white border border-neutral-200 rounded-xl overflow-hidden shadow-sm focus-within:border-bosque-700 transition-colors duration-200">
+            <div class="pl-4 text-neutral-400">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
               </svg>
             </div>
             <input
               type="text"
-              class="flex-1 bg-transparent py-3.5 px-3 text-white placeholder:text-neutral-600 outline-none text-sm"
+              class="flex-1 bg-transparent py-3.5 px-3 text-neutral-900 placeholder:text-neutral-400 outline-none text-sm"
               placeholder="¿A dónde quieres ir?"
               [ngModel]="busqueda()"
               (ngModelChange)="busqueda.set($event)"
@@ -44,13 +44,13 @@
       <div class="flex flex-wrap items-center gap-2">
         @for (r of regiones; track r) {
           <button type="button" (click)="region.set(r)"
-            [class]="region() === r ? 'bg-white text-neutral-900' : 'bg-white/5 text-neutral-300 hover:bg-white/10'"
-            class="rounded-full border border-white/15 px-4 py-1.5 text-sm font-medium transition-colors">
+            [class]="region() === r ? 'bg-bosque-900 text-white border-bosque-900' : 'bg-white text-neutral-700 hover:bg-white/60'"
+            class="rounded-full border border-neutral-300 px-4 py-1.5 text-sm font-medium transition-colors">
             {{ r === 'todas' ? 'Todos' : r }}
           </button>
         }
         <button type="button" (click)="mapaAbierto.set(true)"
-          class="ml-auto inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-1.5 text-sm font-medium text-white transition hover:bg-white/10">
+          class="ml-auto inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white px-4 py-1.5 text-sm font-medium text-bosque-900 transition hover:bg-neutral-100">
           <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 20l-5.45-2.73A1 1 0 013 16.38V5.62a1 1 0 011.45-.9L9 7m0 13l6-3m-6 3V7m6 10l5.55 2.28A1 1 0 0021 18.38V7.62a1 1 0 00-.55-.89L15 4m0 13V4m0 0L9 7"/></svg>
           Ver en el mapa
         </button>
@@ -60,7 +60,7 @@
   </section>
 
   <!-- Grid de destinos -->
-  <section class="py-14 px-4">
+  <section class="px-4 pb-16 pt-6">
     <div class="max-w-7xl mx-auto">
 
       @if (loading()) {
@@ -85,9 +85,20 @@
               [class]="destacados() && i < 2 ? 'sm:col-span-2' : ''"
               class="group relative block h-80 overflow-hidden rounded-2xl bg-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota-500">
 
-              <img [src]="getImagenDepartamento(dep.nombre)" [alt]="dep.nombre" loading="lazy"
-                class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-              <div class="absolute inset-0 bg-gradient-to-t from-neutral-950/90 via-neutral-950/25 to-transparent"></div>
+              @if (tieneFoto(dep.nombre)) {
+                <img [src]="getImagenDepartamento(dep.nombre)" [alt]="dep.nombre" loading="lazy"
+                  class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              } @else {
+                <!-- Sin foto propia: silueta del departamento sobre el mar -->
+                <div class="absolute inset-0 bg-gradient-to-br from-[#9fc7d3] to-[#6fa3b5]">
+                  @if (silueta(dep.nombre); as d) {
+                    <svg viewBox="0 0 100 100" class="absolute inset-x-0 top-3 h-[66%] w-full transition-transform duration-700 group-hover:scale-105" aria-hidden="true">
+                      <path [attr.d]="d" fill="#f1e3cb" stroke="#fff" stroke-width="0.8" stroke-linejoin="round" />
+                    </svg>
+                  }
+                </div>
+              }
+              <div class="absolute inset-0 bg-gradient-to-t from-neutral-950/90 via-neutral-950/35 to-transparent"></div>
 
               @if (getRegion(dep.nombre); as reg) {
                 <span class="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-neutral-700 backdrop-blur-sm">
