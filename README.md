@@ -19,7 +19,7 @@ Angular 20 · TypeScript · Tailwind CSS 4 · Leaflet · Chart.js · Lucide icon
 
 ## Run it locally
 
-1. Start the [backend](https://github.com/osenpb/b_ayni_sistema_reservas).
+1. Start the [backend](https://github.com/osenpb/ayni-api).
 2. `npm install`
 3. `ng serve` and open http://localhost:4200
 
