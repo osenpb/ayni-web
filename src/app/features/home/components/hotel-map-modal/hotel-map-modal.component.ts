@@ -52,9 +52,6 @@ export class HotelMapModalComponent implements AfterViewInit, OnDestroy {
       zoomControl: false,
       attributionControl: true,
       maxZoom: 14,
-      // Límite holgado: uno ajustado al Perú forzaba el regreso al arrastrar con la vista completa.
-      maxBounds: L.latLngBounds([-45, -105], [25, -40]),
-      maxBoundsViscosity: 0.5,
       wheelPxPerZoomLevel: 90,
       zoomSnap: 0.25,
     });
@@ -89,7 +86,8 @@ export class HotelMapModalComponent implements AfterViewInit, OnDestroy {
     map.invalidateSize(false);
     map.setMinZoom(0);
     const zoom = map.getBoundsZoom(PERU_BOUNDS, false, L.point(24, 24));
-    map.setMinZoom(zoom);
+    // Se permite alejar hasta 2 niveles más que la vista completa del Perú.
+    map.setMinZoom(Math.max(3, zoom - 2));
     map.fitBounds(PERU_BOUNDS, { animate: false, padding: [24, 24] });
     this.pintarMarcadores();
   }
