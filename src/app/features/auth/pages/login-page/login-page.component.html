@@ -57,9 +57,7 @@
     <!-- Barra superior (mobile y desktop) -->
     <header class="w-full border-b border-neutral-100 px-6 py-4 flex items-center justify-between">
       <a routerLink="/home" class="flex items-center gap-2.5 lg:hidden">
-        <div class="w-8 h-8 border border-neutral-200 rounded-full flex items-center justify-center">
-          <lucide-icon name="building-2" class="w-4 h-4 text-neutral-400" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
-        </div>
+        <img src="img/logo-mark.png" alt="" class="h-8 w-8">
         <span class="font-bold text-neutral-900 tracking-tight">Ayni</span>
       </a>
       <div class="hidden lg:block"></div>
@@ -153,15 +151,21 @@
 
         <!-- Credenciales de prueba: solo en desarrollo, nunca en producción -->
         @if (!esProduccion) {
-        <div class="bg-neutral-50 border border-neutral-100 rounded-xl px-5 py-4">
-          <p class="text-[10px] font-medium text-neutral-400 uppercase tracking-[0.12em] flex items-center gap-2 mb-2.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-selva-500 animate-pulse inline-block"></span>
+        <div class="rounded-xl border border-bosque-100 bg-bosque-50/70 px-5 py-4">
+          <p class="mb-3 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-bosque-700">
+            <lucide-icon name="lock" class="h-3 w-3" [strokeWidth]="2" aria-hidden="true"></lucide-icon>
             Credenciales de prueba
           </p>
-          <div class="space-y-1">
-            <p class="text-[11px] font-mono text-neutral-500">prueba@hotel.com &middot; prueba123</p>
-            <p class="text-[11px] font-mono text-neutral-500">admin&#64;hotel.com &middot; admin123</p>
-          </div>
+          <ul class="space-y-2 text-xs">
+            <li class="flex items-center justify-between gap-3">
+              <span class="rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-bosque-900 ring-1 ring-bosque-100">Huésped</span>
+              <span class="font-mono text-neutral-600">prueba&#64;hotel.com · prueba123</span>
+            </li>
+            <li class="flex items-center justify-between gap-3">
+              <span class="rounded-full bg-terracota-100 px-2 py-0.5 text-[10px] font-semibold text-terracota-900">Admin</span>
+              <span class="font-mono text-neutral-600">admin&#64;hotel.com · admin123</span>
+            </li>
+          </ul>
         </div>
         }
 
@@ -175,6 +179,10 @@
 
       </div>
     </div>
+
+    <footer class="border-t border-neutral-100 px-6 py-4 text-center text-[11px] text-neutral-400">
+      © 2026 Ayni · Copyright by Osen
+    </footer>
   </div>
 
 </div>
