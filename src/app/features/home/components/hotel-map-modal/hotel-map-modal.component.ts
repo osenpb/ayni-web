@@ -52,7 +52,10 @@ export class HotelMapModalComponent implements AfterViewInit, OnDestroy {
       zoomControl: false,
       attributionControl: true,
       maxZoom: 14,
-      maxBounds: PERU_BOUNDS.pad(0.1),
+      // Límite holgado: uno ajustado al Perú forzaba el regreso al arrastrar con la vista completa.
+      maxBounds: L.latLngBounds([-45, -105], [25, -40]),
+      maxBoundsViscosity: 0.5,
+      wheelPxPerZoomLevel: 90,
       zoomSnap: 0.25,
     });
     this.map.attributionControl.setPrefix(false);
