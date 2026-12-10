@@ -71,11 +71,11 @@
 
   /* Tipografía */
   /* Terracota peruano — CTA principal del sistema de hotel */
-  --color-terracota-50:  #F9E3DA;
-  --color-terracota-100: #F2B8A6;
-  --color-terracota-500: #C8553A;
-  --color-terracota-600: #AD452D;
-  --color-terracota-900: #6E2A1C;
+  --color-terracota-50:  #F7EAE3;
+  --color-terracota-100: #EBCBBC;
+  --color-terracota-500: #D9B3A1;
+  --color-terracota-600: #C99A86;
+  --color-terracota-900: #6E4A3C;
 
   --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-sans:    'Figtree', system-ui, sans-serif;

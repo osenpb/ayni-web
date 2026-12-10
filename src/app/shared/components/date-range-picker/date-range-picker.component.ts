@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, model, signal } from '@angular/core';
-import { addDaysIso, nightsBetween, parseIsoDate, toLocalIsoDate } from '../../utils/local-date';
+import { addDaysIso, formatoCorto, nightsBetween, parseIsoDate, toLocalIsoDate } from '../../utils/local-date';
 
 interface Celda {
   iso: string;
@@ -110,7 +110,7 @@ export class DateRangePickerComponent {
 
   etiqueta(iso: string | null): string {
     if (!iso) return 'Añade fecha';
-    return parseIsoDate(iso).toLocaleDateString('es-PE', { weekday: 'short', day: 'numeric', month: 'short' });
+    return formatoCorto(parseIsoDate(iso).toLocaleDateString('es-PE', { weekday: 'short', day: 'numeric', month: 'short' }));
   }
 
   ariaDia(c: Celda): string {
@@ -123,7 +123,7 @@ export class DateRangePickerComponent {
   }
 
   private construirMes(primero: Date): Mes {
-    const titulo = primero.toLocaleDateString('es-PE', { month: 'long', year: 'numeric' });
+    const titulo = formatoCorto(primero.toLocaleDateString('es-PE', { month: 'long', year: 'numeric' }));
     const ultimo = new Date(primero.getFullYear(), primero.getMonth() + 1, 0).getDate();
     const relleno = (primero.getDay() + 6) % 7; // semana desde el lunes
     const i = this.inicio();

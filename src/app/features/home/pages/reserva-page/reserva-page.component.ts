@@ -13,7 +13,7 @@ import { AuthService } from '../../../../core/services/auth.service';
 import { LoggerService } from '../../../../core/services/logger.service';
 import { CurrencySolPipe } from '../../../../shared/pipes/currency-sol.pipe';
 import { DateRangePickerComponent } from '../../../../shared/components/date-range-picker/date-range-picker.component';
-import { addDaysIso, isoDateFromToday, nightsBetween, parseIsoDate } from '../../../../shared/utils/local-date';
+import { addDaysIso, formatoCorto, isoDateFromToday, nightsBetween, parseIsoDate } from '../../../../shared/utils/local-date';
 
 /** Días hacia adelante que se pueden reservar (y que consulta el calendario). */
 const VENTANA_DIAS = 365;
@@ -158,7 +158,7 @@ export class ReservaPageComponent implements OnInit {
 
   fechaLarga(iso: string | null): string {
     return iso
-      ? parseIsoDate(iso).toLocaleDateString('es-PE', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })
+      ? formatoCorto(parseIsoDate(iso).toLocaleDateString('es-PE', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }))
       : '—';
   }
 

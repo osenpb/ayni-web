@@ -11,6 +11,12 @@ export function isoDateFromToday(days: number): string {
   return toLocalIsoDate(date);
 }
 
+/** Primera letra en mayúscula y sin el punto de las abreviaturas ("lun., 14 dic." → "Lun, 14 dic"). */
+export function formatoCorto(texto: string): string {
+  const limpio = texto.replace(/\./g, '');
+  return limpio.charAt(0).toUpperCase() + limpio.slice(1);
+}
+
 /** Convierte 'YYYY-MM-DD' en una fecha local (a mediodía no hace falta: se evita pasar por UTC). */
 export function parseIsoDate(iso: string): Date {
   const [y, m, d] = iso.split('-').map(Number);

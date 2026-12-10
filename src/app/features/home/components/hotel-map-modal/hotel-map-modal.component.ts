@@ -15,10 +15,9 @@ import { Router } from '@angular/router';
 import * as L from 'leaflet';
 
 import { HotelResponse } from '../../../../interfaces';
+import { TONOS, TONOS_CON_HOTELES, nombreEnMapa, normalizarNombre } from '../../../../shared/utils/map-geo';
 
 const PERU_BOUNDS = L.latLngBounds([-18.45, -81.45], [0.1, -68.5]);
-const TILE_URL =
-  'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
 
 /**
  * Modal con el mapa interactivo: se puede arrastrar y acercar para separar los hoteles que quedan
@@ -50,26 +49,31 @@ export class HotelMapModalComponent implements AfterViewInit, OnDestroy {
   ngAfterViewInit(): void {
     this.map = L.map(this.mapEl().nativeElement, {
       zoomControl: false,
-      attributionControl: true,
-      maxZoom: 14,
+      attributionControl: false,
+      maxZoom: 8,
       wheelPxPerZoomLevel: 90,
       zoomSnap: 0.25,
     });
-    this.map.attributionControl.setPrefix(false);
     L.control.zoom({ position: 'bottomright', zoomInTitle: 'Acercar', zoomOutTitle: 'Alejar' }).addTo(this.map);
-    L.tileLayer(TILE_URL, {
-      attribution: 'Imágenes © Esri, Maxar, Earthstar Geographics',
-      maxZoom: 14,
-    }).addTo(this.map);
     this.encuadrar();
 
     this.http.get<GeoJSON.FeatureCollection>('/geo/peru-departamentos.geojson').subscribe({
-      next: (geo) =>
+      next: (geo) => {
+        const conHoteles = new Set(this.hoteles().map((h) => nombreEnMapa(h.departamento?.nombre ?? '')));
+        const nombre = (f?: GeoJSON.Feature) => normalizarNombre(String((f?.properties as { nombre?: string })?.nombre ?? ''));
         L.geoJSON(geo, {
           interactive: false,
-          style: { color: '#fff4e6', weight: 0.8, opacity: 0.45, fill: false },
-        }).addTo(this.map!),
-      error: () => undefined, // sin contorno igual se ven mapa y puntos
+          style: (f) => {
+            const i = geo.features.indexOf(f as GeoJSON.Feature) % 4;
+            const on = conHoteles.has(nombre(f));
+            return {
+              color: 'rgba(236, 214, 200, 0.45)', weight: 0.9, fillOpacity: 1,
+              fillColor: (on ? TONOS_CON_HOTELES : TONOS)[i],
+            };
+          },
+        }).addTo(this.map!).bringToBack();
+      },
+      error: () => undefined, // sin contorno igual se ven los puntos
     });
 
     this.capa.addTo(this.map);
@@ -87,7 +91,7 @@ export class HotelMapModalComponent implements AfterViewInit, OnDestroy {
     map.setMinZoom(0);
     const zoom = map.getBoundsZoom(PERU_BOUNDS, false, L.point(24, 24));
     // Se permite alejar hasta 2 niveles más que la vista completa del Perú.
-    map.setMinZoom(Math.max(3, zoom - 2));
+    map.setMinZoom(Math.max(3, zoom - 1.5));
     map.fitBounds(PERU_BOUNDS, { animate: false, padding: [24, 24] });
     this.pintarMarcadores();
   }
@@ -108,14 +112,25 @@ export class HotelMapModalComponent implements AfterViewInit, OnDestroy {
       if (g) g.hoteles.push(h);
       else grupos.push({ x: p.x, y: p.y, hoteles: [h] });
     }
+    const enMaximo = map.getZoom() >= map.getMaxZoom() - 0.01;
     for (const g of grupos) {
+      if (enMaximo && g.hoteles.length > 1) {
+        // Ya no se puede acercar más: se abren en espiral para poder elegir cada hotel.
+        g.hoteles.forEach((hotel, i) => {
+          const ang = i * 2.399963;
+          const radio = 20 * Math.sqrt(i + 0.6);
+          const ll = map.containerPointToLatLng(L.point(g.x + Math.cos(ang) * radio, g.y + Math.sin(ang) * radio));
+          this.marcadorHotel(hotel, ll).addTo(this.capa);
+        });
+        continue;
+      }
       if (g.hoteles.length === 1) {
         this.marcadorHotel(g.hoteles[0]).addTo(this.capa);
         continue;
       }
       const lat = g.hoteles.reduce((a, h) => a + h.latitud!, 0) / g.hoteles.length;
       const lng = g.hoteles.reduce((a, h) => a + h.longitud!, 0) / g.hoteles.length;
-      const maxZoom = 12;
+      const maxZoom = map.getMaxZoom();
       const m = L.marker([lat, lng], {
         icon: L.divIcon({
           className: 'ayni-pin',
@@ -133,8 +148,8 @@ export class HotelMapModalComponent implements AfterViewInit, OnDestroy {
     }
   }
 
-  private marcadorHotel(hotel: HotelResponse): L.Marker {
-    const marcador = L.marker([hotel.latitud!, hotel.longitud!], {
+  private marcadorHotel(hotel: HotelResponse, posicion?: L.LatLng): L.Marker {
+    const marcador = L.marker(posicion ?? [hotel.latitud!, hotel.longitud!], {
       icon: L.divIcon({
         className: 'ayni-pin',
         html: '<span class="ayni-pin-dot"></span>',

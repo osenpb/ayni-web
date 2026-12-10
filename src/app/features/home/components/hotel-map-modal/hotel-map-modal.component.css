@@ -4,7 +4,7 @@
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
 
-:host ::ng-deep .leaflet-container { background: #0d171d; font-family: inherit; }
+:host ::ng-deep .leaflet-container { background: #0f1d26; font-family: inherit; }
 :host ::ng-deep .leaflet-control-attribution { background: rgba(0,0,0,.4); color: rgba(255,255,255,.5); font-size: 9px; }
 :host ::ng-deep .leaflet-control-attribution a { color: rgba(255,255,255,.6); }
 :host ::ng-deep .leaflet-bar { border: 1px solid rgba(255,255,255,.15); box-shadow: none; }
@@ -12,8 +12,8 @@
 :host ::ng-deep .leaflet-bar a:hover { background: rgba(44,58,66,.95); }
 
 :host ::ng-deep .ayni-pin-dot {
-  display: block; width: 18px; height: 18px; border-radius: 9999px; background: #e8836a;
-  border: 2px solid #fff; box-shadow: 0 0 12px 3px rgba(232,131,106,.75); transition: transform .18s, background .18s;
+  display: block; width: 18px; height: 18px; border-radius: 9999px; background: #efd0bf;
+  border: 2px solid #fff; box-shadow: 0 0 12px 3px rgba(239,208,191,.55); transition: transform .18s, background .18s;
 }
 :host ::ng-deep .ayni-pin:hover .ayni-pin-dot, :host ::ng-deep .ayni-pin:focus .ayni-pin-dot { transform: scale(1.5); background: #fff; }
 :host ::ng-deep .ayni-pin { outline: none; }
@@ -34,13 +34,13 @@
 :host ::ng-deep .ayni-ficha span { display: block; padding: 0 14px; font-size: 12px; color: #6b7280; }
 :host ::ng-deep .ayni-ficha button {
   margin: 12px 14px 14px; width: calc(100% - 28px); padding: 9px 0; border: 0; border-radius: 9999px; cursor: pointer;
-  background: #c8553a; color: #fff; font-size: 13px; font-weight: 600;
+  background: #233844; color: #fff; font-size: 13px; font-weight: 600;
 }
-:host ::ng-deep .ayni-ficha button:hover { background: #ad452d; }
+:host ::ng-deep .ayni-ficha button:hover { background: #30495a; }
 
 :host ::ng-deep .ayni-cluster {
   display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 9999px;
-  background: rgba(200,85,58,.92); color: #fff; font-size: 13px; font-weight: 700; border: 2px solid #fff;
+  background: #d9b3a1; color: #233844; font-size: 13px; font-weight: 700; border: 2px solid #fff;
   box-shadow: 0 0 16px 4px rgba(232,131,106,.55); transition: transform .18s;
 }
 :host ::ng-deep .ayni-pin:hover .ayni-cluster { transform: scale(1.15); }

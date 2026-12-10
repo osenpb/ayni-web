@@ -128,8 +128,8 @@
             <p class="mt-1 text-sm text-neutral-500">{{ hotelData()?.hotel?.nombre }}</p>
 
             <dl class="mt-5 space-y-3 border-t border-neutral-100 pt-5 text-sm">
-              <div class="flex justify-between gap-4"><dt class="text-neutral-500">Llegada</dt><dd class="text-right font-medium capitalize text-neutral-900">{{ fechaLarga(fechaInicioSignal()) }}</dd></div>
-              <div class="flex justify-between gap-4"><dt class="text-neutral-500">Salida</dt><dd class="text-right font-medium capitalize text-neutral-900">{{ fechaLarga(fechaFinSignal()) }}</dd></div>
+              <div class="flex justify-between gap-4"><dt class="text-neutral-500">Llegada</dt><dd class="text-right font-medium text-neutral-900">{{ fechaLarga(fechaInicioSignal()) }}</dd></div>
+              <div class="flex justify-between gap-4"><dt class="text-neutral-500">Salida</dt><dd class="text-right font-medium text-neutral-900">{{ fechaLarga(fechaFinSignal()) }}</dd></div>
               <div class="flex justify-between gap-4"><dt class="text-neutral-500">Noches</dt><dd class="font-medium text-neutral-900">{{ noches() || '—' }}</dd></div>
             </dl>
 
