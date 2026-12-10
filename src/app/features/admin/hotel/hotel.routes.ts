@@ -1,3 +1,4 @@
+import { escrituraGuard } from '../../../core/guards/escritura.guard';
 import { Routes } from '@angular/router';
 
 import { SelectDepartamentoHotelComponent } from './pages/select-departamento/select-departamento.component';
@@ -16,10 +17,12 @@ export const hotelAdminRoutes: Routes = [
   },
   {
     path: 'crear',
+    canActivate: [escrituraGuard],
     component: CreateHotelPageComponent,
   },
   {
     path: 'editar/:id',
+    canActivate: [escrituraGuard],
     component: UpdateHotelComponent,
   },
 ];

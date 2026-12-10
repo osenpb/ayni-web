@@ -15,6 +15,13 @@ export class SidebarComponent {
   private authService = inject(AuthService);
   private router = inject(Router);
 
+  usuario = this.authService.user;
+  esVisitante = () => this.authService.isVisitante();
+  iniciales = () => {
+    const u = this.usuario();
+    return ((u?.nombre?.[0] ?? '') + (u?.apellido?.[0] ?? '')).toUpperCase() || 'AD';
+  };
+
   cerrarSesion(): void {
     this.authService.logout();
     this.router.navigate(['/auth/login']);

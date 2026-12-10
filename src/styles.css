@@ -100,3 +100,8 @@ input:-webkit-autofill:focus {
   -webkit-box-shadow: 0 0 0 1000px #fff inset;
   -webkit-text-fill-color: #171717;
 }
+
+/* Cuenta de visitante: el panel admin es de solo lectura, se ocultan las acciones que modifican datos. */
+[data-solo-lectura] [data-escritura] {
+  display: none !important;
+}

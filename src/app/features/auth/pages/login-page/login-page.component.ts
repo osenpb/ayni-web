@@ -64,7 +64,7 @@ export class LoginPageComponent {
         }
 
         // Redirigir según el rol
-        if (user.role.rolename === 'ADMIN') {
+        if (user.role.rolename === 'SUPERADMIN' || user.role.rolename === 'VISITANTE') {
           this.router.navigate(['/admin']);
         } else {
           // Solo se acepta una ruta interna como retorno (evita redirecciones abiertas)

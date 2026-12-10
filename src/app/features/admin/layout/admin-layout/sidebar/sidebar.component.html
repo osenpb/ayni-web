@@ -47,10 +47,10 @@
 
   <div class="border-t border-white/10 p-4">
     <div class="flex items-center gap-3 rounded-xl bg-white/6 p-3">
-      <span class="flex h-9 w-9 items-center justify-center rounded-full bg-terracota-500 text-sm font-semibold text-bosque-900">AD</span>
+      <span class="flex h-9 w-9 items-center justify-center rounded-full bg-terracota-500 text-sm font-semibold text-bosque-900">{{ iniciales() }}</span>
       <div class="min-w-0 flex-1">
-        <p class="truncate text-sm font-semibold">Administrador</p>
-        <p class="truncate text-xs text-white/50">admin&#64;hotel.com</p>
+        <p class="truncate text-sm font-semibold">{{ usuario()?.nombre || 'Administrador' }}</p>
+        <p class="truncate text-xs text-white/50">{{ esVisitante() ? 'Solo lectura' : (usuario()?.email || '') }}</p>
       </div>
       <button type="button" (click)="cerrarSesion()" title="Cerrar sesión" aria-label="Cerrar sesión"
         class="rounded-lg p-2 text-white/60 transition-colors hover:bg-white/10 hover:text-white">

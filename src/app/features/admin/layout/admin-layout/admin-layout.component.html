@@ -1,4 +1,4 @@
-<div class="flex min-h-screen bg-neutral-50">
+<div class="flex min-h-screen bg-neutral-50" [attr.data-solo-lectura]="esVisitante ? '' : null">
   <app-sidebar></app-sidebar>
 
   <main class="ml-64 flex-1">
@@ -10,6 +10,13 @@
         }
       </div>
     </header>
+
+    @if (esVisitante) {
+      <div class="flex items-center gap-2 border-b border-terracota-100 bg-terracota-50 px-8 py-2.5 text-sm text-terracota-900">
+        <lucide-icon name="eye" class="h-4 w-4" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
+        Modo demostración · solo lectura. Los datos personales de los huéspedes están ocultos.
+      </div>
+    }
 
     <section class="p-8">
       <router-outlet></router-outlet>

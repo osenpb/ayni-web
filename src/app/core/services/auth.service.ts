@@ -204,7 +204,12 @@ export class AuthService {
    * Verifica si el usuario es admin
    */
   isAdmin(): boolean {
-    return this.hasRole('ADMIN');
+    return this.hasRole('SUPERADMIN') || this.hasRole('VISITANTE');
+  }
+
+  /** Cuenta de demostración: ve el panel admin pero no puede modificar nada. */
+  isVisitante(): boolean {
+    return this.hasRole('VISITANTE');
   }
 
   /**

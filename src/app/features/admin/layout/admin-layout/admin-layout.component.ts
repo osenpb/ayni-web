@@ -2,6 +2,9 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
+import { AuthService } from '../../../../core/services/auth.service';
+import { LucideAngularModule } from 'lucide-angular';
+import { PROVEEDOR_ICONOS } from '../../../../shared/icons';
 import { SidebarComponent } from './sidebar/sidebar.component';
 
 const TITULOS: [string, { titulo: string; sub: string }][] = [
@@ -15,12 +18,14 @@ const TITULOS: [string, { titulo: string; sub: string }][] = [
 @Component({
   standalone: true,
   selector: 'app-admin-layout',
-  imports: [SidebarComponent, RouterModule],
+  imports: [SidebarComponent, RouterModule, LucideAngularModule],
+  providers: [PROVEEDOR_ICONOS],
   templateUrl: './admin-layout.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AdminLayoutComponent {
   private router = inject(Router);
+  esVisitante = inject(AuthService).isVisitante();
 
   /** Título de la sección según la ruta actual. */
   seccion = toSignal(

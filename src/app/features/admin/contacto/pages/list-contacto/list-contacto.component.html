@@ -50,7 +50,7 @@
                 @if (m.telefono) {
                   <span class="text-neutral-500">Tel. {{ m.telefono }}</span>
                 }
-                <button type="button" (click)="cambiarLeido(m, !m.leido, $event)" class="ml-auto text-neutral-500 hover:text-neutral-800">
+                <button data-escritura type="button" (click)="cambiarLeido(m, !m.leido, $event)" class="ml-auto text-neutral-500 hover:text-neutral-800">
                   Marcar como {{ m.leido ? 'no leído' : 'leído' }}
                 </button>
               </div>

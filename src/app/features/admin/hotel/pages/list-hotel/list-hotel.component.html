@@ -73,11 +73,11 @@
               </td>
               <td class="px-6 py-4">
                 <div class="flex justify-center gap-2">
-                  <button [routerLink]="['/admin/hotel/editar', hotel.id]"
+                  <button data-escritura [routerLink]="['/admin/hotel/editar', hotel.id]"
                     class="p-2 bg-bosque-100 text-bosque-900 rounded-lg hover:bg-bosque-100 transition" title="Editar">
                     <lucide-icon name="square-pen" class="w-4 h-4" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
                   </button>
-                  <button (click)="abrirModalEliminar(hotel)"
+                  <button data-escritura (click)="abrirModalEliminar(hotel)"
                     class="p-2 bg-red-100 text-red-600 rounded-lg hover:bg-red-200 transition" title="Eliminar">
                     <lucide-icon name="trash-2" class="w-4 h-4" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
                   </button>
@@ -108,7 +108,7 @@
         Volver
       </button>
 
-      <button [routerLink]="['/admin/hotel/crear']" [queryParams]="{departamentoId: departamentoId()}"
+      <button data-escritura [routerLink]="['/admin/hotel/crear']" [queryParams]="{departamentoId: departamentoId()}"
         class="px-5 py-2.5 bg-bosque-900 text-white font-medium rounded-lg hover:bg-bosque-800 transition flex items-center gap-2">
         <lucide-icon name="plus" class="w-4 h-4" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
         Nuevo hotel
