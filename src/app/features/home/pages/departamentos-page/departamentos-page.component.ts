@@ -2,14 +2,16 @@ import { ChangeDetectionStrategy, Component, inject, signal, computed } from '@a
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { forkJoin } from 'rxjs';
 import { ReservaPublicService } from '../../../../services/reserva-public.service';
-import { DepartamentoResponse } from '../../interfaces';
+import { DepartamentoResponse, HotelResponse } from '../../interfaces';
+import { HotelMapModalComponent } from '../../components/hotel-map-modal/hotel-map-modal.component';
 import { LoggerService } from '../../../../core/services/logger.service';
 
 @Component({
   standalone: true,
   selector: 'app-departamentos-page',
-  imports: [CommonModule, RouterLink, FormsModule],
+  imports: [CommonModule, RouterLink, FormsModule, HotelMapModalComponent],
   templateUrl: './departamentos-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -19,19 +21,56 @@ export class DepartamentosPageComponent {
   private logger = inject(LoggerService);
 
   departamentos = signal<DepartamentoResponse[]>([]);
+  hoteles = signal<HotelResponse[]>([]);
+  region = signal<'todas' | 'Costa' | 'Sierra' | 'Selva'>('todas');
+  readonly regiones = ['todas', 'Costa', 'Sierra', 'Selva'] as const;
+  mapaAbierto = signal(false);
+  hotelesConUbicacion = computed(() => this.hoteles().filter((h) => h.latitud != null && h.longitud != null));
+
+  /** Cantidad de hoteles y precio mínimo por departamento, calculados con los hoteles ya cargados. */
+  resumen = computed(() => {
+    const mapa = new Map<number, { hoteles: number; desde: number | null }>();
+    for (const h of this.hoteles()) {
+      const id = h.departamento?.id;
+      if (id == null) continue;
+      const r = mapa.get(id) ?? { hoteles: 0, desde: null };
+      r.hoteles++;
+      for (const hab of h.habitaciones ?? []) {
+        if (hab.precio > 0 && (r.desde === null || hab.precio < r.desde)) r.desde = hab.precio;
+      }
+      mapa.set(id, r);
+    }
+    return mapa;
+  });
   loading = signal<boolean>(true);
   busqueda = signal<string>('');
 
   // Computed para filtrar departamentos
   departamentosFiltrados = computed(() => {
     const termino = this.busqueda().toLowerCase().trim();
-    if (!termino) {
-      return this.departamentos();
-    }
-    return this.departamentos().filter(dep =>
-      dep.nombre.toLowerCase().includes(termino)
+    const region = this.region();
+    return this.departamentos().filter(
+      (dep) =>
+        (!termino || dep.nombre.toLowerCase().includes(termino)) &&
+        (region === 'todas' || this.getRegion(dep.nombre) === region),
     );
   });
+
+  /** Con la lista completa se destacan los dos primeros destinos (Lima y Cusco, si existen). */
+  destacados = computed(() => this.departamentosFiltrados().length >= 6 && this.region() === 'todas' && !this.busqueda().trim());
+  listaOrdenada = computed(() => {
+    const lista = [...this.departamentosFiltrados()];
+    if (!this.destacados()) return lista;
+    const prioridad = (n: string) => (['Lima', 'Cusco', 'Cuzco'].indexOf(n) + 1 || 99);
+    return lista.sort((a, b) => prioridad(a.nombre) - prioridad(b.nombre));
+  });
+
+  private regiones_por_dep: Record<string, 'Costa' | 'Sierra' | 'Selva'> = {
+    Lima: 'Costa', Piura: 'Costa', Trujillo: 'Costa', 'La Libertad': 'Costa', Ica: 'Costa',
+    Lambayeque: 'Costa', Tumbes: 'Costa', Tacna: 'Costa',
+    Cusco: 'Sierra', Cuzco: 'Sierra', Arequipa: 'Sierra', Ancash: 'Sierra', Puno: 'Sierra', Cajamarca: 'Sierra',
+    Loreto: 'Selva', 'Madre de Dios': 'Selva',
+  };
 
   // Imágenes por departamento
   private imagenesDepartamentos: Record<string, string> = {
@@ -52,9 +91,9 @@ export class DepartamentosPageComponent {
 
   // Descripciones por departamento
   private descripcionesDepartamentos: Record<string, string> = {
-    'Lima': 'La capital del virú',
-    'Cusco': 'La ciudad del sol',
-    'Cuzco': 'La ciudad del sol',
+    'Lima': 'La capital del Perú',
+    'Cusco': 'La ciudad del Sol',
+    'Cuzco': 'La ciudad del Sol',
     'Arequipa': 'La ciudad blanca',
     'Piura': 'Ciudad del eterno calor',
     'La Libertad': 'Cuna de la libertad',
@@ -73,9 +112,13 @@ export class DepartamentosPageComponent {
 
   loadDepartamentos() {
     this.loading.set(true);
-    this.reservaPublicService.getDepartamentosList().subscribe({
-      next: (data) => {
-        this.departamentos.set(data);
+    forkJoin({
+      departamentos: this.reservaPublicService.getDepartamentosList(),
+      hoteles: this.reservaPublicService.getHotelesList(),
+    }).subscribe({
+      next: ({ departamentos, hoteles }) => {
+        this.departamentos.set(departamentos);
+        this.hoteles.set(hoteles);
         this.loading.set(false);
       },
       error: (err) => {
@@ -96,6 +139,10 @@ export class DepartamentosPageComponent {
   getImagenDepartamento(nombre: string): string {
     return this.imagenesDepartamentos[nombre] ||
       `https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600`;
+  }
+
+  getRegion(nombre: string): 'Costa' | 'Sierra' | 'Selva' | null {
+    return this.regiones_por_dep[nombre] ?? null;
   }
 
   getDescripcion(nombre: string): string {

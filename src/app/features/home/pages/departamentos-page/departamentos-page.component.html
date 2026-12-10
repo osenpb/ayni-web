@@ -2,7 +2,7 @@
 
   <!-- Hero "Escoge tu Destino" — compacto y editorial -->
   <section class="bg-neutral-900 px-4 py-14">
-    <div class="max-w-6xl mx-auto">
+    <div class="max-w-7xl mx-auto">
 
       <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-10">
         <div>
@@ -40,6 +40,22 @@
         </div>
       </div>
 
+      <!-- Filtros por región y acceso al mapa -->
+      <div class="flex flex-wrap items-center gap-2">
+        @for (r of regiones; track r) {
+          <button type="button" (click)="region.set(r)"
+            [class]="region() === r ? 'bg-white text-neutral-900' : 'bg-white/5 text-neutral-300 hover:bg-white/10'"
+            class="rounded-full border border-white/15 px-4 py-1.5 text-sm font-medium transition-colors">
+            {{ r === 'todas' ? 'Todos' : r }}
+          </button>
+        }
+        <button type="button" (click)="mapaAbierto.set(true)"
+          class="ml-auto inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-1.5 text-sm font-medium text-white transition hover:bg-white/10">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 20l-5.45-2.73A1 1 0 013 16.38V5.62a1 1 0 011.45-.9L9 7m0 13l6-3m-6 3V7m6 10l5.55 2.28A1 1 0 0021 18.38V7.62a1 1 0 00-.55-.89L15 4m0 13V4m0 0L9 7"/></svg>
+          Ver en el mapa
+        </button>
+      </div>
+
     </div>
   </section>
 
@@ -63,43 +79,41 @@
       }
 
       @if (!loading() && departamentosFiltrados().length > 0) {
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          @for (dep of departamentosFiltrados(); track dep.id) {
-            <div class="group bg-white rounded-xl overflow-hidden border border-neutral-200 hover:shadow-lg hover:shadow-neutral-200/60 transition-all duration-300">
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 [grid-auto-flow:dense]">
+          @for (dep of listaOrdenada(); track dep.id; let i = $index) {
+            <a [routerLink]="['/home/hoteles', dep.id]"
+              [class]="destacados() && i < 2 ? 'sm:col-span-2' : ''"
+              class="group relative block h-80 overflow-hidden rounded-2xl bg-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracota-500">
 
-              <!-- Imagen -->
-              <div class="relative h-48 overflow-hidden">
-                <img
-                  [src]="getImagenDepartamento(dep.nombre)"
-                  [alt]="dep.nombre"
-                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div class="absolute inset-0 bg-gradient-to-t from-neutral-950/40 to-transparent"></div>
+              <img [src]="getImagenDepartamento(dep.nombre)" [alt]="dep.nombre" loading="lazy"
+                class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-t from-neutral-950/90 via-neutral-950/25 to-transparent"></div>
 
-                <div class="absolute top-3 left-3">
-                  <span class="bg-white/90 backdrop-blur-sm text-neutral-700 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
-                    Perú
+              @if (getRegion(dep.nombre); as reg) {
+                <span class="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-neutral-700 backdrop-blur-sm">
+                  {{ reg }}
+                </span>
+              }
+
+              <div class="absolute inset-x-0 bottom-0 p-5 text-white">
+                <h3 class="font-display text-2xl font-semibold leading-tight">{{ dep.nombre }}</h3>
+                <p class="mt-1 line-clamp-1 text-sm text-white/75">{{ dep.detalle || getDescripcion(dep.nombre) }}</p>
+
+                <div class="mt-4 flex items-center justify-between border-t border-white/20 pt-3 text-sm">
+                  <span class="text-white/85">
+                    {{ resumen().get(dep.id)?.hoteles ?? 0 }}
+                    {{ (resumen().get(dep.id)?.hoteles ?? 0) === 1 ? 'hotel' : 'hoteles' }}
+                    @if (resumen().get(dep.id)?.desde; as desde) {
+                      <span class="text-white/50"> · </span>desde <strong class="font-semibold">S/ {{ desde | number: '1.0-0' }}</strong>
+                    }
+                  </span>
+                  <span class="inline-flex items-center gap-1 font-medium text-terracota-100 transition-transform group-hover:translate-x-1">
+                    Explorar
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                   </span>
                 </div>
               </div>
-
-              <!-- Contenido -->
-              <div class="p-5">
-                <h3 class="text-base font-semibold text-neutral-800 mb-1.5 leading-snug tracking-tight">
-                  {{ dep.nombre }}
-                </h3>
-                <p class="text-neutral-400 text-sm leading-relaxed mb-4 line-clamp-2">
-                  {{ dep.detalle || getDescripcion(dep.nombre) }}
-                </p>
-
-                <a
-                  [routerLink]="['/home/hoteles', dep.id]"
-                  class="flex items-center justify-center w-full py-2.5 bg-bosque-900 hover:bg-bosque-800 text-white text-sm font-medium rounded-lg transition-all active:scale-[0.98]">
-                  Ver hoteles
-                </a>
-              </div>
-
-            </div>
+            </a>
           }
         </div>
       }
@@ -127,3 +141,7 @@
   </section>
 
 </div>
+
+@if (mapaAbierto()) {
+  <app-hotel-map-modal [hoteles]="hotelesConUbicacion()" (cerrar)="mapaAbierto.set(false)" />
+}
