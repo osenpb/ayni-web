@@ -1,4 +1,5 @@
 import { LucideAngularModule } from 'lucide-angular';
+import { PROVEEDOR_ICONOS } from '../../../../../shared/icons';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../../../../core/services/auth.service';
@@ -6,6 +7,7 @@ import { AuthService } from '../../../../../core/services/auth.service';
 @Component({
   selector: 'app-sidebar',
   imports: [LucideAngularModule, RouterLink, RouterLinkActive],
+  providers: [PROVEEDOR_ICONOS],
   templateUrl: './sidebar.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

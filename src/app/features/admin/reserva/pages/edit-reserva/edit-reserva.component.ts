@@ -1,4 +1,5 @@
 import { LucideAngularModule } from 'lucide-angular';
+import { PROVEEDOR_ICONOS } from '../../../../../shared/icons';
 import { ReservaListResponse, ReservaAdminUpdateDTO } from '../../../../../interfaces';
 import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -22,6 +23,7 @@ interface HabitacionSeleccionada {
   standalone: true,
   selector: 'app-edit-reserva',
   imports: [LucideAngularModule, CommonModule, ReactiveFormsModule, RouterLink, CurrencySolPipe],
+  providers: [PROVEEDOR_ICONOS],
   templateUrl: './edit-reserva.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

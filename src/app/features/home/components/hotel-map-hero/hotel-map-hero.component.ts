@@ -1,4 +1,5 @@
 import { LucideAngularModule } from 'lucide-angular';
+import { PROVEEDOR_ICONOS } from '../../../../shared/icons';
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
@@ -54,6 +55,7 @@ const COS_LAT = Math.cos((-9.5 * Math.PI) / 180);
   standalone: true,
   selector: 'app-hotel-map-hero',
   imports: [LucideAngularModule, RouterLink],
+  providers: [PROVEEDOR_ICONOS],
   templateUrl: './hotel-map-hero.component.html',
   styleUrl: './hotel-map-hero.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,4 +1,5 @@
 import { LucideAngularModule } from 'lucide-angular';
+import { PROVEEDOR_ICONOS } from '../../../../shared/icons';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
@@ -32,6 +33,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
     InfoAlertComponent,
     NavigationLinksComponent,
   ],
+  providers: [PROVEEDOR_ICONOS],
   templateUrl: './confirmacion-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -1,4 +1,5 @@
 import { LucideAngularModule } from 'lucide-angular';
+import { PROVEEDOR_ICONOS } from '../../../../../shared/icons';
 import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -13,6 +14,7 @@ import { NotificationService } from '../../../../../core/services/notification.s
   standalone: true,
   selector: 'app-list-hotel',
   imports: [LucideAngularModule, CommonModule, RouterLink, FormsModule],
+  providers: [PROVEEDOR_ICONOS],
   templateUrl: './list-hotel.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

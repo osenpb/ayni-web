@@ -1,4 +1,5 @@
 import { LucideAngularModule } from 'lucide-angular';
+import { PROVEEDOR_ICONOS } from '../../../../shared/icons';
 import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -24,6 +25,7 @@ import { EditReservaModalComponent } from '../../components/edit-reserva-modal/e
     FormatDatePipe,
     EditReservaModalComponent,
   ],
+  providers: [PROVEEDOR_ICONOS],
   templateUrl: './mis-reservas-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

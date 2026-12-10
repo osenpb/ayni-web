@@ -1,4 +1,5 @@
 import { LucideAngularModule } from 'lucide-angular';
+import { PROVEEDOR_ICONOS } from '../../../../shared/icons';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -10,6 +11,7 @@ import { environment } from '../../../../../environments/environments';
   standalone: true,
   selector: 'app-contacto-page',
   imports: [LucideAngularModule, CommonModule, FormsModule, RouterLink],
+  providers: [PROVEEDOR_ICONOS],
   templateUrl: './contacto-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

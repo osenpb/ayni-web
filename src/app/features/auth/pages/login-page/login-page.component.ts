@@ -1,4 +1,5 @@
 import { LucideAngularModule } from 'lucide-angular';
+import { PROVEEDOR_ICONOS } from '../../../../shared/icons';
 import { AuthResponse, LoginRequest } from '../../../../interfaces/auth/auth.interface';
 import { AuthService } from '../../../../core/services/auth.service';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
@@ -10,6 +11,7 @@ import { environment } from '../../../../../environments/environments';
 @Component({
   selector: 'app-login-page',
   imports: [LucideAngularModule, RouterLink, ReactiveFormsModule],
+  providers: [PROVEEDOR_ICONOS],
   templateUrl: './login-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

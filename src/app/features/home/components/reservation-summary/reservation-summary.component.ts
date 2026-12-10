@@ -1,4 +1,5 @@
 import { LucideAngularModule } from 'lucide-angular';
+import { PROVEEDOR_ICONOS } from '../../../../shared/icons';
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -10,6 +11,7 @@ import { FormatDatePipe } from '../../../../shared/pipes/format-date.pipe';
   selector: 'app-reservation-summary',
   standalone: true,
   imports: [LucideAngularModule, CommonModule, CurrencySolPipe, FormatDatePipe],
+  providers: [PROVEEDOR_ICONOS],
   templateUrl: './reservation-summary.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -1,4 +1,5 @@
 import { LucideAngularModule } from 'lucide-angular';
+import { PROVEEDOR_ICONOS } from '../../../../shared/icons';
 import { Component, computed, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -10,6 +11,7 @@ import { ReservaResponse } from '../../interfaces';
   selector: 'app-reservation-details',
   standalone: true,
   imports: [LucideAngularModule, CommonModule],
+  providers: [PROVEEDOR_ICONOS],
   templateUrl: './reservation-details.component.html',
 })
 export class ReservationDetailsComponent {

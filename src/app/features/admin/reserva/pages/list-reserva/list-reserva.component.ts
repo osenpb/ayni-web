@@ -1,4 +1,5 @@
 import { LucideAngularModule } from 'lucide-angular';
+import { PROVEEDOR_ICONOS } from '../../../../../shared/icons';
 import { ReservaListResponse } from '../../../../../interfaces';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -22,6 +23,7 @@ import { FormatDatePipe } from '../../../../../shared/pipes/format-date.pipe';
     EstadoBadgePipe,
     FormatDatePipe,
   ],
+  providers: [PROVEEDOR_ICONOS],
   templateUrl: './list-reserva.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -1,4 +1,5 @@
 import { LucideAngularModule } from 'lucide-angular';
+import { PROVEEDOR_ICONOS } from '../../../../shared/icons';
 import { ChangeDetectionStrategy, Component, inject, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -15,6 +16,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
   standalone: true,
   selector: 'app-departamentos-page',
   imports: [LucideAngularModule, CommonModule, RouterLink, FormsModule, HotelMapModalComponent],
+  providers: [PROVEEDOR_ICONOS],
   templateUrl: './departamentos-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

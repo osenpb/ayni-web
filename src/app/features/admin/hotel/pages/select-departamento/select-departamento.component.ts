@@ -1,4 +1,5 @@
 import { LucideAngularModule } from 'lucide-angular';
+import { PROVEEDOR_ICONOS } from '../../../../../shared/icons';
 import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -11,6 +12,7 @@ import { LoggerService } from '../../../../../core/services/logger.service';
   standalone: true,
   selector: 'app-select-departamento',
   imports: [LucideAngularModule, CommonModule, RouterLink],
+  providers: [PROVEEDOR_ICONOS],
   templateUrl: './select-departamento.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

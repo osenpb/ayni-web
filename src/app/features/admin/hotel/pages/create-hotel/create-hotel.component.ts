@@ -1,4 +1,5 @@
 import { LucideAngularModule } from 'lucide-angular';
+import { PROVEEDOR_ICONOS } from '../../../../../shared/icons';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -12,6 +13,7 @@ import { NotificationService } from '../../../../../core/services/notification.s
 @Component({
   selector: 'app-create-hotel',
   imports: [LucideAngularModule, ReactiveFormsModule, CommonModule],
+  providers: [PROVEEDOR_ICONOS],
   templateUrl: './create-hotel.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

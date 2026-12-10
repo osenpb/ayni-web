@@ -1,4 +1,5 @@
 import { LucideAngularModule } from 'lucide-angular';
+import { PROVEEDOR_ICONOS } from '../../../../shared/icons';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -74,6 +75,7 @@ declare global {
   standalone: true,
   selector: 'app-pago-page',
   imports: [LucideAngularModule, CommonModule, RouterLink, CurrencySolPipe, LoadingSpinnerComponent, ReservaSummaryComponent],
+  providers: [PROVEEDOR_ICONOS],
   templateUrl: './pago-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

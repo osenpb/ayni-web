@@ -1,4 +1,5 @@
 import { LucideAngularModule } from 'lucide-angular';
+import { PROVEEDOR_ICONOS } from '../../../../shared/icons';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -24,6 +25,7 @@ Chart.register(...registerables);
   standalone: true,
   selector: 'app-dashboard-page',
   imports: [LucideAngularModule, CommonModule, RouterLink, CurrencySolPipe, EstadoBadgePipe],
+  providers: [PROVEEDOR_ICONOS],
   templateUrl: './dashboard-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -1,4 +1,5 @@
 import { LucideAngularModule } from 'lucide-angular';
+import { PROVEEDOR_ICONOS } from '../../../../shared/icons';
 import { ChangeDetectionStrategy, Component, effect, input, output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -9,6 +10,7 @@ import { isoDateFromToday } from '../../../../shared/utils/local-date';
   selector: 'app-edit-reserva-modal',
   standalone: true,
   imports: [LucideAngularModule, CommonModule],
+  providers: [PROVEEDOR_ICONOS],
   templateUrl: './edit-reserva-modal.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

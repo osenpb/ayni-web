@@ -1,4 +1,5 @@
 import { LucideAngularModule } from 'lucide-angular';
+import { PROVEEDOR_ICONOS } from '../../icons';
 import { ChangeDetectionStrategy, Component, computed, input, model, signal } from '@angular/core';
 import { addDaysIso, formatoCorto, nightsBetween, parseIsoDate, toLocalIsoDate } from '../../utils/local-date';
 
@@ -33,6 +34,7 @@ const DIAS = ['Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá', 'Do'];
   selector: 'app-date-range-picker',
   templateUrl: './date-range-picker.component.html',
   imports: [LucideAngularModule],
+  providers: [PROVEEDOR_ICONOS],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DateRangePickerComponent {
