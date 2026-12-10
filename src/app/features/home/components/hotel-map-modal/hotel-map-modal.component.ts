@@ -15,7 +15,7 @@ import { Router } from '@angular/router';
 import * as L from 'leaflet';
 
 import { HotelResponse } from '../../../../interfaces';
-import { ROTULOS, TONOS, VECINOS, TONOS_CON_HOTELES, nombreEnMapa, nombreLegible, normalizarNombre } from '../../../../shared/utils/map-geo';
+import { ROTULOS, VECINOS, nombreEnMapa, nombreLegible, normalizarNombre } from '../../../../shared/utils/map-geo';
 
 const PERU_BOUNDS = L.latLngBounds([-18.45, -81.45], [0.1, -68.5]);
 
@@ -60,7 +60,7 @@ export class HotelMapModalComponent implements AfterViewInit, OnDestroy {
     this.http.get<GeoJSON.FeatureCollection>('/geo/peru-departamentos.geojson').subscribe({
       next: (geo) => {
         const tierra = L.polygon(VECINOS.map(([lng, lat]) => [lat, lng] as L.LatLngTuple), {
-          interactive: false, fillColor: '#17262f', fillOpacity: 1, color: 'rgba(236,214,200,.12)', weight: 1,
+          interactive: false, className: 'ayni-tierra', fillColor: '#f1ece2', fillOpacity: 1, stroke: false,
         }).addTo(this.map!);
         for (const r of ROTULOS) {
           L.marker([r.lat, r.lng], {
@@ -79,15 +79,15 @@ export class HotelMapModalComponent implements AfterViewInit, OnDestroy {
             layer.bindTooltip(nombreDep, {
               permanent: grande, direction: 'center', sticky: !grande, className: grande ? 'ayni-dep-label' : 'ayni-dep-hover',
             });
-            layer.on('mouseover', () => (layer as L.Path).setStyle({ fillColor: '#5b8296' }));
+            layer.on('mouseover', () => (layer as L.Path).setStyle({ fillColor: '#d9a98e' }));
             layer.on('mouseout', () => (layer as L.GeoJSON).resetStyle?.());
           },
           style: (f) => {
             const i = geo.features.indexOf(f as GeoJSON.Feature) % 4;
             const on = conHoteles.has(nombre(f));
             return {
-              color: 'rgba(236, 214, 200, 0.45)', weight: 0.9, fillOpacity: 1,
-              fillColor: (on ? TONOS_CON_HOTELES : TONOS)[i],
+              color: '#ffffff', weight: 1.2, fillOpacity: 1,
+              fillColor: on ? (i % 2 ? '#ecc9b4' : '#e9c2ab') : (i % 2 ? '#efe0c6' : '#f3e6cf'),
             };
           },
         }).addTo(this.map!);

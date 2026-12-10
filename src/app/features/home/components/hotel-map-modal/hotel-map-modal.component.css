@@ -4,18 +4,18 @@
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
 
-:host ::ng-deep .leaflet-container { background: #0f1d26; font-family: inherit; }
-:host ::ng-deep .leaflet-control-attribution { background: rgba(0,0,0,.4); color: rgba(255,255,255,.5); font-size: 9px; }
-:host ::ng-deep .leaflet-control-attribution a { color: rgba(255,255,255,.6); }
-:host ::ng-deep .leaflet-bar { border: 1px solid rgba(255,255,255,.15); box-shadow: none; }
-:host ::ng-deep .leaflet-bar a { background: rgba(12,20,26,.85); color: #fff; border-bottom-color: rgba(255,255,255,.12); }
-:host ::ng-deep .leaflet-bar a:hover { background: rgba(44,58,66,.95); }
+:host ::ng-deep .leaflet-container { background: #bcdbe4; font-family: inherit; }
+:host ::ng-deep .leaflet-control-attribution { background: rgba(255,255,255,.55); color: rgba(31,53,65,.6); font-size: 9px; }
+:host ::ng-deep .leaflet-control-attribution a { color: rgba(31,53,65,.7); }
+:host ::ng-deep .leaflet-bar { border: 1px solid rgba(31,53,65,.15); box-shadow: none; }
+:host ::ng-deep .leaflet-bar a { background: rgba(255,255,255,.9); color: #1f3541; border-bottom-color: rgba(31,53,65,.12); }
+:host ::ng-deep .leaflet-bar a:hover { background: #fff; }
 
 :host ::ng-deep .ayni-pin-dot {
-  display: block; width: 18px; height: 18px; border-radius: 9999px; background: #efd0bf;
-  border: 2px solid #fff; box-shadow: 0 0 12px 3px rgba(239,208,191,.55); transition: transform .18s, background .18s;
+  display: block; width: 18px; height: 18px; border-radius: 9999px; background: #c9745a;
+  border: 2px solid #fff; box-shadow: 0 2px 8px rgba(31,53,65,.35); transition: transform .18s, background .18s;
 }
-:host ::ng-deep .ayni-pin:hover .ayni-pin-dot, :host ::ng-deep .ayni-pin:focus .ayni-pin-dot { transform: scale(1.5); background: #fff; }
+:host ::ng-deep .ayni-pin:hover .ayni-pin-dot, :host ::ng-deep .ayni-pin:focus .ayni-pin-dot { transform: scale(1.5); background: #233844; }
 :host ::ng-deep .ayni-pin { outline: none; }
 
 :host ::ng-deep .ayni-tip {
@@ -40,18 +40,21 @@
 
 :host ::ng-deep .ayni-cluster {
   display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 9999px;
-  background: #d9b3a1; color: #233844; font-size: 13px; font-weight: 700; border: 2px solid #fff;
-  box-shadow: 0 0 16px 4px rgba(232,131,106,.55); transition: transform .18s;
+  background: #233844; color: #fff; font-size: 13px; font-weight: 700; border: 2px solid #fff;
+  box-shadow: 0 3px 10px rgba(31,53,65,.4); transition: transform .18s;
 }
 :host ::ng-deep .ayni-pin:hover .ayni-cluster { transform: scale(1.15); }
 
 :host ::ng-deep .ayni-dep-label, :host ::ng-deep .ayni-dep-hover {
-  background: transparent; border: 0; box-shadow: none; color: rgba(255,255,255,.55); font-size: 10px; font-weight: 600;
-  letter-spacing: .14em; text-transform: uppercase; text-shadow: 0 0 4px rgba(11,20,25,.9); pointer-events: none;
+  background: transparent; border: 0; box-shadow: none; color: rgba(31,53,65,.6); font-size: 10px; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase; text-shadow: 0 0 3px rgba(255,255,255,.8); pointer-events: none;
 }
 :host ::ng-deep .ayni-dep-label::before, :host ::ng-deep .ayni-dep-hover::before { display: none; }
-:host ::ng-deep .ayni-dep-hover { color: #fff; font-size: 11px; }
+:host ::ng-deep .ayni-dep-hover { color: #1f3541; font-size: 11px; }
 
 :host ::ng-deep .ayni-rotulo { white-space: nowrap; transform: translate(-50%, -50%); width: auto !important; height: auto !important;
-  color: rgba(255,255,255,.22); font-size: 11px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; pointer-events: none; }
-:host ::ng-deep .ayni-agua { color: rgba(150,190,215,.4); font-size: 13px; letter-spacing: .4em; }
+  color: rgba(31,53,65,.28); font-size: 11px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; pointer-events: none; }
+:host ::ng-deep .ayni-agua { color: rgba(31,90,115,.45); font-size: 13px; letter-spacing: .4em; }
+
+/* Bordes suaves en la tierra vecina para que no se vean las líneas rectas */
+:host ::ng-deep .ayni-tierra { filter: blur(7px); }

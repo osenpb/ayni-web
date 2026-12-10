@@ -9,6 +9,7 @@ import {
   inject,
   input,
   signal,
+  untracked,
   viewChild,
 } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
@@ -90,6 +91,8 @@ export class HotelMapHeroComponent implements AfterViewInit, OnDestroy {
     effect(() => {
       this.hoteles();
       this.tam();
+      const con = new Set(this.hoteles().map((h) => nombreEnMapa(h.departamento?.nombre ?? '')));
+      untracked(() => this.departamentos.update((ds) => ds.map((d) => ({ ...d, conHoteles: con.has(d.nombre) }))));
       this.calcularPuntos();
     });
   }
