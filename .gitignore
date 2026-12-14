@@ -4,7 +4,8 @@ node_modules
 node_modules/
 
 .claude/
-docs/
+docs/*
+!docs/screenshots/
 
 # Salidas de compilación
 /dist/
