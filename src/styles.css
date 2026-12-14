@@ -92,7 +92,10 @@
   .admin-shell h1, .admin-shell h2, .admin-shell h3 { font-family: var(--font-sans); letter-spacing: 0; }
 }
 
-lucide-icon { display: inline-flex; flex-shrink: 0; }
+/* En la capa base para que utilidades como `hidden` puedan sobrescribirlo. */
+@layer base {
+  lucide-icon { display: inline-flex; flex-shrink: 0; }
+}
 
 /* El autocompletado del navegador pinta los campos de amarillo; lo dejamos en blanco. */
 input:-webkit-autofill,

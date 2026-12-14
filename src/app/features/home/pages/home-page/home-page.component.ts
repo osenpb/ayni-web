@@ -48,6 +48,9 @@ export class HomePageComponent implements OnInit {
     });
   });
   totalHoteles = computed(() => this.hoteles().length);
+  totalDestinos = computed(
+    () => new Set(this.hoteles().flatMap((h) => h.departamento?.id ?? [])).size,
+  );
 
   ngOnInit(): void {
     this.loadDepartamentosDestacados();
